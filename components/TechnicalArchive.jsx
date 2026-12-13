@@ -232,7 +232,7 @@ export default function TechnicalArchive({ projects = [] }) {
         </div>
 
         {/* Title & Description Block */}
-        <div className="screen-line-bottom p-4 sm:p-5">
+        <div className="archive-heading screen-line-bottom p-4 sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="flex items-baseline gap-2">
               <h1 className="text-2xl font-medium tracking-tight text-[var(--foreground)] sm:text-3xl">

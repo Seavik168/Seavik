@@ -1,37 +1,21 @@
-"use client";
-
-import React from "react";
 import WorkHeader from "../../components/WorkHeader";
-import TechnicalArchive, { FrameWidthDimension } from "../../components/TechnicalArchive";
+import TechnicalArchive from "../../components/TechnicalArchive";
 import DigitalGallery from "../../components/DigitalGallery";
 import WorkCTA from "../../components/WorkCTA";
 import { PROJECTS } from "../../lib/projects";
+import "../studio.css";
 
-const technical = PROJECTS.filter((p) => !p.category.includes("Digital"));
-const digital = PROJECTS.filter((p) => p.category.includes("Digital"));
+const technical = PROJECTS.filter((project) => !project.category.includes("Digital"));
+const digital = PROJECTS.filter((project) => project.category.includes("Digital"));
 
 export default function Work() {
   return (
-    <div className="group/layout relative isolate min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+    <div className="studio-archive group/layout relative isolate min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <WorkHeader />
-
-      <main className="max-w-[100vw] overflow-x-clip px-2">
-        <div className="mx-auto md:max-w-3xl">
-          <FrameWidthDimension />
-
-          <TechnicalArchive projects={technical} />
-
-          <div className="stripe-divider h-8 w-full border-x border-[var(--line)]" />
-
-          <DigitalGallery projects={digital} />
-
-          <div className="stripe-divider h-8 w-full border-x border-[var(--line)]" />
-
-          <WorkCTA />
-
-          <div className="stripe-divider h-12 w-full border-x border-[var(--line)]" />
-          <div className="h-20 sm:h-8" />
-        </div>
+      <main>
+        <TechnicalArchive projects={technical} />
+        <DigitalGallery projects={digital} />
+        <WorkCTA />
       </main>
     </div>
   );

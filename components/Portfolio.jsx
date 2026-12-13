@@ -1,5 +1,6 @@
 "use client";
 
+import useProfileReveals from "./useProfileReveals";
 import React, { useEffect, useState, useRef, useCallback, useMemo } from "react";
 import {
   Github,
@@ -458,7 +459,7 @@ function PanelTitle({ id, children, sup, onCopy }) {
   const handleCopy = () => {
     if (typeof window === "undefined") return;
     playSoftClick();
-    const url = `${window.location.origin}/#${id}`;
+    const url = `${window.location.origin}/profile#${id}`;
     navigator.clipboard?.writeText(url);
     setCopied(true);
     if (onCopy) onCopy();
@@ -695,7 +696,7 @@ function TOCMinimap() {
     const el = document.getElementById(id);
     if (el) {
       window.history.pushState(null, "", `#${id}`);
-      el.scrollIntoView({ behavior: "smooth" });
+      el.scrollIntoView();
       setActiveId(id);
     }
   };
@@ -915,7 +916,7 @@ function SeavikBlueprintIsometric() {
 
   const startPhysicsLoop = useCallback(() => {
     const p = physicsRef.current;
-    if (p.rafId) return;
+    if (p.rafId || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const step = () => {
       // Damped spring for spotlight (stiffness 0.14, damping 0.76)
@@ -953,7 +954,9 @@ function SeavikBlueprintIsometric() {
   }, []);
 
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onMove = (e) => {
+      if (reduced.matches || svgRef.current?.getBoundingClientRect().bottom < 0) return;
       const p = physicsRef.current;
       p.targetX = (e.clientX / window.innerWidth) * 556;
       p.targetY = (e.clientY / window.innerHeight) * 354;
@@ -1060,7 +1063,7 @@ function SeavikBlueprintIsometric() {
       </g>
 
       {/* Back-to-Front 3D Isometric Extruded Prisms for "S" and "K" */}
-      {SK_ISOMETRIC_BOXES.map((box) => {
+      {SK_ISOMETRIC_BOXES.map((box, index) => {
         const [x0, y0] = [box.p0[0], box.p0[1] + topOffset];
         const [x1, y1] = [box.p1[0], box.p1[1] + topOffset];
         const [x2, y2] = [box.p2[0], box.p2[1] + topOffset];
@@ -1075,14 +1078,14 @@ function SeavikBlueprintIsometric() {
         const edgePath = `${topPath}M${x3.toFixed(2)} ${y3.toFixed(2)}V${by3.toFixed(2)}L${x2.toFixed(2)} ${by2.toFixed(2)}L${x1.toFixed(2)} ${by1.toFixed(2)}V${y1.toFixed(2)}M${x2.toFixed(2)} ${y2.toFixed(2)}V${by2.toFixed(2)}`;
 
         return (
-          <g key={box.name}>
+          <g key={box.name} className="blueprint-piece" style={{ "--piece-delay": `${index * 52}ms` }}>
             {/* Extruded vertical side walls */}
             <path d={wallPath} fill="var(--background)" />
             {/* Top isometric face + diagonal hatch fill */}
             <path d={topPath} fill="var(--background)" />
             <path d={topPath} fill="url(#seavik-face-pattern)" />
             {/* Base wireframe + cursor-reactive spotlight stroke */}
-            <path d={edgePath} stroke="var(--border)" strokeWidth="1.2" strokeLinejoin="round" />
+            <path className="blueprint-outline" pathLength="1" d={edgePath} stroke="var(--border)" strokeWidth="1.2" strokeLinejoin="round" />
             <path d={edgePath} stroke="url(#seavik-radial-spot)" strokeWidth="1.35" strokeLinejoin="round" />
           </g>
         );
@@ -1802,7 +1805,7 @@ function SeavikSignature({ className = "" }) {
 
   useEffect(() => {
     const node = btnRef.current;
-    if (!node || typeof IntersectionObserver === "undefined") return;
+    if (!node || typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const obs = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !hasSignedRef.current) {
@@ -2156,8 +2159,11 @@ export default function Portfolio({ initialContributions = null }) {
 
   // Rotate profile taglines every 3.2s
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const id = setInterval(() => {
-      setTaglineIndex((prev) => (prev + 1) % TAGLINES.length);
+      if (!reduced.matches && !document.hidden) {
+        setTaglineIndex((prev) => (prev + 1) % TAGLINES.length);
+      }
     }, 3200);
     return () => clearInterval(id);
   }, []);
@@ -2189,13 +2195,14 @@ export default function Portfolio({ initialContributions = null }) {
 
   const visibleProjects = showAllProjects ? filteredProjects : filteredProjects.slice(0, 5);
   const visibleExperiences = showAllExp ? EXPERIENCE : EXPERIENCE.slice(0, 3);
+  const mainRef = useProfileReveals(projectFilter, showAllProjects, showAllExp);
 
   return (
-    <div className="group/layout relative isolate min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+    <div className="profile-page group/layout relative isolate min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <Header onOpenResume={openResumePdf} />
       <TOCMinimap />
 
-      <main className="max-w-[100vw] overflow-x-clip px-2">
+      <main ref={mainRef} className="max-w-[100vw] overflow-x-clip px-2">
         <div className="mx-auto md:max-w-3xl">
           {/* 768px Top CAD Dimension Bar */}
           <FrameWidthDimension />
@@ -2245,7 +2252,7 @@ export default function Portfolio({ initialContributions = null }) {
                         setAvatarRevealed((prev) => !prev);
                       }
                     }}
-                    className="group/avatar relative z-10 h-24 w-24 cursor-pointer rounded-full outline-none min-[390px]:h-28 min-[390px]:w-28 sm:h-40 sm:w-40"
+                    className="profile-portrait group/avatar relative z-10 h-24 w-24 cursor-pointer rounded-full outline-none min-[390px]:h-28 min-[390px]:w-28 sm:h-40 sm:w-40"
                   >
                     <div className="relative h-full w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-950">
                       {/* Light-Mode Avatar Stack (content-hashed static imports — immune to stale 404 cache) */}
@@ -2338,7 +2345,7 @@ export default function Portfolio({ initialContributions = null }) {
             {/* Bottom-Right Cell: Display Name + Verified Badge + Rotating Tagline */}
             <div className="flex min-w-0 flex-col">
               <div className="z-10 mt-auto border-t border-[var(--line)]">
-                <div className="flex flex-wrap items-center justify-between gap-1.5 px-3 py-1.5 sm:gap-2 sm:px-4">
+                <div className="profile-name flex flex-wrap items-center justify-between gap-1.5 px-3 py-1.5 sm:gap-2 sm:px-4">
                   <div className="flex min-w-0 items-center gap-1.5">
                     <h1 className="truncate text-lg font-medium leading-none tracking-tight min-[390px]:text-xl sm:text-2xl">
                       Mao Seavik
@@ -2386,7 +2393,7 @@ export default function Portfolio({ initialContributions = null }) {
              ================================================================ */}
           <Panel>
             <h2 className="sr-only">Overview</h2>
-            <div className="grid gap-x-4 gap-y-2.5 p-3 sm:grid-cols-2 sm:p-4">
+            <div className="profile-overview grid gap-x-4 gap-y-2.5 p-3 sm:grid-cols-2 sm:p-4">
               <div className="flex min-w-0 items-center gap-2.5 font-mono text-xs sm:gap-3.5 sm:text-sm">
                 <IconTile>
                   <Code2 />
@@ -2488,7 +2495,7 @@ export default function Portfolio({ initialContributions = null }) {
              ================================================================ */}
           <Panel className="screen-line-top-none screen-line-bottom-none">
             <h2 className="sr-only">Social Links</h2>
-            <div className="flex flex-col gap-2.5 p-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-4">
+            <div className="profile-socials flex flex-col gap-2.5 p-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-4">
               <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
                 <li>
                   <a
@@ -2586,7 +2593,7 @@ export default function Portfolio({ initialContributions = null }) {
               </span>
             </PanelHeader>
 
-            <div className="space-y-4 p-4 text-[15px] leading-relaxed">
+            <div data-profile-reveal className="space-y-4 p-4 text-[15px] leading-relaxed">
               <p>
                 I’m a <strong className="font-medium">Software Engineer</strong> and Computer Science student at{" "}
                 <strong className="font-medium">Norton University</strong> (SalaIT graduate) based in Phnom Penh, Cambodia. I specialize in building scalable full-stack web applications, high-performance backend APIs, and AI-powered software systems. As an engineer and student team leader, I work across the full software stack—including{" "}
@@ -2802,6 +2809,7 @@ export default function Portfolio({ initialContributions = null }) {
               {STACK_CATEGORIES.map((group, idx) => (
                 <div
                   key={group.category}
+                  data-profile-reveal
                   className="grid items-start gap-y-2.5 border-b border-[var(--line)] py-3.5 last:border-b-0 sm:grid-cols-[13rem_1fr] sm:py-4"
                 >
                   <div className="px-3 text-sm font-medium sm:pl-4 sm:pr-0">
@@ -2841,6 +2849,7 @@ export default function Portfolio({ initialContributions = null }) {
               {WHAT_I_CAN_DO.map((cap, idx) => (
                 <div
                   key={cap.group}
+                  data-profile-reveal
                   className="flex flex-col justify-between bg-[var(--background)] p-4"
                 >
                   <div>
@@ -2896,6 +2905,7 @@ export default function Portfolio({ initialContributions = null }) {
                 return (
                   <div
                     key={exp.id}
+                    data-profile-reveal
                     className="group/exp screen-line-bottom space-y-3 py-4 last:border-b-0"
                   >
                     {/* Organization Row */}
@@ -3124,6 +3134,7 @@ export default function Portfolio({ initialContributions = null }) {
               return (
                 <div
                   key={edu.id}
+                  data-profile-reveal
                   className="screen-line-bottom p-4 last:border-b-0"
                 >
                   <div className="relative before:absolute before:top-0 before:left-3 before:h-full before:w-px before:bg-[var(--border)]">
@@ -3239,6 +3250,7 @@ export default function Portfolio({ initialContributions = null }) {
                 {["ALL", "WEB & BACKEND", "AI & SYSTEMS", "DIGITAL"].map((tab) => (
                   <button
                     key={tab}
+                    aria-pressed={projectFilter === tab}
                     type="button"
                     onClick={() => {
                       playTickClick();
@@ -3264,7 +3276,7 @@ export default function Portfolio({ initialContributions = null }) {
               </div>
             </PanelHeader>
 
-            <ul>
+            <ul key={projectFilter}>
               {visibleProjects.map((project) => {
                 const isOpen = !!expandedProjects[project.num];
                 const mediaUrl = project.image || project.file || "";
@@ -3273,6 +3285,7 @@ export default function Portfolio({ initialContributions = null }) {
                 return (
                   <li
                     key={project.num}
+                    data-profile-reveal
                     className="border-b border-[var(--line)] last:border-b-0"
                   >
                     <div className="relative flex items-center transition-colors hover:bg-[var(--accent-muted)]">
@@ -3474,6 +3487,7 @@ export default function Portfolio({ initialContributions = null }) {
                 return (
                   <li
                     key={cert.id}
+                    data-profile-reveal
                     className="border-b border-[var(--line)] last:border-b-0"
                   >
                     <div className="relative flex items-center transition-colors hover:bg-[var(--accent-muted)]">
@@ -3630,7 +3644,7 @@ export default function Portfolio({ initialContributions = null }) {
               </span>
             </PanelHeader>
 
-            <div className="space-y-4 p-4">
+            <div data-profile-reveal className="space-y-4 p-4">
               <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
                 I&apos;m open to opportunities where I can contribute to{" "}
                 <strong className="font-medium text-[var(--foreground)]">

@@ -1,13 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="#09090b" stroke="#27272a" stroke-width="2" />
-  <!-- S (pixel-block CAD monogram) -->
-  <path
-    fill="#fafafa"
-    d="M14 17h14v6H14v-6ZM7 23h7v6H7v-6Zm7 6h7v6h-7v-6Zm7 6h7v6h-7v-6ZM7 41h14v6H7v-6Z"
-  />
-  <!-- K (pixel-block CAD monogram) -->
-  <path
-    fill="#fafafa"
-    d="M35 17h7v30h-7V17Zm7 11h7v8h-7v-8Zm7-11h8v11h-8V17Zm0 19h8v11h-8V36Z"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 76">
+  <rect width="76" height="76" rx="17" fill="#191613"/>
+  <g fill="#ff5039" transform="translate(6 22)">
+    <path d="M30.5 0H16C9.2 0 5.3 3.5 4.2 9.1C3 15.4 6.6 18.1 12.4 19.1L16.5 19.8C18.3 20.1 18.9 20.8 18.6 22.1C18.3 23.6 17.1 24.3 15 24.3H1.5L0 32H14.7C21.8 32 26 28.6 27.2 22.4C28.3 16.6 25.1 13.6 19.1 12.5L15 11.8C13.2 11.5 12.6 10.9 12.8 9.7C13.1 8.3 14.2 7.7 16.1 7.7H29Z"/>
+    <path d="M33.5 0H42.5L40 12.8L52.2 0H63.8L48.1 16L58.2 32H47.5L39.1 18.2L36.4 32H27.3Z"/>
+  </g>
 </svg>

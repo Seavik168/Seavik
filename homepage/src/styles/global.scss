@@ -1,0 +1,16 @@
+/**
+ * Global style entry file
+ */
+
+/* CSS variables */
+@use 'variables-css/colors';
+@use 'variables-css/fonts';
+
+/* Global classes */
+@use 'site/base';
+@use 'site/text';
+
+/* Utility classes */
+@use 'utilities/visibility';
+
+@import 'modern-normalize/modern-normalize.css';
