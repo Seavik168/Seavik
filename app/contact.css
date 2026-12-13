@@ -1,0 +1,218 @@
+.portfolio .contact {
+  display: grid;
+  grid-template-columns: minmax(0, 44fr) minmax(0, 53fr);
+  align-items: center;
+  gap: 7%;
+  padding-bottom: 20px;
+}
+.air-mail { display: block; width: min(88%, 374px); margin: 0 0 18px -5px; --mist: #e3edff; }
+.dark .air-mail { --mist: #1c315e; }
+.contact-intro h2 {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(42px, 4.4vw, 60px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -.044em;
+}
+.contact-intro h2 span, .contact-address a { color: var(--blue); }
+.contact-intro p { max-width: 44ch; font-size: clamp(16px, 1.27vw, 18px); margin-top: 14px; line-height: 1.62; text-wrap: pretty; }
+.contact-address, .contact-address a, .contact-profiles, .contact-profiles a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.contact-address { position: relative; width: fit-content; margin-top: 18px; }
+.contact-address a { font-size: clamp(17px, 1.5vw, 21px); letter-spacing: -.035em; font-weight: 600; gap: 10px; min-height: 44px; }
+.contact-address a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.contact-address button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--copy);
+  background: var(--soft);
+}
+.contact-address small:not(:empty) {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  right: 0;
+  padding: 6px 10px;
+  color: var(--background);
+  background: var(--ink);
+  border-radius: 7px;
+  pointer-events: none;
+}
+.contact-profiles { gap: 6px clamp(16px, 2vw, 29px); flex-wrap: wrap; margin-top: 11px; }
+.contact-profiles a { color: var(--ink); font-size: 14px; font-weight: 500; min-height: 42px; }
+.contact-profiles img { height: auto; }
+
+.message-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 16px;
+  padding: clamp(24px, 2.6vw, 36px);
+  border-radius: 22px;
+  background: var(--card, var(--soft));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--edge);
+  box-shadow: 0 12px 34px -20px rgba(23, 44, 87, 0.14);
+}
+.message-form label { font-size: 14px; font-weight: 550; }
+.message-form label:last-of-type, .message-form button, .message-form p { grid-column: 1 / -1; }
+.message-form :is(input, textarea) {
+  width: 100%;
+  display: block;
+  margin-top: 8px;
+  padding: 12px 14px;
+  background: var(--background);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 400;
+  box-shadow: 0 1px 3px #15254208;
+  transition: border-color .2s, box-shadow .2s;
+}
+.message-form textarea { resize: vertical; min-height: 116px; }
+.message-form :is(input, textarea)::placeholder { color: var(--copy); font-size: 15px; opacity: .88; }
+.message-form :is(input, textarea):focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 14%, transparent); }
+.message-form label:focus-within { color: var(--blue); }
+.message-form button:disabled { cursor: wait; opacity: .75; }
+.message-form p { margin: -8px 0 0; font-size: 14px; line-height: 1.5; text-align: center; }
+.message-form p:empty { display: none; }
+.message-form[data-status="submitted"] .action.primary { background: #087958; }
+.message-form:is([data-status="error"], [data-status="empty"]) p { color: #be3034; }
+.dark .message-form:is([data-status="error"], [data-status="empty"]) p { color: #ff979a; }
+
+/* The foreground bank of the river continues behind the footer links. */
+.portfolio-end {
+  --haze: #e9f1ff;
+  --hill: #ccdeff;
+  --grove: #749ef2;
+  --window: #fffbec;
+  --water: #abcaff;
+  --shore: #eff5ff;
+  background: transparent;
+}
+.dark .portfolio-end {
+  --haze: #121e37;
+  --hill: #1d345f;
+  --grove: #385997;
+  --window: #ffe2a4;
+  --water: #26477e;
+  --shore: #101b31;
+}
+.riverside { background: transparent; overflow: hidden; }
+.footer-shore { background: var(--shore); margin-top: -1px; }
+.riverside svg { display: block; width: 100%; height: max(112px, 12.64vw); }
+.river-night, .dark .river-sun { display: none; }
+.dark .river-night { display: block; }
+.footer-inner, .footer-credit {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 36px);
+}
+.footer-inner { justify-content: space-between; padding-block: 28px 36px; color: var(--copy); font-size: 14px; }
+.footer-credit { gap: 17px; margin-right: auto; }
+.footer-inner a { gap: 5px; min-height: 42px; font-weight: 500; color: var(--ink); }
+.footer-inner .brand { gap: 0; min-height: 0; }
+.footer-inner .brand svg { width: 42px; }
+.footer-inner .return-top { gap: 11px; }
+.return-top span {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* Motion is opt-in through the portfolio preference and viewport observer. */
+[data-motion="on"] .contact-intro.in-view .mail-trail { animation: mail-trace 1.7s linear infinite; }
+[data-motion="on"] .contact-intro.in-view .mail-note { animation: mail-lift 4.8s ease-in-out infinite; }
+[data-motion="on"] .contact-intro.in-view .mail-plane {
+  transform-origin: 324px 47px;
+  animation: mail-glide 4.8s ease-in-out infinite;
+}
+[data-motion="on"] .contact-intro.in-view .mail-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mail-flash 3s ease-in-out infinite;
+}
+[data-motion="on"] .contact-intro.in-view .mail-star + .mail-star { animation-delay: -1.5s; }
+[data-motion="on"] .contact:has([data-status="submitted"]) .mail-flight { animation: mail-dispatch 1.65s var(--glide); }
+[data-motion="on"] .contact-address small:not(:empty),
+[data-motion="on"] .message-form p:not(:empty) { animation: rise-in .33s var(--lift); }
+[data-motion="on"] .message-form[data-status="pending"] button svg { animation: mail-wait .95s linear infinite; }
+[data-motion="on"] .riverside.in-view .river-clouds { animation: river-cross 25s ease-in-out infinite alternate; }
+[data-motion="on"] .riverside.in-view .river-birds { animation: river-cross 10s ease-in-out infinite alternate; }
+[data-motion="on"] .riverside.in-view .river-wings { animation: river-flap 1.6s ease-in-out infinite; }
+[data-motion="on"] .riverside.in-view g:nth-child(2) .river-wings { animation-delay: -.55s; }
+[data-motion="on"] .riverside.in-view .river-glints { animation: river-light 3.2s ease-in-out infinite alternate; }
+[data-motion="on"] .riverside.in-view .river-night circle { animation: river-light 2.5s ease-in-out infinite alternate; }
+@keyframes mail-trace { to { stroke-dashoffset: -24; } }
+@keyframes mail-lift { 45%, 60% { transform: translateY(-12px); } }
+@keyframes mail-glide { 50% { transform: translate(-10px, 9px) rotate(5deg); } }
+@keyframes mail-flash { 50% { opacity: .4; transform: scale(.55) rotate(45deg); } }
+@keyframes mail-dispatch {
+  10% { transform: translate(-11px, 4px); }
+  40% { opacity: 0; transform: translate(125px, -65px); }
+  41% { opacity: 0; transform: translate(-118px, 47px) scale(.75); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes mail-wait { to { transform: rotate(360deg); } }
+@keyframes river-cross { from { transform: translateX(-55px); } to { transform: translateX(65px); } }
+@keyframes river-flap { 50% { transform: scaleY(-.4); } }
+@keyframes river-light { to { opacity: .32; } }
+@keyframes return-arrow { 45% { transform: translateY(-32px); } 46% { transform: translateY(32px); } }
+@media (hover: hover) {
+  [data-motion="on"] .contact-profiles a:hover { transform: translateY(-2px); }
+  [data-motion="on"] .message-form[data-status="idle"] button svg,
+  [data-motion="on"] .footer-source svg { transition: transform .3s var(--glide); }
+  [data-motion="on"] .message-form[data-status="idle"] button:hover svg,
+  [data-motion="on"] .footer-source:hover svg { transform: translate(3px, -3px); }
+  [data-motion="on"] .return-top:hover svg { animation: return-arrow .55s var(--glide); }
+}
+@media (max-width: 990px) {
+  .portfolio .contact { gap: 4%; }
+  .contact-profiles { gap: 12px; }
+  .contact-profiles a { font-size: 13px; gap: 5px; }
+  .message-form { grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 22px; }
+  .message-form textarea { height: 125px; }
+  .footer-inner { font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .portfolio .contact { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-bottom: 14px; }
+  .air-mail { width: min(85%, 298px); margin-bottom: 14px; }
+  .contact-intro h2 { font-size: clamp(36px, 9vw, 44px); }
+  .contact-intro p { margin-top: 10px; }
+  .contact-address { margin-top: 12px; }
+  .contact-profiles { margin-top: 4px; gap: 6px 18px; }
+  .footer-inner { gap: 14px; padding-block: 22px 26px; }
+  .footer-credit { gap: 12px; }
+  .riverside svg { height: clamp(74px, 15vw, 110px); }
+}
+@media (max-width: 580px) {
+  /* Keep the village, birds and sun together on a narrow riverbank. */
+  .riverside svg { width: 172%; margin-left: -15%; height: auto; }
+  .river-wings { vector-effect: non-scaling-stroke; stroke-width: 1.3px; }
+}
+@media (max-width: 480px) {
+  .message-form { padding: 18px; border-radius: 17px; }
+  .footer-inner .return-top { font-size: 0; gap: 0; }
+  .footer-credit { gap: 8px; font-size: 12px; }
+  .footer-inner .brand svg { width: 32px; }
+  .footer-inner { gap: 8px; }
+  .footer-inner .footer-source { gap: 2px; font-size: 12px; }
+}
+@media (max-width: 350px) {
+  .footer-credit { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+@media (max-width: 360px) {
+  .contact-profiles { gap: 11px; }
+  .contact-profiles a { font-size: 12px; }
+  .message-form { padding: 14px; }
+}

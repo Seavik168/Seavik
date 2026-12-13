@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState, useMemo } from "react";
 import {
   ArrowUp,
-  Coffee,
   Search,
   Github,
   Sparkles,
@@ -40,11 +39,11 @@ import {
 } from "../lib/sound";
 
 const NAV_ITEMS = [
-  { label: "About", href: "/profile#about", id: "about", icon: User },
-  { label: "Stack", href: "/profile#what-i-can-do", id: "what-i-can-do", icon: Layers },
-  { label: "Experience", href: "/profile#trainings", id: "trainings", icon: Briefcase },
-  { label: "Projects", href: "/profile#work", id: "work", icon: Box },
-  { label: "Recognition", href: "/profile#awards", id: "awards", icon: Award },
+  { label: "About", href: "/#about", id: "about", icon: User },
+  { label: "Stack", href: "/#what-i-can-do", id: "what-i-can-do", icon: Layers },
+  { label: "Experience", href: "/#trainings", id: "trainings", icon: Briefcase },
+  { label: "Projects", href: "/#work", id: "work", icon: Box },
+  { label: "Recognition", href: "/#awards", id: "awards", icon: Award },
 ];
 
 export function SeavikMark({ className = "h-6 w-auto" }) {
@@ -57,7 +56,6 @@ export function SeavikMark({ className = "h-6 w-auto" }) {
 }
 
 export default function Header({
-  alwaysShowCoffee = true,
   alwaysShowBackToTop = false,
   onOpenResume,
 }) {
@@ -66,10 +64,6 @@ export default function Header({
   const [cmdQuery, setCmdQuery] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(Boolean(alwaysShowBackToTop));
-  const [coffeeCount, setCoffeeCount] = useState(37);
-  const [coffeeLoading, setCoffeeLoading] = useState(true);
-  const [justClicked, setJustClicked] = useState(false);
-  const [floaterKey, setFloaterKey] = useState(0);
   const [activeSection, setActiveSection] = useState("");
   const [soundOn, setSoundOn] = useState(true);
   const cmdInputRef = useRef(null);
@@ -88,39 +82,6 @@ export default function Header({
       playSoftClick();
     }
   };
-
-  useEffect(() => {
-    let cancelled = false;
-    let localSaved = 37;
-    try {
-      const stored = localStorage.getItem("seavik_coffee_count");
-      if (stored) {
-        const parsed = Number(stored);
-        if (Number.isFinite(parsed) && parsed > 0) localSaved = parsed;
-      }
-    } catch {}
-
-    setCoffeeCount(localSaved);
-
-    fetch("/api/coffee-count")
-      .then((res) => res.json())
-      .then((data) => {
-        if (!cancelled && typeof data.count === "number" && data.count > 0) {
-          const best = Math.max(data.count, localSaved);
-          setCoffeeCount(best);
-          try {
-            localStorage.setItem("seavik_coffee_count", String(best));
-          } catch {}
-        }
-        if (!cancelled) setCoffeeLoading(false);
-      })
-      .catch(() => {
-        if (!cancelled) setCoffeeLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   // Keyboard shortcut Cmd+K or /
   useEffect(() => {
@@ -176,41 +137,6 @@ export default function Header({
     }
   }, [cmdOpen]);
 
-  const handleCoffeeClick = async (e) => {
-    e.preventDefault();
-    setJustClicked(true);
-    setFloaterKey((prev) => prev + 1);
-
-    const previousCount = coffeeCount || 37;
-    const nextCount = previousCount + 1;
-    setCoffeeCount(nextCount);
-
-    try {
-      localStorage.setItem("seavik_coffee_count", String(nextCount));
-    } catch {}
-
-    try {
-      const res = await fetch("/api/coffee-count", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ clientCount: nextCount }),
-      });
-      const data = await res.json();
-      if (data && typeof data.count === "number" && data.count >= nextCount) {
-        setCoffeeCount(data.count);
-        try {
-          localStorage.setItem("seavik_coffee_count", String(data.count));
-        } catch {}
-      }
-    } catch {}
-  };
-
-  useEffect(() => {
-    if (!justClicked) return;
-    const timer = setTimeout(() => setJustClicked(false), 1200);
-    return () => clearTimeout(timer);
-  }, [justClicked]);
-
   useEffect(() => {
     const handleScroll = () => {
       setShowBackToTop(alwaysShowBackToTop || window.scrollY > 360);
@@ -242,14 +168,14 @@ export default function Header({
 
   const handleNavClick = (e, targetId) => {
     playSoftClick();
-    if (typeof window !== "undefined" && window.location.pathname === "/profile") {
+    if (typeof window !== "undefined" && window.location.pathname === "/") {
       const el = document.getElementById(targetId);
       if (el) {
         e.preventDefault();
         setMobileMenuOpen(false);
         setCmdOpen(false);
         el.scrollIntoView();
-        window.history.pushState(null, "", `/profile#${targetId}`);
+        window.history.pushState(null, "", `/#${targetId}`);
         setActiveSection(targetId);
       }
     } else {
@@ -264,8 +190,8 @@ export default function Header({
 
     const allSections = [
       ...NAV_ITEMS,
-      { label: "Education", href: "/profile#education", id: "education", icon: GraduationCap },
-      { label: "Contact", href: "/profile#contact", id: "contact", icon: Mail },
+      { label: "Education", href: "/#education", id: "education", icon: GraduationCap },
+      { label: "Contact", href: "/#contact", id: "contact", icon: Mail },
     ];
 
     const sections = allSections
@@ -276,7 +202,7 @@ export default function Header({
         meta: "Section",
         icon: item.icon,
         onSelect: (e) => {
-          if (window.location.pathname === "/profile") {
+          if (window.location.pathname === "/") {
             handleNavClick(e, item.id);
           } else {
             window.location.href = item.href;
@@ -599,7 +525,7 @@ export default function Header({
                 </Link>
 
                 <a
-                  href="/profile#contact"
+                  href="/#contact"
                   onClick={(e) => handleNavClick(e, "contact")}
                   className={`flex min-h-[42px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors active:scale-[0.98] ${
                     activeSection === "contact"

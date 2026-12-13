@@ -1,0 +1,253 @@
+/* ============================================================================
+   SOFTWARE ENGINEERING ARCHITECTURAL BACKDROP
+   Harmonized with the cobalt-blue (#204ff5 / #87a7ff) editorial UI in both
+   Light Mode and Dark Mode. Respects data-motion="off" & reduced-motion.
+   ============================================================================ */
+
+.eng-backdrop {
+  --eng-grid-minor: rgba(17, 19, 26, 0.042);
+  --eng-grid-major: rgba(32, 79, 245, 0.082);
+  --eng-dot: rgba(32, 79, 245, 0.16);
+  --eng-rail: rgba(17, 19, 26, 0.065);
+  --eng-tick: rgba(32, 79, 245, 0.36);
+  --eng-trace: rgba(32, 79, 245, 0.22);
+  --eng-pulse: #204ff5;
+  --eng-aura-primary: rgba(32, 79, 245, 0.085);
+  --eng-aura-secondary: rgba(14, 165, 233, 0.06);
+  --eng-aura-tertiary: rgba(99, 102, 241, 0.05);
+  --eng-spot-line: rgba(32, 79, 245, 0.16);
+  --eng-spot-glow: rgba(32, 79, 245, 0.06);
+  --cursor-x: 68vw;
+  --cursor-y: 28vh;
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--background);
+}
+
+.dark .eng-backdrop {
+  --eng-grid-minor: rgba(135, 167, 255, 0.036);
+  --eng-grid-major: rgba(135, 167, 255, 0.082);
+  --eng-dot: rgba(135, 167, 255, 0.2);
+  --eng-rail: rgba(135, 167, 255, 0.09);
+  --eng-tick: rgba(135, 167, 255, 0.42);
+  --eng-trace: rgba(135, 167, 255, 0.24);
+  --eng-pulse: #87a7ff;
+  --eng-aura-primary: rgba(37, 99, 235, 0.18);
+  --eng-aura-secondary: rgba(14, 165, 233, 0.09);
+  --eng-aura-tertiary: rgba(99, 102, 241, 0.1);
+  --eng-spot-line: rgba(135, 167, 255, 0.22);
+  --eng-spot-glow: rgba(59, 130, 246, 0.1);
+}
+
+/* 1. Soft architectural ambient lighting */
+.eng-bg-atmosphere {
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(46% 38% at 78% 12%, var(--eng-aura-primary), transparent 70%),
+    radial-gradient(40% 34% at 14% 48%, var(--eng-aura-secondary), transparent 72%),
+    radial-gradient(44% 36% at 84% 86%, var(--eng-aura-tertiary), transparent 72%);
+  transform: translate3d(0, 0, 0);
+}
+
+.eng-backdrop[data-motion="on"] .eng-bg-atmosphere {
+  animation: eng-aura-breathe 18s ease-in-out infinite alternate;
+}
+
+@keyframes eng-aura-breathe {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(-1.2%, 1.4%, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+/* 2. Dual-scale engineering blueprint grid + major coordinate dots */
+.eng-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 0 0, var(--eng-dot) 1.25px, transparent 1.25px),
+    linear-gradient(to right, var(--eng-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--eng-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--eng-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--eng-grid-minor) 1px, transparent 1px);
+  background-size:
+    112px 112px,
+    112px 112px,
+    112px 112px,
+    28px 28px,
+    28px 28px;
+  background-position: top center;
+  mask-image: radial-gradient(ellipse 92% 86% at 50% 34%, black 38%, rgba(0, 0, 0, 0.35) 76%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 34%, black 38%, rgba(0, 0, 0, 0.35) 76%, transparent 100%);
+}
+
+/* 3. Interactive cursor-illuminated engineering grid spotlight */
+.eng-bg-spotlight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background-image:
+    radial-gradient(420px circle at var(--cursor-x) var(--cursor-y), var(--eng-spot-glow), transparent 68%),
+    linear-gradient(to right, var(--eng-spot-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--eng-spot-line) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  background-position: 0 0, top center, top center;
+  mask-image: radial-gradient(360px circle at var(--cursor-x) var(--cursor-y), black 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+  -webkit-mask-image: radial-gradient(360px circle at var(--cursor-x) var(--cursor-y), black 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+}
+
+.eng-backdrop[data-motion="on"][data-pointer="active"] .eng-bg-spotlight {
+  opacity: 1;
+}
+
+/* 4. Architectural vertical alignment rails flanking the 1140px workspace */
+.eng-bg-rails {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: min(calc(86% + 56px), 1196px);
+  transform: translateX(-50%);
+  border-inline: 1px dashed var(--eng-rail);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%);
+}
+
+.eng-rail-tick {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+}
+
+.eng-rail-tick::before,
+.eng-rail-tick::after {
+  content: "";
+  position: absolute;
+  background: var(--eng-tick);
+}
+
+.eng-rail-tick::before {
+  left: 0;
+  top: 4px;
+  width: 9px;
+  height: 1px;
+}
+
+.eng-rail-tick::after {
+  left: 4px;
+  top: 0;
+  width: 1px;
+  height: 9px;
+}
+
+.eng-rail-tick-tl { top: 96px; left: -5px; }
+.eng-rail-tick-tr { top: 96px; right: -5px; }
+.eng-rail-tick-bl { bottom: 132px; left: -5px; }
+.eng-rail-tick-br { bottom: 132px; right: -5px; }
+
+/* 5. Outer-gutter orthogonal signal bus traces (wide desktop only) */
+.eng-bg-traces {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--eng-trace);
+}
+
+.eng-trace-line {
+  stroke-width: 1.15;
+}
+
+.eng-trace-node {
+  fill: var(--background);
+  stroke: var(--eng-tick);
+  stroke-width: 1.35;
+}
+
+.eng-trace-pulse {
+  stroke: var(--eng-pulse);
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-dasharray: 10 92;
+  stroke-dashoffset: 102;
+  opacity: 0;
+}
+
+.eng-backdrop[data-motion="on"] .eng-trace-pulse {
+  opacity: 0.72;
+  animation: eng-signal-travel 9.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.eng-backdrop[data-motion="on"] .eng-trace-pulse-delayed {
+  animation-delay: -4.75s;
+}
+
+@keyframes eng-signal-travel {
+  0% {
+    stroke-dashoffset: 104;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  82% {
+    opacity: 0.72;
+  }
+  100% {
+    stroke-dashoffset: -12;
+    opacity: 0;
+  }
+}
+
+/* 6. Whisper-quiet tactile noise texture */
+.eng-bg-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.dark .eng-bg-grain {
+  opacity: 0.04;
+}
+
+/* Keep small viewports uncluttered and ultra-legible */
+@media (max-width: 1240px) {
+  .eng-bg-traces {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .eng-bg-rails {
+    display: none;
+  }
+  .eng-bg-grid {
+    background-size:
+      96px 96px,
+      96px 96px,
+      96px 96px,
+      24px 24px,
+      24px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eng-backdrop .eng-bg-atmosphere,
+  .eng-backdrop .eng-trace-pulse {
+    animation: none !important;
+  }
+  .eng-backdrop .eng-bg-spotlight {
+    display: none;
+  }
+}

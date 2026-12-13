@@ -4,5 +4,5 @@ import React from "react";
 import Header from "./Header";
 
 export default function WorkHeader() {
-  return <Header alwaysShowCoffee alwaysShowBackToTop />;
+  return <Header alwaysShowBackToTop />;
 }

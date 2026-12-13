@@ -1,5 +1,24 @@
 import "./globals.css";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "../components/ThemeProvider";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const viewport = {
   width: "device-width",
@@ -17,7 +36,7 @@ export const metadata = {
     "Portfolio of Mao Seavik (Seavik) — Software Engineer building scalable full-stack web applications, backend APIs, relational data systems, and AI-powered products.",
   icons: {
     icon: [
-      { url: "/favicon.svg?v=4", type: "image/svg+xml" },
+      { url: "/favicon.svg?v=5", type: "image/svg+xml" },
       { url: "/favicon.ico?v=4", sizes: "32x32" },
     ],
     shortcut: "/favicon.ico?v=4",
@@ -52,7 +71,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <meta name="theme-color" content="#ffffff" />
         <script
@@ -60,11 +83,8 @@ export default function RootLayout({ children }) {
             __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);if(d){document.documentElement.classList.add('dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#09090b');}}catch(e){}})();`,
           }}
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
       </head>
-      <body>
+      <body className="font-sans antialiased">
         <ThemeProvider>
           {children}
         </ThemeProvider>
