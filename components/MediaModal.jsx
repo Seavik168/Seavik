@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   X,
   ExternalLink,
@@ -13,8 +13,10 @@ import {
   File,
 } from "lucide-react";
 import { isPdf, isImage, getFormatLabel, getFileBasename } from "../lib/media";
+import { playCollapseSound, playSoftClick, playTickClick } from "../lib/sound";
 
 export default function MediaModal({ isOpen, onClose, media }) {
+  const dialog = useRef(null);
   const [zoom, setZoom] = useState(1);
   const [loading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
@@ -41,30 +43,39 @@ export default function MediaModal({ isOpen, onClose, media }) {
     };
   }, [isOpen, url]);
 
-  // Handle ESC key to close
+  // Keep keyboard focus in the preview and restore it to the opener on close.
   useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
+    const element = dialog.current;
+    if (!isOpen || !element) return;
+    element.showModal();
+    return () => element.close();
+  }, [isOpen, url]);
 
   if (!isOpen || !url) return null;
 
-  const handleZoomIn = () => setZoom((prev) => Math.min(prev + 0.25, 3));
-  const handleZoomOut = () => setZoom((prev) => Math.max(prev - 0.25, 0.5));
-  const handleZoomReset = () => setZoom(1);
+  const handleZoomIn = () => {
+    playTickClick();
+    setZoom((prev) => Math.min(prev + 0.25, 3));
+  };
+  const handleZoomOut = () => {
+    playTickClick();
+    setZoom((prev) => Math.max(prev - 0.25, 0.5));
+  };
+  const handleZoomReset = () => {
+    playTickClick();
+    setZoom(1);
+  };
+  const handleClose = () => {
+    playCollapseSound();
+    onClose();
+  };
 
   return (
-    <div
+    <dialog
+      ref={dialog}
       className="media-modal-overlay"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
+      onClick={handleClose}
+      onCancel={handleClose}
       aria-label={title}
     >
       <div
@@ -151,6 +162,7 @@ export default function MediaModal({ isOpen, onClose, media }) {
               className="media-modal-btn media-modal-btn--highlight"
               title="Open raw file in new tab"
               aria-label="Open raw file in new tab"
+              onClick={() => playSoftClick()}
             >
               <ExternalLink size={16} />
               <span className="media-modal-btn-text">Open Tab</span>
@@ -163,6 +175,7 @@ export default function MediaModal({ isOpen, onClose, media }) {
               className="media-modal-btn"
               title="Download File"
               aria-label="Download File"
+              onClick={() => playSoftClick()}
             >
               <Download size={16} />
               <span className="media-modal-btn-text">Download</span>
@@ -172,7 +185,7 @@ export default function MediaModal({ isOpen, onClose, media }) {
             <button
               type="button"
               className="media-modal-btn media-modal-btn--close"
-              onClick={onClose}
+              onClick={handleClose}
               title="Close (Esc)"
               aria-label="Close modal"
             >
@@ -267,6 +280,6 @@ export default function MediaModal({ isOpen, onClose, media }) {
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

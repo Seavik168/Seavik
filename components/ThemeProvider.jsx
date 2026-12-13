@@ -57,6 +57,11 @@ export function ThemeProvider({ children }) {
       Math.max(y, window.innerHeight - y)
     );
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      applyTheme(next);
+      return;
+    }
+
     // Preferred path: native View Transitions — animates the real
     // old/new DOM snapshots instead of a stand-in colored overlay.
     if (typeof document.startViewTransition === "function") {

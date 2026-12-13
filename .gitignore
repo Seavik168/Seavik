@@ -30,8 +30,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# Compiled Astro homepage
-/public/portfolio-home/
-/homepage/.astro/
-/homepage/node_modules/

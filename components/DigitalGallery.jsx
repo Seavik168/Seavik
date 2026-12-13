@@ -58,7 +58,7 @@ export default function DigitalGallery({ projects = [] }) {
                   alt={hero.title}
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/hero:scale-105"
                   onError={(e) => {
-                    e.currentTarget.src = "/images/profile.png";
+                    e.currentTarget.src = "/images/about/profile.png";
                   }}
                 />
                 <span className="absolute top-2.5 right-2.5 rounded bg-black/75 px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
@@ -135,7 +135,7 @@ export default function DigitalGallery({ projects = [] }) {
                         alt={project.title}
                         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/dcard:scale-105"
                         onError={(e) => {
-                          e.currentTarget.src = "/images/profile.png";
+                          e.currentTarget.src = "/images/about/profile.png";
                         }}
                       />
                     )}

@@ -10,8 +10,10 @@ module.exports = (phase) => ({
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
-  async rewrites() {
-    return [{ source: "/", destination: "/portfolio-home/index.html" }];
+  async redirects() {
+    return ["/profile", "/overview", "/animated", "/portfolio-home/index.html"].map(source => ({
+      source, destination: "/", permanent: true,
+    }));
   },
   async headers() {
     return [

@@ -1,0 +1,14 @@
+import Portfolio from "../components/Portfolio";
+import "./backdrop.css";
+import "./portfolio.css";
+import "./motion.css";
+import "./about.css";
+import "./organizations.css";
+import "./selected-projects.css";
+import "./contact.css";
+
+export const metadata = { alternates: { canonical: "/" } };
+
+export default function Home() {
+  return <Portfolio />;
+}

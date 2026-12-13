@@ -1,0 +1,313 @@
+export const STACK_CATEGORIES = [
+  {
+    category: "Backend & APIs",
+    items: [
+      { title: "Python", logo: "/images/logos/python.png", href: "https://www.python.org" },
+      { title: "FastAPI", logo: "/images/logos/fastapi.svg", href: "https://fastapi.tiangolo.com" },
+      { title: "Flask", logo: "/images/logos/flask.png", href: "https://flask.palletsprojects.com" },
+      { title: "Laravel", logo: "/images/logos/laravel.svg", href: "https://laravel.com" },
+      { title: "PHP", logo: "/images/logos/php.png", href: "https://www.php.net" },
+      { title: "LangChain", logo: "/images/logos/langchain.svg", href: "https://www.langchain.com" },
+    ],
+  },
+  {
+    category: "Frontend & Web",
+    items: [
+      { title: "React", logo: "/images/logos/react.png", href: "https://react.dev" },
+      { title: "JavaScript", logo: "/images/logos/js.png", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
+      { title: "Vue 3", logo: "/images/logos/vue.svg", href: "https://vuejs.org" },
+      { title: "Streamlit", logo: "/images/logos/streamlit.svg", href: "https://streamlit.io" },
+      { title: "Figma", logo: "/images/workspace/figma.png", href: "https://www.figma.com" },
+    ],
+  },
+  {
+    category: "Databases & DevOps",
+    items: [
+      { title: "PostgreSQL", logo: "/images/logos/postgresql.svg", href: "https://www.postgresql.org" },
+      { title: "MySQL", logo: "/images/logos/mysql.svg", href: "https://www.mysql.com" },
+      { title: "Docker", logo: "/images/workspace/docker.svg", href: "https://www.docker.com" },
+      { title: "VS Code", logo: "/images/workspace/visual-studio-code.svg", href: "https://code.visualstudio.com" },
+      { title: "Jupyter", logo: "/images/logos/jupyter.svg", href: "https://jupyter.org" },
+    ],
+  },
+  {
+    category: "Applied AI & Data",
+    items: [
+      { title: "PyTorch", logo: "/images/logos/pytorch.svg", href: "https://pytorch.org" },
+      { title: "TensorFlow", logo: "/images/logos/tensorflow.svg", href: "https://www.tensorflow.org" },
+      { title: "Hugging Face", logo: "/images/logos/huggingface.svg", href: "https://huggingface.co/Maoseavik" },
+      { title: "Scikit-learn", logo: "/images/logos/scikitlearn.svg", href: "https://scikit-learn.org" },
+      { title: "NumPy", logo: "/images/logos/numpy.svg", href: "https://numpy.org" },
+      { title: "Pandas", logo: "/images/logos/pandas.svg", href: "https://pandas.pydata.org" },
+      { title: "Matplotlib", logo: "/images/logos/matplotlib.svg", href: "https://matplotlib.org" },
+      { title: "LoRA / PEFT", logo: "/images/logos/huggingface.svg", href: "https://github.com/huggingface/peft" },
+    ],
+  },
+];
+
+export const WHAT_I_CAN_DO = [
+  {
+    group: "Backend & API Architecture",
+    description:
+      "Designing high-performance async services, RESTful APIs, relational database schemas, authentication flows, and payment gateway integrations (Bakong KHQR) with Python, FastAPI, Flask, Laravel, and PostgreSQL.",
+    items: [
+      "Python 3.12+",
+      "FastAPI",
+      "Flask",
+      "Laravel",
+      "PHP",
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "RESTful APIs",
+      "Docker",
+      "Git & GitHub",
+      "Bakong KHQR",
+    ],
+  },
+  {
+    group: "Full-Stack Web Engineering",
+    description:
+      "Building responsive, production-ready web platforms, developer communities, real-time dashboards, and Telegram Mini Apps with clean component systems, modern JavaScript/TypeScript, React, and Vue 3.",
+    items: [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "Next.js",
+      "Vue 3",
+      "Tailwind CSS",
+      "Node.js",
+      "Telegram Mini Apps",
+      "Streamlit",
+      "Figma",
+      "Responsive UI",
+      "Performance & SEO",
+    ],
+  },
+  {
+    group: "Applied AI & Data Systems",
+    description:
+      "Integrating intelligent automation, LLM fine-tuning (LoRA/PEFT, GGUF), agentic RAG workflows, and automated data pipelines directly into production software using PyTorch, Hugging Face, LangChain, and Pandas.",
+    items: [
+      "PyTorch",
+      "TensorFlow",
+      "Hugging Face",
+      "LangChain",
+      "Scikit-learn",
+      "NumPy",
+      "Pandas",
+      "Matplotlib",
+      "LoRA / PEFT",
+      "GGUF Quantization",
+      "AI Agents & RAG",
+      "ZeroGPU Spaces",
+    ],
+  },
+];
+
+export const EXPERIENCE = [
+  {
+    id: "hf-ml-engineering",
+    companyName: "Independent software and open-source AI projects",
+    location: "Phnom Penh, Cambodia",
+    locationType: "Remote / Open Source",
+    title: "Software Engineer — Full-Stack, Backend & Applied AI",
+    period: { start: "2024", end: null },
+    desc: "I build full-stack platforms, asynchronous APIs, and AI tools for agriculture and commerce.",
+    highlights: [
+      "Designed ChhlatAI (OmniChat CRM) and automated Bakong KHQR checkout with multimodal payment slip verification.",
+      "Built the KRAMAKH developer community and Digital Keys PRO, a Telegram Mini App.",
+      "Used Python data pipelines to train four agricultural language models. Published the open-source models and GGUF builds for edge devices on Hugging Face.",
+      "Deployed production cloud inference apps on Hugging Face ZeroGPU (5.7 TFLOPS) and Streamlit.",
+    ],
+    tags: [
+      "Python",
+      "FastAPI",
+      "React",
+      "PostgreSQL",
+      "Docker",
+      "LangChain",
+      "PyTorch & TensorFlow",
+      "Hugging Face",
+      "Streamlit",
+    ],
+    certificates: [
+      { name: "Hugging Face Profile & Model Hub (hf.co/Maoseavik)", link: "https://huggingface.co/Maoseavik" },
+      { name: "ChhlatAI - OmniChat CRM Architecture (GitHub)", link: "https://github.com/Seavik2142/ChhlatAI" },
+      { name: "AgriSystem AI Expert System (GitHub)", link: "https://github.com/CHHORNGL/Project_Assignment" },
+    ],
+    images: [
+      "/images/experience/huggingface.png",
+      "/images/ChhlatAI/Landing_page.png",
+      "/images/Agricultureexp/preview.png",
+    ],
+  },
+  {
+    id: "kru-backend",
+    companyName: "KRU IT Solution & ETEC Center",
+    location: "Phnom Penh, Cambodia",
+    locationType: "On-site",
+    title: "Backend Development Internship",
+    subtitle: "API Architecture, Relational Databases & MVC Systems",
+    employmentType: "Internship · 10 Weeks",
+    period: { start: "Jul 2026", end: "Oct 2026" },
+    desc: "Worked with the KRU IT Solution team on a travel platform, from the first MySQL schema to server-side authentication.",
+    highlights: [
+      "Developed backend functionality for a tour and travel management platform using PHP and Laravel MVC.",
+      "Designed relational database schemas, REST API endpoints, and role-based authentication.",
+    ],
+    tags: ["Laravel", "PHP", "MySQL", "REST API", "MVC Architecture", "Git"],
+    certificates: [
+      { name: "Certificate of Completion (PDF)", link: "/certificates/1.pdf" },
+    ],
+    images: [
+      "/images/experience/Etec/1.jpeg",
+      "/images/experience/Etec/2.jpeg",
+      "/images/experience/Etec/3.jpeg",
+    ],
+  },
+  {
+    id: "norton-ai-innovation",
+    companyName: "Norton University — Department of Computer Studies",
+    location: "Phnom Penh, Cambodia",
+    locationType: "Competition",
+    title: "AI Expert System & Innovation 2026 (Team Lead)",
+    subtitle: "Agriculture Expert System",
+    employmentType: "Academic Competition",
+    period: { start: "Feb 2026", end: "Sep 2026" },
+    desc: "Led a team of four in building a tool that helps farmers identify crop diseases and plan around local weather risks.",
+    highlights: [
+      "Collected, cleaned, and structured agricultural symptom datasets using Python, Pandas, and NumPy.",
+      "Fine-tuned domain-adapted language models and rule-based diagnostic scoring with PyTorch, Hugging Face, and Flask.",
+      "Supported bilingual English and Khmer interfaces for rural farmers and agricultural specialists.",
+    ],
+    tags: ["PyTorch", "Hugging Face", "Pandas", "Scikit-learn", "Flask", "PostgreSQL"],
+    certificates: [
+      { name: "AI Innovation Certificate (PDF)", link: "/certificates/3.pdf" },
+    ],
+    images: [
+      "/images/experience/innovation/1.jpeg",
+      "/images/experience/innovation/2.jpeg",
+      "/images/experience/innovation/3.jpeg",
+      "/images/experience/innovation/4.jpeg",
+      "/images/experience/innovation/5.jpeg",
+    ],
+  },
+  {
+    id: "dict-va",
+    companyName: "Department of Information and Communications Technology",
+    location: "Phnom Penh, Cambodia",
+    locationType: "Training",
+    title: "Virtual Assistance & Digital Operations",
+    subtitle: "AI Productivity Workflows & Data Validation",
+    employmentType: "Professional Training",
+    period: { start: "2026", end: "2026" },
+    desc: "Completed intensive practical training in virtual assistance fundamentals, AI-powered productivity workflows, client outreach, data validation, and digital content scheduling.",
+    highlights: [
+      "Automated digital operations, structured data validation, and workflow documentation.",
+    ],
+    tags: ["Workflow Automation", "Data Validation", "Digital Operations"],
+    certificates: [],
+    images: [
+      "/images/experience/va/1.jpeg",
+      "/images/experience/va/2.jpeg",
+    ],
+  },
+];
+
+export const EDUCATION = [
+  {
+    id: "norton-cs",
+    school: "Norton University",
+    degree: "Bachelor of Computer Science (B.Sc.)",
+    fieldOfStudy: "Software Development & Artificial Intelligence",
+    period: { start: "Oct 2024", end: "Dec 2028 (expected)" },
+    description:
+      "I study software engineering, artificial intelligence, algorithms, and databases. I completed my foundation year (2023–2024) with distinguished academic standing and lead student teams in research and competitions.",
+    certificate: { name: "Foundation Year Certificate (PDF)", link: "/certificates/2.pdf" },
+    images: [
+      "/images/experience/Chill/1.jpeg",
+      "/images/experience/Chill/2.jpeg",
+      "/images/experience/Chill/3.jpeg",
+    ],
+    skills: [
+      "Artificial Intelligence",
+      "Data Structures",
+      "Analysis of Algorithms",
+      "Database Management",
+      "Systems Programming",
+      "Software Methodology",
+      "Computer Architecture",
+      "Student Team Leader",
+    ],
+  },
+  {
+    id: "salait-fullstack",
+    school: "SalaIT",
+    degree: "Intensive Engineering Program",
+    fieldOfStudy: "Full-Stack Software Development",
+    period: { start: "Feb 2025", end: "Apr 2026" },
+    description:
+      "Completed hands-on full-stack software engineering training covering modern web architectures, RESTful APIs, relational database design with PostgreSQL, and production deployment workflows.",
+    skills: ["React", "TypeScript", "Node.js", "PostgreSQL", "REST APIs", "Docker"],
+  },
+];
+
+export const SUPPORTED_COMPANIES = [
+  {
+    id: "aba-bank",
+    name: "ABA Bank",
+    logo: "/images/partners/aba-bank.png",
+    role: "Payment verification",
+    detail: "ChhlatAI checks payment slips for transactions made through Bakong KHQR and ABA PayWay.",
+  },
+  {
+    id: "norton-cs",
+    name: "Norton University",
+    logo: "/images/partners/kru-it.png",
+    role: "Computer science",
+    detail: "I study computer science and led a student team in Norton’s 2026 AI innovation competition.",
+  },
+  {
+    id: "angkor-green",
+    name: "Angkor Green",
+    logo: "/images/partners/angkor-green.png",
+    role: "Crop research",
+    detail: "Angkor Green’s crop disease information helped inform the diagnostic knowledge base for AgriSystem AI.",
+  },
+  {
+    id: "kru-it-etec",
+    name: "KRU IT Solution",
+    logo: "/images/partners/etec-center.png",
+    role: "Backend internship",
+    detail: "I built Laravel APIs and MySQL databases during a ten-week internship with KRU IT Solution and ETEC Center.",
+  },
+  {
+    id: "dg-academy",
+    name: "DG Academy",
+    logo: "/images/partners/dg-academy.png",
+    role: "Digital education",
+    detail: "A technology education partner focused on digital skills and software innovation.",
+  },
+  {
+    id: "bakong-khqr",
+    name: "Bakong (NBC)",
+    logo: "/images/partners/canadia-bank.png",
+    role: "KHQR payments",
+    detail: "ChhlatAI uses Bakong KHQR for checkout and automated payment verification.",
+  },
+  {
+    id: "sala-it",
+    name: "Sala-IT",
+    logo: "/images/partners/sala-it.png",
+    role: "Full-stack training",
+    detail: "I completed a full-stack program covering React, TypeScript, PostgreSQL, and Docker.",
+  },
+  {
+    id: "cambodia-academic-space",
+    name: "Cambodia Academic Space",
+    logo: "/images/partners/as-tech.png",
+    role: "Research community",
+    detail: "An academic community for computer science research and student-led technology projects.",
+  },
+];

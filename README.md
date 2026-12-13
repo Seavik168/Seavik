@@ -1,6 +1,6 @@
-# Mao Seavik’s portfolio
+# Mao Seavik’s Portfolio
 
-The animated homepage uses Astro, GSAP, and Lenis. Next.js serves it at the root alongside the detailed profile, project archive, and API routes.
+Next.js portfolio at `/`, searchable project archive at `/work` (aliased at `/projects`), and live GitHub contribution activity via `/api/github-contributions`.
 
 ## Development
 
@@ -9,15 +9,17 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. The development command builds the Astro homepage before starting Next.js. After editing Astro components, run `npm run build:home` and refresh the page. For a production preview, run `npm run build` followed by `npm start`.
+Open http://localhost:3000. For a production build, run `npm run build` followed by `npm start`.
 
-## Content
+## Architecture
 
-- `homepage/src/components/` contains the animated introduction, biography, skills, work gallery, personal photos, and contact scene.
-- `lib/projects.js` supplies the projects for the homepage and the archive. Media is served from `public/images/`.
-- `/profile` contains the full résumé, certificates, and experience. `/work` contains the searchable project archive.
-- `/overview` provides the reduced-motion view. Visitors who prefer reduced motion can still choose the animated portfolio.
+- `app/page.jsx`, `components/Portfolio.jsx`, `app/portfolio.css`, and `app/backdrop.css` power the main Software Engineering portfolio, animated coding desk (`components/DeskScene.jsx`), and live coding workbench (`components/CodeWorkbench.jsx`).
+- `components/About.jsx`, `components/Activity.jsx`, `components/PhnomPenh.jsx`, and `app/about.css` define the biography, live GitHub activity graph, and Phnom Penh riverfront illustration.
+- `components/Organizations.jsx` and `app/organizations.css` showcase partner organizations and technology stack.
+- `components/SelectedProjects.jsx`, `app/work/page.jsx`, and `lib/projects.js` power the featured projects showcase and full archive.
+- `data/profile.js` and `data/certificates.js` store experience, education, skills, organizations, and certificates. Static assets live in `public/`.
+- Typography uses self-hosted variable `Inter`, `Plus Jakarta Sans`, and `JetBrains Mono` loaded via `next/font/google` in `app/layout.jsx`.
 
 ## Attribution
 
-The animated homepage adapts Antoine Wodniack’s [AW-2025-Portfolio](https://github.com/AntoineW/AW-2025-Portfolio/tree/c33251d9337d21a957955afdcc2c9dbb41c67aba). The adaptation replaces the personal content, branding, contact details, and gallery media and integrates the homepage into this portfolio. The upstream homepage is licensed under [CC BY-NC 4.0](homepage/LICENSE.md).
+An earlier layout foundation adapted Antoine Wodniack’s [AW-2025-Portfolio](https://github.com/AntoineW/AW-2025-Portfolio/tree/c33251d9337d21a957955afdcc2c9dbb41c67aba) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
