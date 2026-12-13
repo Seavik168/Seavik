@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "build:home": "npm run build --workspace=portfolio-homepage",
+    "predev": "npm run build:home",
+    "prebuild": "npm run build:home"
   },
   "dependencies": {
     "next": "^14.2.5",
@@ -18,5 +21,8 @@
     "autoprefixer": "^10.4.19",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.4"
-  }
+  },
+  "workspaces": [
+    "homepage"
+  ]
 }

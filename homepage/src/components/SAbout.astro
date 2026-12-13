@@ -1,0 +1,899 @@
+---
+const skills = [
+  { area: 'Web', tools: 'React · Laravel' },
+  { area: 'API', tools: 'FastAPI · PostgreSQL' },
+  { area: 'AI', tools: 'PyTorch · LangChain' },
+]
+const background = [
+  ['Computer science', 'Norton University'],
+  ['Backend development intern', 'KRU IT Solution'],
+  ['Agriculture Expert System', 'Team lead · AI Innovation 2026'],
+  ['Full-stack development', 'SalaIT'],
+  ['Virtual assistance', 'Digital operations training'],
+]
+---
+
+<section id="about" class="s-about" data-intersect>
+  <div class="s__inner js-inner">
+    <div class="s__content">
+      <div class="identity">
+        <img src="/images/about/profile-mono-light.jpg" width="76" height="76" loading="lazy" alt="Mao Seavik" />
+        <h2>About me</h2>
+      </div>
+      <p class="lead">I’m Mao Seavik, a software engineer and computer science student in Phnom Penh.</p>
+      <p>I build web applications and APIs. My work includes a crop diagnosis tool for Khmer and English speakers and ChhlatAI, an inbox that helps merchants manage customer conversations and payments.</p>
+      <div class="profile-links">
+        <a href="/profile">Full profile <span aria-hidden="true">↗</span></a>
+        <a href="/profile#awards">Certificates <span aria-hidden="true">↗</span></a>
+        <a href="/resume/Mao%20Seavik_Resume.pdf">Résumé <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <h2 class="s__title">Skills &amp; experience</h2>
+    <ul class="s__awards">
+      {skills.map(({ area, tools }) => (
+        <li class="s__award skill js-award">
+          <div class="s__award__inner">
+            <strong>{area}</strong>
+            <span>{tools}</span>
+          </div>
+          <span class="s__award__mask" />
+        </li>
+      ))}
+      {background.map(([name, detail]) => (
+        <li class="s__award experience js-award">
+          <div class="s__award__inner">
+            <strong>{name}</strong>
+            <span>{detail}</span>
+          </div>
+          <span class="s__award__mask" />
+        </li>
+      ))}
+    </ul>
+  </div>
+  <svg class="s__grid js-grid">
+    <path class="js-path" d=""></path>
+  </svg>
+
+  <canvas class="s__canvas js-canvas"></canvas>
+</section>
+
+<script>
+  import Emitter from '../utils/Emitter'
+  import Ticker from '../utils/Ticker'
+
+  class Section {
+    el: HTMLElement
+    inner: HTMLElement
+    svg: HTMLElement
+    path: HTMLElement
+    canvas: HTMLCanvasElement
+    ctx: CanvasRenderingContext2D
+    awards: NodeListOf<HTMLElement>
+
+    smileyImages: {
+      main: HTMLImageElement
+      contrasted: HTMLImageElement
+    }
+
+    bounding: {
+      left: number
+      top: number
+      width: number
+      height: number
+      innerWidth: number
+      innerHeight: number
+      offsetY: number
+    }
+
+    scroll: {
+      start: number
+      end: number
+      p: number
+      sp: number
+    }
+
+    lines: any[]
+    smileys: any[]
+
+    isPaused: boolean
+    isForced: boolean
+
+    /**
+     * Constructor
+     */
+    constructor() {
+      // Elements
+      this.el = document.querySelector('.s-about')
+      this.inner = this.el.querySelector('.js-inner')
+      this.svg = this.el.querySelector('.js-grid')
+      this.path = this.el.querySelector('.js-path')
+      ;(this.canvas = document.querySelector('.js-canvas')),
+        (this.ctx = this.canvas.getContext('2d'))
+      this.awards = this.el.querySelectorAll('.js-award')
+
+      // Properties
+      this.lines = []
+      this.smileys = []
+
+      this.isPaused = true
+      this.isForced = false
+
+      // Init
+      if (document.readyState === 'complete') {
+        Ticker.nextTick(this.init, this)
+      } else {
+        Emitter.once('siteLoaded', this.init, this)
+      }
+    }
+
+    /**
+     * Init
+     */
+    init() {
+      this.createSmiley()
+
+      this.setSize()
+      this.setScroll()
+
+      this.bindEvents()
+
+      if (this.el.classList.contains('is-in-view') && this.isPaused) {
+        this.isPaused = false
+        Emitter.on('tick', this.tick, this)
+      }
+    }
+
+    /**
+     * Bind events
+     */
+    bindEvents() {
+      Emitter.on('resize', this.onResize, this)
+      Emitter.on('scroll', this.onScroll, this)
+
+      // Reveal on scroll
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && (!entry.target.matches('.js-award') || entry.intersectionRatio >= .5)) {
+              entry.target.classList.add('is-revealed')
+              observer.unobserve(entry.target)
+            }
+          })
+        },
+        {
+          threshold: [0, 0.5],
+        }
+      )
+
+      this.awards.forEach((award) => {
+        observer.observe(award)
+
+        const awardInteraction = this.onAwardInteraction.bind(this, award)
+        award.addEventListener('mouseenter', awardInteraction, {
+          passive: true,
+        })
+        award.addEventListener('touchstart', awardInteraction, {
+          passive: true,
+        })
+      })
+
+      this.inner.querySelectorAll('.s__content > *').forEach(item => observer.observe(item))
+
+      this.el.addEventListener('intersect', this.onIntersect.bind(this), {
+        passive: true,
+      })
+    }
+
+    /**
+     * Resize handler
+     */
+    onResize(widthChanged, heightChanged) {
+      if (widthChanged) {
+        this.setSize()
+        this.setScroll()
+
+        this.isForced = true
+      }
+    }
+
+    /**
+     * Scroll handler
+     */
+    onScroll(scrollY) {
+      const { scroll } = this
+
+      const trigger = scrollY + window.safeHeight
+
+      if (trigger < scroll.start) {
+        scroll.p = 0
+      } else if (trigger > scroll.end) {
+        scroll.p = 1
+      } else {
+        scroll.p = (trigger - scroll.start) / (scroll.end - scroll.start)
+      }
+    }
+
+    /**
+     * Intersect handler
+     */
+    onIntersect(e) {
+      this.isPaused = !e.detail.isIntersecting
+
+      if (this.isPaused) {
+        Emitter.off('tick', this.tick, this)
+      } else {
+        Emitter.on('tick', this.tick, this)
+      }
+    }
+
+    /**
+     * Award interaction handler
+     */
+    onAwardInteraction(award) {
+      award.classList.add('is-active')
+
+      this.throwSmileys(award)
+
+      setTimeout(() => {
+        award.classList.remove('is-active')
+      }, 100)
+    }
+
+    /**
+     * Create smiley
+     */
+    createSmiley() {
+      const mainImg = new Image(100, 100)
+      mainImg.src = '/portfolio-home/images/asset-smiley--main.svg'
+
+      const contrastedImg = new Image(100, 100)
+      contrastedImg.src = '/portfolio-home/images/asset-smiley--contrasted.svg'
+
+      this.smileyImages = {
+        main: mainImg,
+        contrasted: contrastedImg,
+      }
+    }
+
+    /**
+     * Set size
+     */
+    setSize() {
+      const { canvas, svg } = this
+
+      const bounding = this.el.getBoundingClientRect()
+
+      this.bounding = {
+        left: bounding.left,
+        top: bounding.top,
+        width: this.el.clientWidth,
+        height: this.el.clientHeight,
+        innerWidth: this.inner.clientWidth,
+        innerHeight: this.inner.clientHeight,
+        offsetY: 0,
+      }
+
+      svg.style.width = `${this.bounding.width}px`
+      svg.style.height = `${this.bounding.height}px`
+
+      canvas.width = this.bounding.width
+      canvas.height = this.bounding.height
+    }
+
+    /**
+     * Set scroll
+     */
+    setScroll() {
+      const { bounding } = this
+
+      this.scroll = {
+        start: bounding.top + window.scrollY,
+        end:
+          bounding.top + window.scrollY + bounding.height + window.safeHeight,
+        p: 0,
+        sp: 0,
+      }
+
+      this.onScroll(window.scrollY)
+      this.scroll.sp = this.scroll.p
+    }
+
+    /**
+     * Set lines
+     */
+    setLines() {
+      const { bounding } = this
+
+      this.lines = []
+
+      // Calculate gaps and inner position
+      const innerX = (bounding.width - bounding.innerWidth) / 2
+      const innerY =
+        (bounding.height - bounding.innerHeight) / 2 + bounding.offsetY
+
+      const vLines = window.safeWidth > 767 ? 12 : 8
+      const hLines = 4
+
+      const outerGapX = bounding.width / vLines
+      const outerGapY = bounding.height / vLines
+      const innerGapX = bounding.innerWidth / vLines
+      const innerGapY = bounding.innerHeight / vLines
+      const hGap = 1 / hLines
+
+      // Corner lines
+      const outer = {
+        x1: 0,
+        x2: bounding.width,
+        y1: 0,
+        y2: bounding.height,
+      }
+      const inner = {
+        x1: innerX,
+        x2: innerX + bounding.innerWidth,
+        y1: innerY,
+        y2: innerY + bounding.innerHeight,
+      }
+      const corners = []
+
+      // Top left
+      corners.push([
+        { x: outer.x1, y: outer.y1 },
+        { x: inner.x1, y: inner.y1 },
+      ])
+
+      // Top right
+      corners.push([
+        { x: outer.x2, y: outer.y1 },
+        { x: inner.x2, y: inner.y1 },
+      ])
+
+      // Bottom right
+      corners.push([
+        { x: outer.x2, y: outer.y2 },
+        { x: inner.x2, y: inner.y2 },
+      ])
+
+      // Bottom left
+      corners.push([
+        { x: outer.x1, y: outer.y2 },
+        { x: inner.x1, y: inner.y2 },
+      ])
+
+      // Top & bottom lines, vertical
+      for (let i = 1; i < vLines; i++) {
+        this.lines.push([
+          { x: outerGapX * i, y: outer.y1 },
+          { x: innerX + innerGapX * i, y: inner.y1 },
+        ])
+
+        this.lines.push([
+          { x: outerGapX * i, y: outer.y2 },
+          { x: innerX + innerGapX * i, y: inner.y2 },
+        ])
+      }
+
+      // Top lines, horizontal
+      for (let i = 1; i < hLines; i++) {
+        const index = 1 - Math.pow(1 - hGap * i, 2)
+
+        const l1 = corners[0]
+        const l2 = corners[1]
+
+        // Get a point at i * hGap
+        const p1 = {
+          x: l1[0].x + (l1[1].x - l1[0].x) * index,
+          y: l1[0].y + (l1[1].y - l1[0].y) * index,
+        }
+
+        const p2 = {
+          x: l2[0].x + (l2[1].x - l2[0].x) * index,
+          y: l2[0].y + (l2[1].y - l2[0].y) * index,
+        }
+
+        this.lines.push([p1, p2])
+      }
+
+      // Bottom lines, horizontal
+      for (let i = 1; i < hLines; i++) {
+        const index = 1 - Math.pow(1 - hGap * i, 2)
+
+        const l1 = corners[3]
+        const l2 = corners[2]
+
+        // Get a point at i * hGap
+        const p1 = {
+          x: l1[0].x + (l1[1].x - l1[0].x) * index,
+          y: l1[0].y + (l1[1].y - l1[0].y) * index,
+        }
+
+        const p2 = {
+          x: l2[0].x + (l2[1].x - l2[0].x) * index,
+          y: l2[0].y + (l2[1].y - l2[0].y) * index,
+        }
+
+        this.lines.push([p1, p2])
+      }
+
+      // Right & left lines, vertical
+      for (let i = 0; i <= vLines; i++) {
+        this.lines.push([
+          { x: outer.x1, y: outerGapY * i },
+          { x: inner.x1, y: innerY + innerGapY * i },
+        ])
+
+        this.lines.push([
+          { x: outer.x2, y: outerGapY * i },
+          { x: inner.x2, y: innerY + innerGapY * i },
+        ])
+      }
+
+      // Right lines, horizontal
+      for (let i = 1; i < hLines; i++) {
+        const index = 1 - Math.pow(1 - hGap * i, 2)
+
+        const l1 = corners[1]
+        const l2 = corners[2]
+
+        // Get a point at i * hGap
+        const p1 = {
+          x: l1[0].x + (l1[1].x - l1[0].x) * index,
+          y: l1[0].y + (l1[1].y - l1[0].y) * index,
+        }
+
+        const p2 = {
+          x: l2[0].x + (l2[1].x - l2[0].x) * index,
+          y: l2[0].y + (l2[1].y - l2[0].y) * index,
+        }
+
+        this.lines.push([p1, p2])
+      }
+
+      // Left lines, horizontal
+      for (let i = 1; i < hLines; i++) {
+        const index = 1 - Math.pow(1 - hGap * i, 2)
+
+        const l1 = corners[0]
+        const l2 = corners[3]
+
+        // Get a point at i * hGap
+        const p1 = {
+          x: l1[0].x + (l1[1].x - l1[0].x) * index,
+          y: l1[0].y + (l1[1].y - l1[0].y) * index,
+        }
+
+        const p2 = {
+          x: l2[0].x + (l2[1].x - l2[0].x) * index,
+          y: l2[0].y + (l2[1].y - l2[0].y) * index,
+        }
+
+        this.lines.push([p1, p2])
+      }
+
+      this.drawLines()
+    }
+
+    /**
+     * Draw lines
+     */
+    drawLines() {
+      let d = ''
+
+      this.lines.forEach((points) => {
+        let p1 = points[0]
+        let p2 = points[1]
+
+        d += 'M ' + p1.x + ' ' + p1.y + ' L ' + p2.x + ' ' + p2.y + ' '
+      })
+
+      this.path.setAttribute('d', d)
+    }
+
+    /**
+     * Throw smileys
+     */
+    throwSmileys(award) {
+      const { el, ctx, smileyImages, smileys } = this
+
+      const image = document.documentElement.classList.contains(
+        'theme-contrasted'
+      )
+        ? smileyImages.contrasted
+        : smileyImages.main
+
+      const elBounding = el.getBoundingClientRect()
+      const awardBounding = award.getBoundingClientRect()
+
+      const x = awardBounding.left + awardBounding.width * 0.5 - elBounding.left
+      const y = awardBounding.top + awardBounding.height * 0.5 - elBounding.top
+
+      const maxSmileys = window.safeWidth > 767 ? 4 : 2
+      for (let i = 0; i < maxSmileys; i++) {
+        const smiley = new Smiley(ctx, image, x, y)
+
+        smileys.push(smiley)
+      }
+    }
+
+    /**
+     * Move smileys
+     */
+    moveSmileys() {
+      const { bounding, smileys } = this
+
+      smileys.forEach((smiley) => {
+        smiley.move()
+
+        if (smiley.y > bounding.height) {
+          smileys.splice(smileys.indexOf(smiley), 1)
+        }
+      })
+    }
+
+    /**
+     * Draw canvas
+     */
+    drawCanvas() {
+      const { bounding, ctx, smileys } = this
+
+      ctx.fillStyle = 'red'
+
+      ctx.clearRect(0, 0, bounding.width, bounding.height)
+
+      smileys.forEach((smiley) => {
+        smiley.draw()
+      })
+    }
+
+    /**
+     * Tick
+     */
+    tick() {
+      const { bounding, el, scroll } = this
+
+      // Smooth scroll
+      scroll.sp += (scroll.p - scroll.sp) * 0.2
+      const sd = Math.round((scroll.p - scroll.sp) * 1000) / 1000
+
+      bounding.offsetY =
+        (window.safeWidth > 767 ? 180 : 80) * (this.scroll.sp * 2 - 1)
+
+      el.style.setProperty('--offset-y', `${this.bounding.offsetY}px`)
+
+      // Lines
+      if (sd !== 0 || this.isForced) {
+        this.setLines()
+        this.drawLines()
+      }
+
+      // Smileys
+      if (this.smileys.length) {
+        this.moveSmileys()
+        this.drawCanvas()
+      }
+
+      this.isForced = false
+    }
+  }
+
+  class Smiley {
+    ctx: CanvasRenderingContext2D
+    image: HTMLImageElement
+
+    width: number
+    height: number
+    x: number
+    y: number
+    r: number
+    a: number
+    va: number
+    vx: number
+    vy: number
+    vr: number
+
+    /**
+     * Constructor
+     */
+    constructor(ctx, image, x, y) {
+      // Elements
+      this.ctx = ctx
+      this.image = image
+
+      // Properties
+      this.width = 48
+      this.height = 48
+      this.x = x
+      this.y = y
+      this.r = 0
+      this.a = 0.25 + Math.random() * 0.75
+      this.vx = (Math.random() * 2 - 1) * 5
+      this.vy = Math.random() * -10 - 5
+      this.vr = (Math.random() * 2 - 1) * 10
+      this.va = Math.random() * 0.01
+    }
+
+    /**
+     * Move smiley
+     */
+    move() {
+      this.vy += 0.45
+
+      this.x += this.vx
+      this.y += this.vy
+      this.r += this.vr
+      this.a += this.va
+    }
+
+    /**
+     * Draw smiley
+     */
+    draw() {
+      const { ctx, image } = this
+
+      ctx.save()
+
+      ctx.translate(
+        this.x + this.width * 0.5 * this.a,
+        this.y + this.height * 0.5 * this.a
+      )
+
+      ctx.rotate((this.r * Math.PI) / 180)
+
+      ctx.translate(
+        -this.x - this.width * 0.5 * this.a,
+        -this.y - this.height * 0.5 * this.a
+      )
+
+      ctx.drawImage(
+        image,
+        this.x,
+        this.y,
+        this.width * this.a,
+        this.height * this.a
+      )
+
+      ctx.restore()
+    }
+  }
+
+  new Section()
+</script>
+
+<style lang="scss">
+  .s-about {
+    position: relative;
+    z-index: 3;
+    padding: clamp(100px, 14vw, 220px) 0;
+    overflow: hidden;
+
+    .s__inner {
+      position: relative;
+      z-index: 2;
+
+      margin: 0 auto;
+      width: min(800px, 78vw);
+
+
+      border: 1px solid color(secondary);
+
+      transform: translate3d(0, var(--offset-y), 0);
+
+      will-change: transform;
+      @include mq(tablet-sm) { width: 88vw; }
+    }
+
+    h2 {
+      margin: 0;
+      font: 700 12px/1.4 font-family(fraktion);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .s__title {
+      padding-block: 14px;
+      background: color(secondary);
+      color: color(primary);
+      text-align: center;
+    }
+    .s__content {
+      padding: clamp(20px, 5vw, 64px);
+      background: color(primary);
+      font: 400 clamp(16px, 1.45vw, 21px)/1.5 var(--sans);
+      letter-spacing: -.025em;
+    }
+    .identity, .profile-links { display: flex; align-items: center; gap: 18px; }
+    .identity img { border-radius: 50%; width: clamp(56px,6vw,84px); height: auto; }
+    .lead {
+      font: 400 clamp(26px, 3vw, 43px)/1.15 font-family(editorial);
+      margin: .85em 0 .5em;
+      text-wrap: pretty;
+    }
+    .profile-links {
+      flex-wrap: wrap;
+      margin-top: 30px;
+      font-size: 15px;
+      font-weight: 600;
+      a { color: inherit; text-underline-offset: 5px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .s__content > .is-revealed {
+        animation: about-enter .65s ease(out-quint) backwards;
+        &:nth-child(2) { animation-delay: .05s; }
+        &:nth-child(3) { animation-delay: .1s; }
+        &:nth-child(4) { animation-delay: .15s; }
+        &:focus-within { animation-delay: -1s; }
+      }
+
+      .profile-links a {
+        span { display: inline-block; transition: transform .35s ease(out-quint); }
+        &:is(:hover, :focus-visible) span { transform: translate(3px, -3px); }
+      }
+    }
+
+    @keyframes about-enter {
+      from { opacity: 0; transform: translateY(20px); }
+    }
+    .s__awards {
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      list-style: none;
+      overflow: hidden;
+      background: color(secondary);
+      gap: 1px;
+
+      .s__award {
+        position: relative;
+        background: color(primary);
+        overflow: hidden;
+        font: 400 clamp(14px, 1.25vw, 18px)/1.4 var(--sans);
+        letter-spacing: -.02em;
+        cursor: default;
+
+        &.skill {
+          text-align: center;
+          padding: 32px 8px;
+          strong {
+            display: block;
+            font: 700 clamp(40px,5vw,76px)/1 font-family(bigger);
+            text-transform: uppercase;
+          }
+          span { font-size: clamp(12px,1vw,15px); }
+        }
+
+        &.experience {
+          grid-column: 1 / -1;
+          padding: 20px clamp(16px, 3vw, 42px);
+          .s__award__inner {
+            display: flex;
+            gap: 3px 12px;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+          }
+        }
+
+        @media (max-width: 540px) {
+          &.skill { padding: 24px 4px 16px; }
+          &.skill .s__award__inner span { display: block; margin: 4px auto 0; max-width: 12ch; }
+          &.experience .s__award__inner { flex-direction: column; }
+        }
+
+        &__inner {
+          position: relative;
+
+          display: block;
+          width: 100%;
+          height: 100%;
+
+          translate: -50% 0;
+
+          transition:
+            translate 1s ease(out-quint),
+            scale 1.5s ease(in-out-quint);
+
+          will-change: translate, scale;
+        }
+
+        &__mask {
+          position: absolute;
+          top: -1px;
+          right: -1px;
+          bottom: -1px;
+          left: -1px;
+
+          background: color(secondary);
+          clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+
+          transition: clip-path 0.8s ease(in-out-quint);
+
+          will-change: clip-path;
+
+          &:before {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            display: block;
+            width: 100%;
+            height: 100%;
+
+            background: color(primary);
+            mask: url('/images/asset-star.svg') center / 1.5rem 1.5rem no-repeat;
+
+            transition: transform 0.8s ease(in-cubic);
+            will-change: transform;
+
+            content: '';
+          }
+        }
+
+        &.is-active {
+          .s__award__inner {
+            scale: 0.9;
+
+            transition: scale 0.1s ease(out-quint);
+          }
+        }
+
+        &.is-revealed {
+          .s__award__inner {
+            translate: 0 0;
+          }
+
+          .s__award__mask {
+            clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+
+            &:before {
+              transform: translate3d(50%, 0, 0);
+            }
+          }
+        }
+      }
+    }
+
+    .s__grid {
+      opacity: .46;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+
+      width: 100%;
+      height: 100%;
+
+      pointer-events: none;
+
+      path {
+        fill: none;
+        stroke: color(secondary);
+        stroke-width: 1px;
+      }
+    }
+
+    .s__canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 3;
+
+      width: 100%;
+      height: 100%;
+
+      pointer-events: none;
+    }
+
+    &.is-out-of-view {
+      .s__inner {
+        transform: none;
+        will-change: none;
+      }
+
+      .s__grid,
+      .s__canvas {
+        display: none;
+      }
+    }
+  }
+</style>

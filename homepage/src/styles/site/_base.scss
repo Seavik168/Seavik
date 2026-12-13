@@ -1,0 +1,59 @@
+/**
+ * Global selectors and body/html rules
+ */
+
+@use "../helpers/colors" as *;
+@use "../helpers/fonts" as *;
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+::selection {
+  background: color(secondary);
+
+  color: color(primary);
+  text-shadow: none;
+}
+
+* {
+  outline: none;
+  box-sizing: border-box;
+}
+
+html {
+  @include t(base);
+
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --edge: clamp(1rem, 2.8vw, 4rem);
+  --header-height: clamp(80px, 6.3vw, 104px);
+
+
+  background-color: color(secondary);
+  scrollbar-width: none;
+
+  color: color(secondary);
+
+  @media (max-width: 740px) { --header-height: 108px; }
+
+  &.is-scroll-blocked {
+    &,
+    body {
+      height: 100lvh;
+      overflow: hidden;
+    }
+  }
+}
+
+body {
+  background-color: color(primary);
+  overflow-x: hidden;
+  overflow-y: visible;
+
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

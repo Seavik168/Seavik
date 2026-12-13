@@ -27,6 +27,7 @@ import {
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import { useTheme } from "./ThemeProvider";
+import mark from "../lib/seavik-mark.json";
 import { PROJECTS } from "../lib/projects";
 import { CERTIFICATES } from "../data/certificates";
 import {
@@ -39,32 +40,18 @@ import {
 } from "../lib/sound";
 
 const NAV_ITEMS = [
-  { label: "About", href: "/#about", id: "about", icon: User },
-  { label: "Stack", href: "/#what-i-can-do", id: "what-i-can-do", icon: Layers },
-  { label: "Experience", href: "/#trainings", id: "trainings", icon: Briefcase },
-  { label: "Projects", href: "/#work", id: "work", icon: Box },
-  { label: "Recognition", href: "/#awards", id: "awards", icon: Award },
+  { label: "About", href: "/profile#about", id: "about", icon: User },
+  { label: "Stack", href: "/profile#what-i-can-do", id: "what-i-can-do", icon: Layers },
+  { label: "Experience", href: "/profile#trainings", id: "trainings", icon: Briefcase },
+  { label: "Projects", href: "/profile#work", id: "work", icon: Box },
+  { label: "Recognition", href: "/profile#awards", id: "awards", icon: Award },
 ];
 
 export function SeavikMark({ className = "h-6 w-auto" }) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      viewBox="0 0 512 256"
-      aria-hidden="true"
-      className={className}
-    >
-      {/* S (Pixel-Block Grid: x=0..192, y=0..256) */}
-      <path
-        fill="currentColor"
-        d="M64 0h128v52H64V0ZM0 52h64v52H0V52Zm64 52h64v48H64v-48Zm64 48h64v52h-64v-52ZM0 204h128v52H0v-52Z"
-      />
-      {/* K (Pixel-Block Grid: x=288..512, y=0..256) */}
-      <path
-        fill="currentColor"
-        d="M288 0h64v256h-64V0Zm64 96h80v64h-80V96Zm80-96h80v96h-80V0Zm0 160h80v96h-80v-96Z"
-      />
+    <svg viewBox={mark.viewBox} fill="currentColor" aria-hidden="true" className={className}>
+      <path d={mark.s} />
+      <path d={mark.k} />
     </svg>
   );
 }
@@ -255,14 +242,14 @@ export default function Header({
 
   const handleNavClick = (e, targetId) => {
     playSoftClick();
-    if (typeof window !== "undefined" && (window.location.pathname === "/" || window.location.pathname === "")) {
+    if (typeof window !== "undefined" && window.location.pathname === "/profile") {
       const el = document.getElementById(targetId);
       if (el) {
         e.preventDefault();
         setMobileMenuOpen(false);
         setCmdOpen(false);
-        el.scrollIntoView({ behavior: "smooth" });
-        window.history.pushState(null, "", `/#${targetId}`);
+        el.scrollIntoView();
+        window.history.pushState(null, "", `/profile#${targetId}`);
         setActiveSection(targetId);
       }
     } else {
@@ -277,8 +264,8 @@ export default function Header({
 
     const allSections = [
       ...NAV_ITEMS,
-      { label: "Education", href: "/#education", id: "education", icon: GraduationCap },
-      { label: "Contact", href: "/#contact", id: "contact", icon: Mail },
+      { label: "Education", href: "/profile#education", id: "education", icon: GraduationCap },
+      { label: "Contact", href: "/profile#contact", id: "contact", icon: Mail },
     ];
 
     const sections = allSections
@@ -289,7 +276,7 @@ export default function Header({
         meta: "Section",
         icon: item.icon,
         onSelect: (e) => {
-          if (window.location.pathname === "/") {
+          if (window.location.pathname === "/profile") {
             handleNavClick(e, item.id);
           } else {
             window.location.href = item.href;
@@ -612,7 +599,7 @@ export default function Header({
                 </Link>
 
                 <a
-                  href="/#contact"
+                  href="/profile#contact"
                   onClick={(e) => handleNavClick(e, "contact")}
                   className={`flex min-h-[42px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors active:scale-[0.98] ${
                     activeSection === "contact"
@@ -822,7 +809,7 @@ export default function Header({
           type="button"
           onClick={() => {
             playSoftClick();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            window.scrollTo({ top: 0 });
           }}
           aria-label="Scroll to top"
           className="fixed right-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-white/95 text-[var(--foreground)] shadow-md backdrop-blur-md transition-transform hover:-translate-y-0.5 active:scale-95 sm:right-4 sm:bottom-4 dark:border-zinc-800 dark:bg-zinc-950/95"

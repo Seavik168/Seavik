@@ -1,0 +1,116 @@
+---
+const { caption, cssClass, index, site, src, total } = Astro.props
+
+---
+
+<a-work class={cssClass}>
+  <div class="a__inner">
+    <a href={site} target="_blank" rel="noopener noreferrer">
+      <img src={src} alt={caption} class="a__image" loading="lazy" decoding="async" width="1082" height="636" />
+
+      <div class="a__caption">
+        <div class="a__caption__text">
+          {caption}
+        </div><!-- .a__caption__text -->
+
+        <div class="a__caption__key">
+          {index} / {total} ↗
+        </div><!-- .a__caption__key -->
+      </div><!-- .a__caption -->
+    </a>
+  </div><!-- .a__inner -->
+</a-work>
+
+<script>
+  class AWork extends HTMLElement {
+    static observedAttributes = ['progress']
+
+    attributeChangedCallback(name, oldValue, newValue) {
+      if (name !== 'progress') return
+      const visible = Math.abs(Number(newValue)) < 1
+      this.style.setProperty('--progress', newValue)
+      this.classList.toggle('is-inview', visible)
+      this.inert = !visible
+    }
+  }
+
+  customElements.define('a-work', AWork)
+</script>
+
+<style lang="scss">
+  a-work {
+    position: relative;
+    top: 0;
+    left: 0;
+
+    display: block;
+    margin: 0;
+    padding: 0.5rem 0.5rem 0;
+
+    background: color(secondary);
+    border: 1px solid color-mix(in srgb, color(white) 35%, transparent);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .3);
+    content-visibility: hidden;
+
+    transform-style: preserve-3d;
+
+    will-change: transform;
+
+    @include mq(phone) {
+      padding: 0.25rem;
+    }
+
+    a {
+      display: block;
+
+      text-decoration: none;
+    }
+
+    .a__inner {
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+
+    .a__image {
+      object-fit: contain;
+      display: block;
+
+      width: min(50vw, 80svh);
+      height: auto;
+      max-height: 50vh;
+
+      @include mq(phone) {
+        width: 76vw;
+        max-height: 80vh;
+      }
+    }
+
+    .a__caption {
+      @include flex(row, center, space-between);
+
+      padding: 14px 8px;
+      gap: 12px;
+
+      color: color(white);
+      font: 600 clamp(12px,1.12vw,17px)/1.25 var(--sans);
+      letter-spacing: -.015em;
+      text-align: left;
+      &__key {
+        white-space: nowrap;
+        font: 400 12px/1.3 font-family(fraktion);
+        color: color(primary);
+      }
+
+      @include mq(phone) {
+        font-size: 13px;
+        gap: 0.5rem;
+        text-align: left;
+      }
+    }
+
+    &.is-inview {
+      content-visibility: visible;
+    }
+  }
+</style>
