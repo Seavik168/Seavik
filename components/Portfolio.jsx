@@ -33,7 +33,7 @@ import EngineeringBackdrop from "./EngineeringBackdrop";
 
 const resume = "/resume/Mao%20Seavik_Resume.pdf";
 const email = "MaoSeavik@gmail.com";
-const github = "https://github.com/Seavik2142";
+const github = "https://github.com/Seavik168";
 const linkedin = "https://www.linkedin.com/in/mao-seavik";
 const huggingFace = "https://huggingface.co/Maoseavik";
 const sections = [

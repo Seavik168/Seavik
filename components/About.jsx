@@ -168,7 +168,7 @@ export default function About({ resume, huggingFace, motionEnabled }) {
             <strong>SalaIT’s</strong> full-stack engineering program and led a team of four in Norton’s AI innovation competition.
           </p>
           <p>
-            I’m building <a href="https://github.com/Seavik2142/ChhlatAI" target="_blank" rel="noreferrer" onClick={() => playSoftClick()}>ChhlatAI</a>, a shared inbox where merchants can reply to customers and verify Bakong KHQR payments. I use{" "}
+            I’m building <a href="https://github.com/Seavik168/ChhlatAI" target="_blank" rel="noreferrer" onClick={() => playSoftClick()}>ChhlatAI</a>, a shared inbox where merchants can reply to customers and verify Bakong KHQR payments. I use{" "}
             Python, TypeScript, FastAPI, and React to build web apps and deploy AI models in the cloud.
           </p>
 
