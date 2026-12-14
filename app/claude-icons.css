@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Claude AI 2D Pixel Mascot & Animated Icon Suite Styles
+   ========================================================================== */
+
+/* 1. Identity Card — Sky Pixel Sparkles & Curved Claude Studio Horizon */
+.identity-sky-pixels {
+  position: absolute;
+  inset: 18px 0 auto;
+  width: 100%;
+  height: auto;
+  z-index: -1;
+  pointer-events: none;
+  color: var(--copy);
+  opacity: 0.85;
+}
+
+.identity-claude-stage {
+  display: block;
+  width: 100%;
+  height: auto;
+  --cl-ground: #f1f1f4;
+  --cl-horizon: rgba(9, 9, 11, 0.12);
+  --cl-stage-glow: #d97757;
+  --cl-star: #a1a1aa;
+  --cl-shadow: rgba(9, 9, 11, 0.14);
+}
+
+.dark .identity-claude-stage {
+  --cl-ground: #08080b;
+  --cl-horizon: rgba(255, 255, 255, 0.12);
+  --cl-stage-glow: #d97757;
+  --cl-star: #d4d4d8;
+  --cl-shadow: rgba(0, 0, 0, 0.65);
+}
+
+.cl-bot {
+  cursor: pointer;
+  outline: none;
+}
+
+.cl-shadow {
+  fill: var(--cl-shadow);
+}
+
+.cl-bot.is-hopped .cl-hop-wrap,
+.cl-pillar-icon.is-hopped .cl-hop-wrap {
+  animation: cl-hop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 2. Focus Pillar Animated Claude AI 2D Icon Button (About Me) */
+.cl-pillar-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-input);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.18s ease, background-color 0.2s ease;
+}
+
+.cl-pillar-icon:hover {
+  border-color: color-mix(in srgb, var(--coral) 50%, var(--glass-edge));
+  transform: translateY(-1px);
+}
+
+.cl-pillar-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   2D Pixel Animations (Active under data-motion="on" — Safari/iPadOS safe)
+   ========================================================================== */
+[data-motion="on"] .cl-twinkle {
+  animation: cl-twinkle 2.6s ease-in-out infinite;
+}
+
+[data-motion="on"] .cl-delay-1 {
+  animation-delay: -0.9s;
+}
+
+[data-motion="on"] .cl-delay-2 {
+  animation-delay: -1.8s;
+}
+
+[data-motion="on"] .cl-float-slow {
+  animation: cl-float 4.2s ease-in-out infinite;
+}
+
+[data-motion="on"] .cl-spark-orb {
+  animation: cl-orb-float 2.6s ease-in-out infinite;
+}
+
+[data-motion="on"] .cl-idle-bob {
+  animation: cl-bob 2.2s ease-in-out infinite;
+}
+
+[data-motion="on"] .cl-groove-bob {
+  animation: cl-groove 1.1s steps(2, end) infinite;
+}
+
+[data-motion="on"] .cl-mini-bob {
+  animation: cl-bob 2.4s ease-in-out infinite;
+}
+
+[data-motion="on"] .cl-wave-arm {
+  animation: cl-wave 2.2s ease-in-out infinite;
+}
+
+[data-motion="on"] .cl-lens-glint {
+  animation: cl-twinkle 3.2s ease-in-out infinite;
+}
+
+[data-motion="on"] .cl-term-float {
+  animation: cl-float 3.2s ease-in-out infinite;
+}
+
+[data-motion="on"] .cl-paw-l {
+  animation: cl-paw-a 0.36s steps(2, end) infinite;
+}
+
+[data-motion="on"] .cl-paw-r {
+  animation: cl-paw-b 0.36s steps(2, end) infinite;
+}
+
+[data-motion="on"] .cl-key-l {
+  animation: cl-flash 0.36s steps(2, end) infinite;
+}
+
+[data-motion="on"] .cl-key-r {
+  animation: cl-flash 0.36s -0.18s steps(2, end) infinite;
+}
+
+[data-motion="on"] .cl-code-1 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: cl-type 2.8s steps(5, end) infinite;
+}
+
+[data-motion="on"] .cl-code-2 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: cl-type 2.8s -0.9s steps(6, end) infinite;
+}
+
+[data-motion="on"] .cl-code-3 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: cl-type 2.8s -1.7s steps(4, end) infinite;
+}
+
+[data-motion="on"] .cl-caret {
+  animation: cl-blink 0.9s steps(2, jump-none) infinite;
+}
+
+[data-motion="on"] .cl-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cl-eye-blink 4.6s ease-in-out infinite;
+}
+
+[data-motion="on"] .cl-steam-1 {
+  animation: cl-steam 2.1s ease-out infinite;
+}
+
+[data-motion="on"] .cl-steam-2 {
+  animation: cl-steam 2.1s -1.05s ease-out infinite;
+}
+
+[data-motion="on"] .cl-led-1 { animation: cl-blink 1.4s steps(2, jump-none) infinite; }
+[data-motion="on"] .cl-led-2 { animation: cl-blink 1.9s -0.6s steps(2, jump-none) infinite; }
+[data-motion="on"] .cl-led-3 { animation: cl-blink 2.3s -1.1s steps(2, jump-none) infinite; }
+
+[data-motion="on"] .cl-packet-up {
+  animation: cl-rise-packet 2.2s ease-out infinite;
+}
+
+[data-motion="on"] .cl-rocket-lift {
+  animation: cl-rocket 2.4s ease-in-out infinite;
+}
+
+[data-motion="on"] .cl-flame {
+  animation: cl-flash 0.24s steps(2, end) infinite;
+}
+
+[data-motion="on"] .cl-mini-hammer {
+  transform-origin: 26px 15px;
+  animation: cl-hammer 1.2s ease-in-out infinite;
+}
+
+[data-motion="on"] .cl-tassel {
+  transform-origin: 32px 9px;
+  animation: cl-sway 2.6s ease-in-out infinite;
+}
+
+@keyframes cl-hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-9px); }
+  72% { transform: translateY(-2px); }
+}
+
+@keyframes cl-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes cl-orb-float {
+  0%, 100% { transform: translateY(0); opacity: 0.92; }
+  50% { transform: translateY(-3.5px); opacity: 1; }
+}
+
+@keyframes cl-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.8px); }
+}
+
+@keyframes cl-groove {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes cl-wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+@keyframes cl-paw-a {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}
+
+@keyframes cl-paw-b {
+  0% { transform: translateY(2px); }
+  50% { transform: translateY(0); }
+}
+
+@keyframes cl-flash {
+  0% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+@keyframes cl-type {
+  0%, 10% { transform: scaleX(0.24); opacity: 0.72; }
+  56%, 88% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(0.24); opacity: 0.72; }
+}
+
+@keyframes cl-blink {
+  50% { opacity: 0.15; }
+}
+
+@keyframes cl-eye-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.15); }
+}
+
+@keyframes cl-twinkle {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes cl-steam {
+  0% { transform: translateY(3px); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translateY(-9px); opacity: 0; }
+}
+
+@keyframes cl-rise-packet {
+  0% { transform: translateY(6px); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(-8px); opacity: 0; }
+}
+
+@keyframes cl-rocket {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes cl-hammer {
+  0%, 25%, 100% { transform: rotate(-18deg); }
+  55% { transform: rotate(22deg); }
+  70% { transform: rotate(12deg); }
+}
+
+@keyframes cl-sway {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@media (max-width: 720px) {
+  .cl-pillar-icon { width: 36px; height: 36px; }
+}

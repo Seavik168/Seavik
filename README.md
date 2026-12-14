@@ -14,7 +14,7 @@ Open http://localhost:3000. For a production build, run `npm run build` followed
 ## Architecture
 
 - `app/page.jsx`, `components/Portfolio.jsx`, `app/portfolio.css`, and `app/backdrop.css` power the main Software Engineering portfolio, animated coding desk (`components/DeskScene.jsx`), and live coding workbench (`components/CodeWorkbench.jsx`).
-- `components/About.jsx`, `components/Activity.jsx`, `components/PhnomPenh.jsx`, and `app/about.css` define the biography, live GitHub activity graph, and Phnom Penh riverfront illustration.
+- `components/About.jsx`, `components/Activity.jsx`, `components/ClaudePixelIcons.jsx`, and `app/about.css` define the biography, live GitHub activity graph, and animated Claude AI 2D pixel mascot icons.
 - `components/Organizations.jsx` and `app/organizations.css` showcase partner organizations and technology stack.
 - `components/SelectedProjects.jsx`, `app/work/page.jsx`, and `lib/projects.js` power the featured projects showcase and full archive.
 - `data/profile.js` and `data/certificates.js` store experience, education, skills, organizations, and certificates. Static assets live in `public/`.
