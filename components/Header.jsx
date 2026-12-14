@@ -30,10 +30,11 @@ import mark from "../lib/seavik-mark.json";
 import { PROJECTS } from "../lib/projects";
 import { CERTIFICATES } from "../data/certificates";
 import {
-  playMetalClick,
+  playHomeSound,
   playSoftClick,
-  playTickClick,
-  playMiniMapOpen,
+  playPreviewSound,
+  playExpandSound,
+  playCollapseSound,
   isSoundEnabled,
   setSoundEnabled,
 } from "../lib/sound";
@@ -89,12 +90,9 @@ export default function Header({
     const onKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setCmdOpen((v) => {
-          const next = !v;
-          if (next) playMiniMapOpen();
-          else playTickClick();
-          return next;
-        });
+        if (cmdOpen) playCollapseSound();
+        else playPreviewSound();
+        setCmdOpen(!cmdOpen);
       } else if (
         e.key === "/" &&
         !cmdOpen &&
@@ -102,10 +100,10 @@ export default function Header({
         !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)
       ) {
         e.preventDefault();
-        playMiniMapOpen();
+        playPreviewSound();
         setCmdOpen(true);
       } else if (e.key === "Escape") {
-        if (cmdOpen || mobileMenuOpen) playTickClick();
+        if (cmdOpen || mobileMenuOpen) playCollapseSound();
         if (mobileMenuOpen) menuToggleRef.current?.focus();
         setCmdOpen(false);
         setMobileMenuOpen(false);
@@ -364,7 +362,7 @@ export default function Header({
           <Link
             href="/"
             aria-label="Home"
-            onClick={() => playMetalClick()}
+            onClick={() => playHomeSound()}
             className="flex items-center text-[var(--foreground)] transition-all duration-200 hover:opacity-80 active:scale-95"
           >
             <SeavikMark className="h-5 w-auto shrink-0 sm:h-6" />
@@ -412,7 +410,7 @@ export default function Header({
             <button
               type="button"
               onClick={() => {
-                playMiniMapOpen();
+                playPreviewSound();
                 setMobileMenuOpen(false);
                 setCmdOpen(true);
               }}
@@ -460,7 +458,8 @@ export default function Header({
           <button
             type="button"
             onClick={() => {
-              playSoftClick();
+              if (mobileMenuOpen) playCollapseSound();
+              else playExpandSound();
               setMobileMenuOpen((v) => !v);
             }}
             ref={menuToggleRef}
@@ -492,7 +491,7 @@ export default function Header({
           <div
             aria-hidden="true"
             onClick={() => {
-              playTickClick();
+              playCollapseSound();
               setMobileMenuOpen(false);
             }}
             className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] transition-opacity"
@@ -631,7 +630,7 @@ export default function Header({
         <div
           className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/55 px-3 py-[8dvh] backdrop-blur-[2px]"
           onClick={() => {
-            playTickClick();
+            playCollapseSound();
             setCmdOpen(false);
           }}
         >
@@ -652,7 +651,7 @@ export default function Header({
               <button
                 type="button"
                 onClick={() => {
-                  playTickClick();
+                  playCollapseSound();
                   setCmdOpen(false);
                 }}
                 className="rounded border border-[var(--border)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"

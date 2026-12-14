@@ -241,6 +241,16 @@
   min-width: 0;
 }
 
+.bio-pillars .pillar-icon {
+  flex: none;
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  background: var(--soft);
+  color: var(--ink);
+}
+
 .bio-pillars strong {
   display: block;
   font-size: 14px;
@@ -821,6 +831,10 @@
   }
 }
 
+@media (min-width: 721px) and (max-width: 1040px) {
+  .bio-pillars li { flex-direction: column; gap: 8px; }
+}
+
 @media (max-width: 860px) {
   .cw-body {
     grid-template-columns: minmax(0, 1fr);
@@ -859,7 +873,6 @@
     padding-block: 16px;
   }
   .bio-pillars li {
-    display: flex;
     align-items: center;
     gap: 12px;
   }
@@ -930,7 +943,7 @@
     padding-inline: 5px;
     font-size: 12.5px;
   }
-  .bio-pillars li { align-items: flex-start; gap: 10px; }
+  .bio-pillars li { gap: 10px; }
   .activity-tools { flex-wrap: wrap; }
   .activity-tools .activity-brand { flex-basis: 100%; }
   .activity-tools select { margin-left: 0; flex: 1; }

@@ -6,14 +6,15 @@ import {
   Clock3, CodeXml, Copy, Download, FolderOpen, Github, GraduationCap, Home,
   Linkedin, Mail, MapPin, UserRound, Volume2, VolumeX,
 } from "lucide-react";
+import { mountClawdSwing } from "../lib/clawdSwing";
 import mark from "../lib/seavik-mark.json";
 import ThemeToggle from "./ThemeToggle";
 import {
   isSoundEnabled,
   playCollapseSound,
   playExpandSound,
-  playMetalClick,
-  playMiniMapOpen,
+  playHomeSound,
+  playPreviewSound,
   playSoftClick,
   playTickClick,
   setSoundEnabled,
@@ -54,11 +55,13 @@ function Monogram() {
   );
 }
 
-function Navigation() {
-  const [open, setOpen] = useState(false);
+function Navigation({ playing }) {
   const [active, setActive] = useState("hero");
-  const [soundOn, setSoundOn] = useState(true);
+  const [open, setOpen] = useState(false);
   const menuButton = useRef(null);
+  const [soundOn, setSoundOn] = useState(true);
+  const silk = useRef(null);
+  const swing = useRef(null);
   const header = useRef(null);
   const activeIndex = sections.findIndex(([id]) => id === active);
 
@@ -74,90 +77,129 @@ function Navigation() {
   }
 
   useEffect(() => {
+    swing.current = mountClawdSwing(header.current, silk.current);
     const targets = [...sections.map(([id]) => id), "contact"].map(id => document.getElementById(id)).filter(Boolean);
+    let revealTimer;
     function update() {
-      const current = targets.filter(el => el.getBoundingClientRect().top <= 130).pop();
+      const barHeight = header.current.offsetHeight;
+      let current = "hero";
+      let atHeading = false;
+      for (const section of targets) {
+        const offset = section.getBoundingClientRect().top - barHeight;
+        if (offset > 50) break;
+        current = section.id;
+        atHeading = Math.abs(offset) <= 18;
+      }
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      setActive(atEnd ? "contact" : current?.id || "hero");
+      setActive(atEnd ? "contact" : current);
+      // Passing a heading during a scroll shouldn't make Clawd peek out.
+      clearTimeout(revealTimer);
+      if (atHeading) {
+        revealTimer = setTimeout(() => swing.current.setAtHeading(true), 100);
+      } else {
+        swing.current.setAtHeading(false);
+      }
     }
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      clearTimeout(revealTimer);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      swing.current.destroy();
     };
   }, []);
 
   useEffect(() => {
+    swing.current.setPlaying(playing);
+  }, [playing]);
+
+  useEffect(() => {
+    swing.current.setMenuOpen(open);
     if (!open) return;
-    const desktop = window.matchMedia("(min-width: 901px)");
-    const close = () => setOpen(false);
+
+    const compact = window.matchMedia("(max-width: 900px)");
     function closeOutside(event) {
-      if (!header.current?.contains(event.target)) close();
+      if (!header.current.contains(event.target)) setOpen(false);
+    }
+    function closeOnEscape(event) {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current.focus({ preventScroll: true });
+    }
+    function resetMenu() {
+      setOpen(false);
     }
     document.addEventListener("pointerdown", closeOutside);
     document.addEventListener("focusin", closeOutside);
-    desktop.addEventListener("change", close);
+    document.addEventListener("keydown", closeOnEscape);
+    compact.addEventListener("change", resetMenu);
     return () => {
       document.removeEventListener("pointerdown", closeOutside);
       document.removeEventListener("focusin", closeOutside);
-      desktop.removeEventListener("change", close);
+      document.removeEventListener("keydown", closeOnEscape);
+      compact.removeEventListener("change", resetMenu);
     };
   }, [open]);
 
+  function followLink() {
+    playSoftClick();
+    setOpen(false);
+  }
+
   return (
-    <header className="site-bar" ref={header} onKeyDown={event => {
-      if (open && event.key === "Escape") {
-        playTickClick();
-        setOpen(false);
-        menuButton.current.focus();
-      }
-    }}>
+    <header className="site-bar" ref={header}>
+      <svg ref={silk} className="clawd-silk" aria-hidden="true" />
       <div className="wrap bar-inner">
         <a href="#top" className="brand" aria-label="Mao Seavik, home" onClick={() => {
-          playMetalClick();
+          playHomeSound();
           setOpen(false);
         }}>
           <Monogram />
         </a>
-        <div className="bar-actions">
-          <button
-            type="button"
-            className="icon-control"
-            onClick={toggleSound}
-            data-muted={!soundOn}
-            title={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-            aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-            aria-pressed={soundOn}
-          >
-            {soundOn ? <Volume2 size={17} /> : <VolumeX size={17} />}
-          </button>
-          <ThemeToggle className="icon-control" />
-          <a className="action ink" href="#contact" aria-current={active === "contact" ? "location" : undefined} onClick={() => {
-            playSoftClick();
-            setOpen(false);
-          }}>Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a>
-          <button type="button" className="menu-toggle" ref={menuButton} aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open} aria-controls="site-links" onClick={() => {
-              if (open) playCollapseSound();
-              else playExpandSound();
-              setOpen(!open);
-            }}>
-            <span aria-hidden="true" />
-          </button>
-        </div>
-        <nav id="site-links" aria-label="Main" data-open={open}
-          style={{ "--active-index": activeIndex < 0 ? sections.length - 1 : activeIndex }}>
-          {sections.map(([id, label, Icon], index) => (
-            <a key={id} href={id === "hero" ? "#top" : "#" + id}
-              aria-label={label} aria-current={id === active ? "location" : undefined}
-              style={{ "--index": index }} onClick={() => { playSoftClick(); setOpen(false); }}>
-              <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-              <span>{label}</span>
+        <button type="button" className="menu-toggle" ref={menuButton}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open} aria-controls="site-menu"
+          onClick={() => {
+            if (open) playCollapseSound();
+            else playExpandSound();
+            setOpen(!open);
+          }}>
+          <span aria-hidden="true" />
+        </button>
+        <div className="bar-panel" id="site-menu" data-open={open}>
+          <span className="menu-title">Navigation</span>
+          <nav id="site-links" aria-label="Main"
+            style={{ "--active-index": activeIndex < 0 ? sections.length - 1 : activeIndex }}>
+            {sections.map(([id, label, Icon]) => (
+              <a key={id} href={id === "hero" ? "#top" : "#" + id}
+                aria-label={label} aria-current={id === active ? "location" : undefined}
+                onClick={followLink}>
+                <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                <span>{label}</span>
+              </a>
+            ))}
+          </nav>
+          <div className="bar-actions">
+            <button
+              type="button"
+              className="icon-control"
+              onClick={toggleSound}
+              data-muted={!soundOn}
+              title={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
+              aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
+              aria-pressed={soundOn}
+            >
+              {soundOn ? <Volume2 size={17} /> : <VolumeX size={17} />}
+            </button>
+            <ThemeToggle className="icon-control" />
+            <a className="action ink" href="#contact" aria-label="Get in touch"
+              aria-current={active === "contact" ? "location" : undefined} onClick={followLink}>
+              <span>Get in touch</span> <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-          ))}
-        </nav>
+          </div>
+        </div>
       </div>
     </header>
   );
@@ -179,7 +221,7 @@ function LocalTime() {
 
 const roles = ["Software Engineer", "Full-Stack Developer", "Applied AI Developer"];
 
-function Hero({ enabled, suspended }) {
+function Hero({ enabled, suspended, paused, onToggle }) {
   return (
     <section className="intro" id="hero" aria-labelledby="name">
       <div className="intro-copy">
@@ -189,7 +231,7 @@ function Hero({ enabled, suspended }) {
             <MapPin size={15} /> Phnom Penh, Cambodia
           </a>
         </div>
-        <HeroNameMascot enabled={enabled} suspended={suspended} />
+        <HeroNameMascot enabled={enabled} suspended={suspended} pausedByUser={paused} onToggle={onToggle} />
         <p className="profession">
           <span className="sr-only">{roles[0]}</span>
           <span className="role-track" aria-hidden="true">
@@ -253,7 +295,7 @@ function Timeline({ education = false, preview }) {
               <Tags items={entry.tags || entry.skills} />
               {entry.images && <div className="photos">{entry.images.map((url, i) => (
                 <button key={url} onClick={() => {
-                  playMiniMapOpen();
+                  playPreviewSound();
                   preview({ url, title: title + " · " + (i + 1), subtitle: organization });
                 }}>
                   <img src={url} loading="lazy" alt={title + " photo " + (i + 1)} />
@@ -362,7 +404,7 @@ function Footer() {
       <div className="footer-shore">
         <div className="wrap footer-inner">
           <div className="footer-credit">
-            <a className="brand" href="#top" aria-label="Mao Seavik, home" onClick={() => playMetalClick()}><Monogram /></a>
+            <a className="brand" href="#top" aria-label="Mao Seavik, home" onClick={() => playHomeSound()}><Monogram /></a>
             <span>© {new Date().getFullYear()} Mao Seavik</span>
             <span className="footer-meta" aria-hidden="true">·</span>
             <span className="footer-meta">Phnom Penh, Cambodia</span>
@@ -380,15 +422,16 @@ function Footer() {
 
 export default function Portfolio() {
   const [media, setMedia] = useState(null);
+  const [paused, setPaused] = useState(false);
   const container = useRef(null);
   const motion = usePortfolioMotion(container);
   return (
     <div className="portfolio" id="top" ref={container} data-motion={motion.enabled ? "on" : "off"}>
       <EngineeringBackdrop motionEnabled={motion.enabled} />
       <a href="#work" className="skip-link">Skip to projects</a>
-      <Navigation />
+      <Navigation playing={motion.enabled && !paused && !media} />
       <main className="wrap">
-        <Hero enabled={motion.enabled} suspended={!!media} />
+        <Hero enabled={motion.enabled} suspended={!!media} paused={paused} onToggle={() => setPaused(value => !value)} />
         <SelectedProjects preview={setMedia} motionEnabled={motion.enabled} />
         <About resume={resume} huggingFace={huggingFace} motionEnabled={motion.enabled} />
         <Timeline preview={setMedia} />

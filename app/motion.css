@@ -47,7 +47,6 @@
   0%, 72%, 93%, 100% { transform: translateY(0); }
   83% { transform: translateY(4px); }
 }
-@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
 @keyframes rise-in { from { transform: translateY(24px); opacity: 0; } }
 
 /* Animate content, never the scroll anchors themselves. */

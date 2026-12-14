@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 import { playTickClick } from "../lib/sound";
 import {
   bell,
@@ -249,11 +249,10 @@ function pose(t) {
   };
 }
 
-export default function HeroNameMascot({ enabled = true, suspended = false }) {
+export default function HeroNameMascot({ enabled, suspended, pausedByUser, onToggle }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const svgRef = useRef(null);
   const timeRef = useRef(0);
-  const [pausedByUser, setPausedByUser] = useState(false);
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -428,7 +427,7 @@ export default function HeroNameMascot({ enabled = true, suspended = false }) {
 
   function togglePlayback() {
     playTickClick();
-    setPausedByUser((v) => !v);
+    onToggle();
   }
 
   return (
@@ -437,7 +436,7 @@ export default function HeroNameMascot({ enabled = true, suspended = false }) {
         type="button"
         className="hero-runner-btn"
         onClick={togglePlayback}
-        aria-label={pausedByUser ? "Resume Clawd runner animation on Mao Seavik" : "Pause Clawd runner animation on Mao Seavik"}
+        aria-label={pausedByUser ? "Resume Clawd animations on the name and navigation bar" : "Pause Clawd animations on the name and navigation bar"}
         title={pausedByUser ? "Click to resume Clawd" : "Click to pause Clawd"}
       >
         <svg

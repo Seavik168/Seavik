@@ -42,36 +42,8 @@
   fill: var(--cl-shadow);
 }
 
-.cl-bot.is-hopped .cl-hop-wrap,
-.cl-pillar-icon.is-hopped .cl-hop-wrap {
+.cl-bot.is-hopped .cl-hop-wrap {
   animation: cl-hop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* 2. Focus Pillar Animated Claude AI 2D Icon Button (About Me) */
-.cl-pillar-icon {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  padding: 4px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  border: 1px solid var(--glass-edge);
-  background: var(--glass-input);
-  cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.18s ease, background-color 0.2s ease;
-}
-
-.cl-pillar-icon:hover {
-  border-color: color-mix(in srgb, var(--coral) 50%, var(--glass-edge));
-  transform: translateY(-1px);
-}
-
-.cl-pillar-icon svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: visible;
 }
 
 /* ==========================================================================
@@ -103,10 +75,6 @@
 
 [data-motion="on"] .cl-groove-bob {
   animation: cl-groove 1.1s steps(2, end) infinite;
-}
-
-[data-motion="on"] .cl-mini-bob {
-  animation: cl-bob 2.4s ease-in-out infinite;
 }
 
 [data-motion="on"] .cl-wave-arm {
@@ -171,14 +139,6 @@
 
 [data-motion="on"] .cl-steam-2 {
   animation: cl-steam 2.1s -1.05s ease-out infinite;
-}
-
-[data-motion="on"] .cl-led-1 { animation: cl-blink 1.4s steps(2, jump-none) infinite; }
-[data-motion="on"] .cl-led-2 { animation: cl-blink 1.9s -0.6s steps(2, jump-none) infinite; }
-[data-motion="on"] .cl-led-3 { animation: cl-blink 2.3s -1.1s steps(2, jump-none) infinite; }
-
-[data-motion="on"] .cl-packet-up {
-  animation: cl-rise-packet 2.2s ease-out infinite;
 }
 
 [data-motion="on"] .cl-rocket-lift {
@@ -271,12 +231,6 @@
   100% { transform: translateY(-9px); opacity: 0; }
 }
 
-@keyframes cl-rise-packet {
-  0% { transform: translateY(6px); opacity: 0; }
-  25% { opacity: 1; }
-  100% { transform: translateY(-8px); opacity: 0; }
-}
-
 @keyframes cl-rocket {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
@@ -291,8 +245,4 @@
 @keyframes cl-sway {
   0%, 100% { transform: rotate(-7deg); }
   50% { transform: rotate(8deg); }
-}
-
-@media (max-width: 720px) {
-  .cl-pillar-icon { width: 36px; height: 36px; }
 }

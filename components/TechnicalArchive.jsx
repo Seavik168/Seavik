@@ -23,7 +23,7 @@ import {
   playTickClick,
   playExpandSound,
   playCollapseSound,
-  playMiniMapOpen,
+  playPreviewSound,
 } from "../lib/sound";
 
 export const TECH_LOGOS = {
@@ -150,7 +150,7 @@ export default function TechnicalArchive({ projects = [] }) {
   const [isMediaModalOpen, setIsMediaModalOpen] = useState(false);
 
   const openMedia = useCallback((project) => {
-    playMiniMapOpen();
+    playPreviewSound();
     const url = project.image || project.file || "";
     setSelectedMedia({
       url,
