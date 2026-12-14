@@ -4,7 +4,7 @@ import React, { useState, useCallback } from "react";
 import { FileText, Eye, Sparkles, ArrowUpRight } from "lucide-react";
 import MediaModal from "./MediaModal";
 import { isPdf, safeMediaUrl, getFormatLabel } from "../lib/media";
-import { playMiniMapOpen, playSoftClick } from "../lib/sound";
+import { playPreviewSound, playSoftClick } from "../lib/sound";
 
 export default function DigitalGallery({ projects = [] }) {
   const [hero, ...rest] = projects;
@@ -12,7 +12,7 @@ export default function DigitalGallery({ projects = [] }) {
   const [isMediaModalOpen, setIsMediaModalOpen] = useState(false);
 
   const openMedia = useCallback((project) => {
-    playMiniMapOpen();
+    playPreviewSound();
     const url = project.image || project.file || "";
     setSelectedMedia({
       url,

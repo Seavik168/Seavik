@@ -1,17 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, BadgeCheck, FileText, MapPin, Volume2 } from "lucide-react";
-import { playNamePronunciation, playPenScratch, playSoftClick } from "../lib/sound";
+import {
+  ArrowUpRight, BadgeCheck, CloudCog, CodeXml, FileText, MapPin, Server, Volume2,
+} from "lucide-react";
+import { playNamePronunciation, playSignatureSound, playSoftClick } from "../lib/sound";
 import { useTheme } from "./ThemeProvider";
 import Activity from "./Activity";
 import CodeWorkbench from "./CodeWorkbench";
 import Organizations from "./Organizations";
-import {
-  ClaudePillarIcon,
-  IdentityClaudeStage,
-  IdentitySkyPixels,
-} from "./ClaudePixelIcons";
+import { IdentityClaudeStage, IdentitySkyPixels } from "./ClaudePixelIcons";
 import ClaudeHeadingCombo from "./ClaudeHeadingCombo";
 import profileMonoLightImg from "../public/images/about/profile-mono-light.jpg";
 import profileMonoDarkImg from "../public/images/about/profile-mono-dark.jpg";
@@ -28,16 +26,16 @@ const SEAVIK_DOT_STROKE =
   "M 158.8 57.6 C 160.0 57.9 161.2 57.9 162.4 57.6";
 
 const FOCUS_PILLARS = [
-  { kind: "backend", title: "Backend & APIs", detail: "FastAPI, Laravel & PostgreSQL" },
-  { kind: "fullstack", title: "Full-Stack Web", detail: "React, Next.js & TypeScript" },
-  { kind: "ai", title: "Applied Cloud AI", detail: "PyTorch, LangChain & ZeroGPU" },
+  { icon: Server, title: "Backend & APIs", detail: "FastAPI, Laravel & PostgreSQL" },
+  { icon: CodeXml, title: "Full-Stack Web", detail: "React, Next.js & TypeScript" },
+  { icon: CloudCog, title: "Applied Cloud AI", detail: "PyTorch, LangChain & ZeroGPU" },
 ];
 
 function Signature({ enabled }) {
   const [replay, setReplay] = useState(0);
 
   function handleReplay() {
-    playPenScratch();
+    playSignatureSound();
     setReplay((n) => n + 1);
   }
 
@@ -173,9 +171,9 @@ export default function About({ resume, huggingFace, motionEnabled }) {
           </p>
 
           <ul className="bio-pillars" aria-label="Core engineering focus">
-            {FOCUS_PILLARS.map(({ kind, title, detail }) => (
+            {FOCUS_PILLARS.map(({ icon: Icon, title, detail }) => (
               <li key={title}>
-                <ClaudePillarIcon kind={kind} />
+                <Icon className="pillar-icon" size={20} strokeWidth={1.75} aria-hidden="true" />
                 <div>
                   <strong>{title}</strong>
                   <span>{detail}</span>

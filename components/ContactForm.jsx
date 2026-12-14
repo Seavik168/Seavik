@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Send, Check, LoaderCircle } from "lucide-react";
-import { playExpandSound, playSoftClick } from "../lib/sound";
+import { playConfirmation, playSoftClick } from "../lib/sound";
 
 const formUrl = "https://script.google.com/macros/s/AKfycbz68sln0VIOOVOegEYiQLJwTdLonmPHMzq8jqzWCaqdgUAG2-LWxJVuRaEM5HQl6ABH/exec";
 
@@ -32,7 +32,7 @@ export default function ContactForm() {
         body: JSON.stringify(fields),
       });
       form.reset();
-      playExpandSound();
+      playConfirmation();
       setStatus("submitted");
     } catch {
       setStatus("error");

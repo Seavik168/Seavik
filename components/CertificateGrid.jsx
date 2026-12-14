@@ -1,13 +1,13 @@
 import { ArrowUpRight, FileText } from "lucide-react";
 import { CERTIFICATES } from "../data/certificates";
-import { playMiniMapOpen, playSoftClick } from "../lib/sound";
+import { playPreviewSound, playSoftClick } from "../lib/sound";
 
 export default function CertificateGrid({ preview }) {
   return (
     <div className="certificate-grid">
       {CERTIFICATES.map(cert => <article key={cert.id} className="certificate glass-panel">
         <button onClick={() => {
-          playMiniMapOpen();
+          playPreviewSound();
           preview({ url: cert.image, title: cert.title, subtitle: cert.org });
         }}>
           <img src={cert.image} alt={"Preview " + cert.title} loading="lazy" />

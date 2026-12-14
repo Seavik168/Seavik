@@ -9,7 +9,7 @@ import WorkFolders, { awards } from "./WorkFolders";
 import {
   playCollapseSound,
   playExpandSound,
-  playMiniMapOpen,
+  playPreviewSound,
   playSoftClick,
   playTickClick,
 } from "../lib/sound";
@@ -66,7 +66,7 @@ function ProjectDialog({ projects, start, onClose, preview }) {
           <div className="viewer-body" key={project.num}>
             <button className="viewer-image" aria-label={"Enlarge " + title + " screenshot"}
               onClick={() => {
-                playMiniMapOpen();
+                playPreviewSound();
                 preview({ url: project.image, title: project.title });
               }}>
               <img src={project.image} alt={title} />
@@ -208,7 +208,7 @@ export default function SelectedProjects({ preview, motionEnabled }) {
         {(folder === "Projects" || folder === "Awards") && <div id="projects-grid" ref={grid} className="project-grid" data-previewing={selected !== null}>
           {projects.map((project, index) => <ProjectCard key={project.awardTitle || project.num} project={project} index={index}
             onOpen={() => {
-              playMiniMapOpen();
+              playPreviewSound();
               setSelected(index);
             }} />)}
         </div>}
