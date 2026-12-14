@@ -233,25 +233,25 @@
 .portfolio-end {
   margin-top: 28px;
   background: transparent;
-  --px-sky-top: #faf7f2;
-  --px-sky-bottom: #f3e8dc;
-  --px-aura-inner: #d97757;
-  --px-aura-mid: #eab790;
-  --px-ground: #f1ebe2;
-  --px-horizon-line: rgba(61, 51, 44, 0.2);
-  --px-star-color: #9e8f82;
-  --px-shadow: rgba(20, 16, 12, 0.14);
+  --px-sky-top: #ffffff;
+  --px-sky-bottom: #f4f4f5;
+  --px-aura-inner: #a1a1aa;
+  --px-aura-mid: #d4d4d8;
+  --px-ground: #f4f4f5;
+  --px-horizon-line: rgba(9, 9, 11, 0.12);
+  --px-star-color: #a1a1aa;
+  --px-shadow: rgba(9, 9, 11, 0.14);
 }
 
 .dark .portfolio-end {
-  --px-sky-top: #080707;
-  --px-sky-bottom: #26140e;
-  --px-aura-inner: #d97757;
-  --px-aura-mid: #7d361e;
-  --px-ground: #0c0a09;
-  --px-horizon-line: rgba(232, 194, 155, 0.16);
-  --px-star-color: #e6d8ca;
-  --px-shadow: rgba(0, 0, 0, 0.62);
+  --px-sky-top: #050507;
+  --px-sky-bottom: #0d0d11;
+  --px-aura-inner: #3f3f46;
+  --px-aura-mid: #18181b;
+  --px-ground: #09090c;
+  --px-horizon-line: rgba(255, 255, 255, 0.12);
+  --px-star-color: #d4d4d8;
+  --px-shadow: rgba(0, 0, 0, 0.72);
 }
 
 .riverside.pixel-horizon {

@@ -194,30 +194,28 @@ export default function EngineeringBackdrop({ motionEnabled = true }) {
 
           if (isDark) {
             const baseAlpha = (isHead ? 0.34 : isSubHead ? 0.2 : 0.145 * tailRatio) * col.laneWeight * edgeFade;
-            const alpha = Math.min(0.62, baseAlpha + cursorBoost * 0.28 * edgeFade);
+            const alpha = Math.min(0.6, baseAlpha + cursorBoost * 0.28 * edgeFade);
             if (alpha < 0.012) continue;
 
             if (isHead || cursorBoost > 0.28) {
-              // Signature Claude AI Terracotta (#D97757) / Warm Sand (#F2C49B)
-              const useSand = col.isAccent && isHead && cursorBoost < 0.2;
-              ctx.fillStyle = useSand
-                ? `rgba(242, 196, 155, ${Math.min(0.56, alpha * 1.15).toFixed(3)})`
-                : `rgba(217, 119, 87, ${Math.min(0.68, alpha * 1.25).toFixed(3)})`;
+              // Crisp titanium white lead bits with subtle steel-blue highlight over pure black
+              const useBlue = col.isAccent && isHead && cursorBoost < 0.2;
+              ctx.fillStyle = useBlue
+                ? `rgba(147, 197, 253, ${Math.min(0.56, alpha * 1.15).toFixed(3)})`
+                : `rgba(244, 244, 245, ${Math.min(0.62, alpha * 1.18).toFixed(3)})`;
             } else {
-              // Clean warm charcoal-parchment ash over Obsidian Black
-              ctx.fillStyle = `rgba(226, 214, 202, ${alpha.toFixed(3)})`;
+              // Clean neutral zinc/silver bits over pure Software Engineer black
+              ctx.fillStyle = `rgba(212, 212, 216, ${alpha.toFixed(3)})`;
             }
           } else {
-            const baseAlpha = (isHead ? 0.26 : isSubHead ? 0.16 : 0.115 * tailRatio) * col.laneWeight * edgeFade;
-            const alpha = Math.min(0.46, baseAlpha + cursorBoost * 0.24 * edgeFade);
+            const baseAlpha = (isHead ? 0.24 : isSubHead ? 0.15 : 0.11 * tailRatio) * col.laneWeight * edgeFade;
+            const alpha = Math.min(0.44, baseAlpha + cursorBoost * 0.24 * edgeFade);
             if (alpha < 0.012) continue;
 
             if (isHead || cursorBoost > 0.26) {
-              // Claude AI Deep Terracotta (#C96442) on Warm Parchment
-              ctx.fillStyle = `rgba(201, 100, 66, ${Math.min(0.52, alpha * 1.25).toFixed(3)})`;
+              ctx.fillStyle = `rgba(37, 99, 235, ${Math.min(0.48, alpha * 1.2).toFixed(3)})`;
             } else {
-              // Warm obsidian ink on Claude Parchment
-              ctx.fillStyle = `rgba(28, 25, 23, ${alpha.toFixed(3)})`;
+              ctx.fillStyle = `rgba(24, 24, 27, ${alpha.toFixed(3)})`;
             }
           }
 

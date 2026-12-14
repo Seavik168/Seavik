@@ -6,13 +6,13 @@ import { flushSync } from "react-dom";
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   const [animating, setAnimating] = useState(false);
   const [clipStyle, setClipStyle] = useState({});
 
   const syncThemeColorMeta = (isDark) => {
     if (typeof document === "undefined") return;
-    const color = isDark ? "#080707" : "#faf7f2";
+    const color = isDark ? "#050507" : "#ffffff";
     let meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) {
       meta = document.createElement("meta");
@@ -25,9 +25,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem("theme");
-      const isDark =
-        stored === "dark" ||
-        (!stored && matchMedia("(prefers-color-scheme: dark)").matches);
+      const isDark = stored !== "light";
       setDark(isDark);
       document.documentElement.classList.toggle("dark", isDark);
       syncThemeColorMeta(isDark);
@@ -87,7 +85,7 @@ export function ThemeProvider({ children }) {
 
     // Fallback for browsers without View Transitions support
     setAnimating(true);
-    const targetBg = next ? "#080707" : "#faf7f2";
+    const targetBg = next ? "#050507" : "#ffffff";
     setClipStyle({
       position: "fixed",
       inset: 0,
