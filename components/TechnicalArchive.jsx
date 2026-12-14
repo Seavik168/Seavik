@@ -124,7 +124,7 @@ function AnimatedChevronsUpDown({ isOpen }) {
 function TechTag({ tech }) {
   const logo = TECH_LOGOS[tech];
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-zinc-50 px-2 py-0.5 font-mono text-xs text-[var(--muted-foreground)] transition-colors hover:border-zinc-900/30 dark:hover:border-white/25 hover:text-[var(--foreground)] dark:bg-zinc-900">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--glass-input)] px-2 py-0.5 font-mono text-xs text-[var(--muted-foreground)] transition-colors hover:border-zinc-900/30 dark:hover:border-white/25 hover:text-[var(--foreground)]">
       {logo && (
         <img
           src={logo}
@@ -213,10 +213,10 @@ export default function TechnicalArchive({ projects = [] }) {
     <>
       <section
         id="technical"
-        className="screen-line-top screen-line-bottom relative border-x border-[var(--line)]"
+        className="archive-section"
       >
         {/* Top Breadcrumb & Archive Header */}
-        <div className="screen-line-bottom flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-zinc-50/40 dark:bg-zinc-900/30">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <Link
             href="/"
             onClick={() => playSoftClick()}
@@ -226,13 +226,13 @@ export default function TechnicalArchive({ projects = [] }) {
             <span>Back to Portfolio</span>
           </Link>
 
-          <div className="flex items-center gap-2 font-mono text-xs text-[var(--muted-foreground)]">
+          <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-[var(--muted-foreground)]">
             <span>// archive/technical-projects.md</span>
           </div>
         </div>
 
         {/* Title & Description Block */}
-        <div className="archive-heading screen-line-bottom p-4 sm:p-5">
+        <div className="archive-heading glass-panel">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="flex items-baseline gap-2">
               <h1 className="text-2xl font-medium tracking-tight text-[var(--foreground)] sm:text-3xl">
@@ -244,18 +244,18 @@ export default function TechnicalArchive({ projects = [] }) {
             </div>
 
             {/* View Switcher (List vs Grid) + Expand All */}
-            <div className="flex items-center gap-1.5">
+            <div className="archive-views flex items-center gap-1.5">
               {viewMode === "list" && (
                 <button
                   type="button"
                   onClick={toggleExpandAll}
-                  className="rounded-md border border-[var(--border)] bg-zinc-50 px-2.5 py-1 font-mono text-[11px] text-[var(--muted-foreground)] transition-all duration-150 hover:bg-[var(--muted-bg)] hover:text-[var(--foreground)] active:scale-95 dark:bg-zinc-900"
+                  className="rounded-md border border-[var(--border)] bg-[var(--glass-input)] px-2.5 py-1 font-mono text-[11px] text-[var(--muted-foreground)] transition-all duration-150 hover:bg-[var(--muted-bg)] hover:text-[var(--foreground)] active:scale-95"
                 >
                   {allExpanded ? "Collapse All" : "Expand All"}
                 </button>
               )}
 
-              <div className="inline-flex rounded-lg border border-[var(--border)] bg-zinc-50 p-0.5 dark:bg-zinc-900">
+              <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--glass-input)] p-0.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -297,22 +297,24 @@ export default function TechnicalArchive({ projects = [] }) {
           </p>
 
           {/* Interactive Search & Category Filter Bar */}
-          <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-2.5 min-[820px]:flex-row min-[820px]:items-center min-[820px]:justify-between">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter by project, React, FastAPI, Laravel, Python…"
-                className="h-8 w-full rounded-lg border border-[var(--border)] bg-zinc-50/70 pr-3 pl-8 font-mono text-xs text-[var(--foreground)] placeholder-[var(--muted-foreground)] outline-none transition-colors focus:border-zinc-900/50 dark:focus:border-white/40 dark:bg-zinc-900/70"
+                aria-label="Filter projects by name or technology"
+                placeholder="Project or technology…"
+                className="h-8 w-full rounded-lg border border-[var(--border)] bg-[var(--glass-input)] pr-3 pl-8 font-mono text-xs text-[var(--foreground)] placeholder-[var(--muted-foreground)] outline-none transition-colors focus:border-zinc-900/50 dark:focus:border-white/40"
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="archive-categories flex flex-wrap items-center gap-1.5">
               {["ALL", "WEB & BACKEND", "AI & SYSTEMS"].map((cat) => (
                 <button
                   key={cat}
+                  aria-pressed={activeCategory === cat}
                   type="button"
                   onClick={() => {
                     playTickClick();
@@ -321,7 +323,7 @@ export default function TechnicalArchive({ projects = [] }) {
                   className={`h-8 rounded-lg px-3 font-mono text-xs transition-all duration-150 active:scale-95 ${
                     activeCategory === cat
                       ? "bg-[var(--foreground)] font-medium text-[var(--background)]"
-                      : "border border-[var(--border)] bg-zinc-50/60 text-[var(--muted-foreground)] hover:text-[var(--foreground)] dark:bg-zinc-900/60"
+                      : "border border-[var(--border)] bg-[var(--glass-input)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                   }`}
                 >
                   {cat}
@@ -340,7 +342,7 @@ export default function TechnicalArchive({ projects = [] }) {
           /* ==================================================================
              VIEW MODE 1: CHANHDAI INTERACTIVE COLLAPSIBLE ACCORDION LIST
              ================================================================== */
-          <ul>
+          <ul className="space-y-3">
             {filteredProjects.map((project) => {
               const isOpen = !!expandedMap[project.num];
               const mediaUrl = project.image || project.file || "";
@@ -349,14 +351,14 @@ export default function TechnicalArchive({ projects = [] }) {
               return (
                 <li
                   key={project.num}
-                  className="border-b border-[var(--line)] last:border-b-0"
+                  className="glass-panel overflow-hidden"
                 >
                   <div className="relative flex items-center transition-colors hover:bg-[var(--accent-muted)]">
-                    <div className="mx-2.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-zinc-900/10 bg-[var(--muted-bg)] font-mono text-[10px] font-semibold text-[var(--muted-foreground)] ring-1 ring-zinc-200/80 ring-offset-1 ring-offset-[var(--background)] select-none sm:mx-4 dark:border-white/10 dark:ring-zinc-800/80">
+                    <div className="mx-2.5 hidden sm:flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-zinc-900/10 bg-[var(--muted-bg)] font-mono text-[10px] font-semibold text-[var(--muted-foreground)] ring-1 ring-zinc-200/80 ring-offset-1 ring-offset-[var(--background)] select-none sm:mx-4 dark:border-white/10 dark:ring-zinc-800/80">
                       {project.num}
                     </div>
 
-                    <div className="flex min-w-0 flex-1 items-center gap-1.5 border-l border-dashed border-[var(--line)] p-3 sm:gap-2 sm:p-4">
+                    <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:border-l border-dashed border-[var(--line)] p-3 sm:gap-2 sm:p-4">
                       <button
                         type="button"
                         onClick={() => toggleRow(project.num)}
@@ -417,7 +419,7 @@ export default function TechnicalArchive({ projects = [] }) {
                     data-open={isOpen ? "true" : "false"}
                   >
                     <div className="cd-collapsible-inner">
-                      <div className="space-y-4 border-t border-[var(--line)] bg-zinc-50/30 p-4 dark:bg-zinc-900/20">
+                      <div className="space-y-4 border-t border-[var(--line)] bg-[var(--glass-input)] p-4">
                         <div className="grid gap-4 sm:grid-cols-[210px_1fr]">
                           <button
                             type="button"
@@ -484,7 +486,7 @@ export default function TechnicalArchive({ projects = [] }) {
           /* ==================================================================
              VIEW MODE 2: VISUAL CAD BENTO GRID
              ================================================================== */
-          <div className="grid gap-px bg-[var(--line)] sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2">
             {filteredProjects.map((project) => {
               const mediaUrl = project.image || project.file || "";
               const isDocPdf = isPdf(mediaUrl);
@@ -493,7 +495,7 @@ export default function TechnicalArchive({ projects = [] }) {
               return (
                 <div
                   key={project.num}
-                  className="group/card flex flex-col justify-between bg-[var(--background)] p-4 transition-colors hover:bg-zinc-50/40 dark:hover:bg-zinc-900/30"
+                  className="group/card flex flex-col justify-between glass-panel p-4"
                 >
                   <div>
                     <button

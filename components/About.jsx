@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, BadgeCheck, Code2, Cpu, FileText, Layers, MapPin, Volume2 } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, FileText, MapPin, Volume2 } from "lucide-react";
 import { playNamePronunciation, playPenScratch, playSoftClick } from "../lib/sound";
 import { useTheme } from "./ThemeProvider";
 import Activity from "./Activity";
@@ -23,9 +23,9 @@ const SEAVIK_DOT_STROKE =
   "M 158.8 57.6 C 160.0 57.9 161.2 57.9 162.4 57.6";
 
 const FOCUS_PILLARS = [
-  { icon: Layers, title: "Backend & APIs", detail: "FastAPI, Laravel & PostgreSQL" },
-  { icon: Code2, title: "Full-Stack Web", detail: "React, Next.js & TypeScript" },
-  { icon: Cpu, title: "Applied Cloud AI", detail: "PyTorch, LangChain & ZeroGPU" },
+  { title: "Backend & APIs", detail: "FastAPI, Laravel & PostgreSQL" },
+  { title: "Full-Stack Web", detail: "React, Next.js & TypeScript" },
+  { title: "Applied Cloud AI", detail: "PyTorch, LangChain & ZeroGPU" },
 ];
 
 function Signature({ enabled }) {
@@ -42,11 +42,12 @@ function Signature({ enabled }) {
       className="autograph"
       disabled={!enabled}
       aria-label={enabled ? "Replay signature animation" : "Mao Seavik monogram"}
-      title={enabled ? "Click to replay signature" : undefined}
+      title={enabled ? "Replay signature" : undefined}
       onClick={handleReplay}
     >
       <svg
         key={replay}
+        data-replay={replay > 0}
         viewBox="0 0 180 144"
         fill="none"
         stroke="currentColor"
@@ -63,7 +64,7 @@ function Signature({ enabled }) {
   );
 }
 
-function Identity() {
+function Identity({ motionEnabled }) {
   const { dark } = useTheme();
   const [speaking, setSpeaking] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -77,7 +78,7 @@ function Identity() {
   const colorSrc = dark ? profileDarkImg.src : profileLightImg.src;
 
   return (
-    <aside className="identity-card" aria-label="Mao Seavik profile card">
+    <aside className="identity-card glass-panel" aria-label="Mao Seavik profile card">
       <svg
         className="sky"
         viewBox="0 0 400 200"
@@ -89,13 +90,11 @@ function Identity() {
       >
         <path className="cloud" d="M-23 68H75q-1-13-16-12C56 33 22 31 18 53Q5 48-2 61M43 76h13m-29 0h7" />
         <path className="cloud" d="M320 131h96m-94 0q2-13 18-12c1-25 38-27 42-3q9-2 14 6m-46 18h30m-8 6h21" />
-        <path className="glint" d="M92 114q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10Z" />
-        <path className="glint" d="M311 31q0 14 14 14-14 0-14 14 0-14-14-14 14 0 14-14Z" />
       </svg>
 
       <div className="identity-meta">
-        <span className="identity-status">Available</span>
-        <span className="identity-zone">KH · UTC+7</span>
+        <span className="identity-status">Available for work</span>
+        <span className="identity-zone">UTC+7</span>
       </div>
 
       <button
@@ -129,8 +128,8 @@ function Identity() {
       </button>
 
       <div className="identity-name">
-        <span>Mao Seavik</span>
-        <BadgeCheck className="identity-verified" size={18} aria-label="Verified Software Engineer" />
+        <h3>Mao Seavik</h3>
+        <BadgeCheck className="identity-verified" size={18} aria-hidden="true" />
         <button
           type="button"
           className="identity-audio"
@@ -139,13 +138,14 @@ function Identity() {
           onClick={pronounce}
           data-speaking={speaking}
         >
-          <Volume2 size={15} />
+          <Volume2 size={14} aria-hidden="true" />
         </button>
       </div>
+      <Signature enabled={motionEnabled} />
 
       <span className="identity-role">Software Engineer</span>
       <span className="identity-location">
-        <MapPin size={13} /> Phnom Penh, Cambodia
+        <MapPin size={14} aria-hidden="true" /> Phnom Penh, Cambodia
       </span>
 
       <div className="identity-skyline">
@@ -159,14 +159,9 @@ export default function About({ resume, huggingFace, motionEnabled }) {
   return (
     <section id="about" className="block-section" aria-labelledby="about-title">
       <div className="bio">
-        <Identity />
+        <Identity motionEnabled={motionEnabled} />
 
         <div className="bio-copy">
-          <div className="bio-eyebrow">
-            <span className="eyebrow-dot" aria-hidden="true" />
-            <span>Profile &amp; Background</span>
-          </div>
-
           <h2 id="about-title">
             About me<span>.</span>
           </h2>
@@ -176,20 +171,15 @@ export default function About({ resume, huggingFace, motionEnabled }) {
             <strong>SalaIT’s</strong> full-stack engineering program and led a team of four in Norton’s AI innovation competition.
           </p>
           <p>
-            Currently building <a href="https://github.com/Seavik2142/ChhlatAI" target="_blank" rel="noreferrer" onClick={() => playSoftClick()}>ChhlatAI</a>, an omnichannel inbox that helps merchants manage customer conversations and verify Bakong KHQR payments. I work across{" "}
-            <strong>Python</strong>, <strong>TypeScript</strong>, <strong>FastAPI</strong>, and <strong>React</strong> to ship dependable web platforms and cloud AI workflows.
+            I’m building <a href="https://github.com/Seavik2142/ChhlatAI" target="_blank" rel="noreferrer" onClick={() => playSoftClick()}>ChhlatAI</a>, a shared inbox where merchants can reply to customers and verify Bakong KHQR payments. I use{" "}
+            Python, TypeScript, FastAPI, and React to build web apps and deploy AI models in the cloud.
           </p>
 
           <ul className="bio-pillars" aria-label="Core engineering focus">
-            {FOCUS_PILLARS.map(({ icon: Icon, title, detail }) => (
+            {FOCUS_PILLARS.map(({ title, detail }) => (
               <li key={title}>
-                <span className="pillar-icon" aria-hidden="true">
-                  <Icon size={15} />
-                </span>
-                <div>
-                  <strong>{title}</strong>
-                  <span>{detail}</span>
-                </div>
+                <strong>{title}</strong>
+                <span>{detail}</span>
               </li>
             ))}
           </ul>
@@ -201,7 +191,6 @@ export default function About({ resume, huggingFace, motionEnabled }) {
             <a href={huggingFace} className="action secondary bio-hub" target="_blank" rel="noreferrer" onClick={() => playSoftClick()}>
               Hugging Face <ArrowUpRight size={15} />
             </a>
-            <Signature enabled={motionEnabled} />
           </div>
         </div>
       </div>

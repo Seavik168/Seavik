@@ -68,6 +68,7 @@ export default function Header({
   const [soundOn, setSoundOn] = useState(true);
   const cmdInputRef = useRef(null);
   const mobileMenuRef = useRef(null);
+  const menuToggleRef = useRef(null);
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
@@ -105,6 +106,7 @@ export default function Header({
         setCmdOpen(true);
       } else if (e.key === "Escape") {
         if (cmdOpen || mobileMenuOpen) playTickClick();
+        if (mobileMenuOpen) menuToggleRef.current?.focus();
         setCmdOpen(false);
         setMobileMenuOpen(false);
       }
@@ -113,19 +115,20 @@ export default function Header({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [cmdOpen, mobileMenuOpen]);
 
-  // Close mobile popover when clicking outside
   useEffect(() => {
     if (!mobileMenuOpen) return;
-    const onPointerDown = (e) => {
-      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) {
-        setMobileMenuOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("touchstart", onPointerDown);
+    const desktop = window.matchMedia("(min-width: 820px)");
+    const close = () => setMobileMenuOpen(false);
+    function closeOutside(event) {
+      if (!menuToggleRef.current?.contains(event.target) && !mobileMenuRef.current?.contains(event.target)) close();
+    }
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("touchstart", onPointerDown);
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
     };
   }, [mobileMenuOpen]);
 
@@ -355,8 +358,8 @@ export default function Header({
       {/* ====================================================================
           CHANHDAI STICKY TOP HEADER (Minimalist CAD Frame + Mobile Safe Area)
          ==================================================================== */}
-      <header className="sticky top-0 z-50 h-14 max-w-[100vw] overflow-x-clip bg-white/90 px-2 pt-1 backdrop-blur-md sm:h-[60px] dark:bg-zinc-950/90">
-        <div className="screen-line-top screen-line-bottom mx-auto flex h-full items-center gap-2 border-x border-[var(--line)] pr-2 pl-3.5 after:z-10 sm:gap-4 sm:pl-4 md:max-w-3xl">
+      <header className="sticky top-0 z-50 h-14 max-w-[100vw] overflow-x-clip px-2 sm:h-[60px]">
+        <div className="mx-auto flex h-full items-center gap-1 min-[820px]:gap-4">
           {/* Left: Clean Pixel-Grid Geometric Mark */}
           <Link
             href="/"
@@ -371,7 +374,7 @@ export default function Header({
 
           {/* Desktop Navigation (Exact ChanhDai NavDesktop typography) */}
           <nav
-            className="hidden items-center gap-4 sm:flex"
+            className="hidden items-center gap-4 min-[820px]:flex"
             aria-label="Primary Navigation"
           >
             {NAV_ITEMS.map((item) => {
@@ -403,21 +406,22 @@ export default function Header({
 
           {/* Right Action Controls (Command Menu + GitHub + Sound + ThemeToggle) */}
           <div className="flex items-center">
-            <div className="mr-2 hidden h-5 w-px bg-[var(--border)] sm:block" />
+            <div className="mr-2 hidden h-5 w-px bg-[var(--border)] min-[820px]:block" />
 
             {/* Command Menu Trigger (Ghost button with Search icon + [⌘][K] keycaps) */}
             <button
               type="button"
               onClick={() => {
                 playMiniMapOpen();
+                setMobileMenuOpen(false);
                 setCmdOpen(true);
               }}
-              className="hidden h-7 items-center gap-1.5 rounded-md px-1.5 text-[var(--muted-foreground)] transition-all duration-150 hover:bg-[var(--muted-bg)] hover:text-[var(--foreground)] active:scale-95 select-none sm:inline-flex"
+              className="inline-flex h-10 w-10 justify-center items-center gap-1.5 rounded-md px-1.5 text-[var(--muted-foreground)] transition-all duration-150 hover:bg-[var(--muted-bg)] hover:text-[var(--foreground)] active:scale-95 select-none min-[820px]:h-7 min-[820px]:w-auto"
               aria-label="Open command menu (⌘K)"
               title="Search & Commands (⌘K)"
             >
               <Search className="h-4 w-4" />
-              <span className="hidden items-center gap-0.5 md:inline-flex">
+              <span className="hidden items-center gap-0.5 min-[820px]:inline-flex">
                 <kbd className="inline-flex h-5 w-5 items-center justify-center rounded border border-[var(--border)] bg-zinc-50 font-sans text-[11px] font-medium text-[var(--muted-foreground)] dark:bg-zinc-900">
                   ⌘
                 </kbd>
@@ -427,7 +431,7 @@ export default function Header({
               </span>
             </button>
 
-            <div className="mx-2 hidden h-5 w-px bg-[var(--border)] sm:block" />
+            <div className="mx-2 hidden h-5 w-px bg-[var(--border)] min-[820px]:block" />
 
             {/* GitHub Icon + Stars/Repos Link */}
             <a
@@ -453,13 +457,36 @@ export default function Header({
 
             <ThemeToggle />
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              playSoftClick();
+              setMobileMenuOpen((v) => !v);
+            }}
+            ref={menuToggleRef}
+            aria-label="Toggle Menu"
+            aria-controls="archive-menu"
+            aria-expanded={mobileMenuOpen}
+            className="relative flex h-10 w-10 min-[820px]:hidden flex-col items-center justify-center gap-1.5 rounded-xl transition-colors hover:bg-[var(--muted-bg)] active:scale-95"
+          >
+            <span
+              className={`block h-0.5 w-4 rounded-full bg-[var(--foreground)] transition-transform duration-200 ${
+                mobileMenuOpen ? "translate-y-[4px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`block h-0.5 w-4 rounded-full bg-[var(--foreground)] transition-transform duration-200 ${
+                mobileMenuOpen ? "-translate-y-[4px] -rotate-45" : ""
+              }`}
+            />
+          </button>
         </div>
       </header>
 
       {/* ====================================================================
-          MOBILE NAVIGATION SHEET + FLOATING BOTTOM DOCK (sm:hidden)
+          MOBILE NAVIGATION
          ==================================================================== */}
-      <div ref={mobileMenuRef} className="sm:hidden">
+      <div ref={mobileMenuRef} id="archive-menu" className="min-[820px]:hidden">
         {/* Subtle Glass Dim Backdrop when menu sheet is open */}
         {mobileMenuOpen && (
           <div
@@ -472,10 +499,9 @@ export default function Header({
           />
         )}
 
-        {/* Centered Responsive Mobile Sheet (never clipped off-screen!) */}
         {mobileMenuOpen && (
-          <div className="fixed inset-x-3.5 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-[360px]">
-            <div className="animate-cd-popover overflow-hidden rounded-2xl border border-zinc-200 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-950/95">
+          <div className="archive-menu-sheet fixed inset-x-3.5 z-50 ml-auto max-w-[360px]">
+            <div className="animate-cd-popover overflow-hidden rounded-2xl border glass-overlay">
               {/* Sheet Header */}
               <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2.5">
                 <span className="font-mono text-[10px] font-medium tracking-wider text-[var(--muted-foreground)] uppercase">
@@ -596,45 +622,6 @@ export default function Header({
           </div>
         )}
 
-        {/* Compact Frosted Bottom Dock Pill (true monochrome border, no default blue ring) */}
-        <div className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-50 flex w-fit -translate-x-1/2 items-center rounded-2xl border border-zinc-200/90 bg-white/95 py-1.5 pr-1.5 pl-3.5 shadow-[0_10px_30px_-8px_rgba(0,0,0,0.22)] backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-950/95 dark:shadow-[0_12px_36px_-8px_rgba(0,0,0,0.75)]">
-          <button
-            type="button"
-            onClick={() => {
-              playMiniMapOpen();
-              setMobileMenuOpen(false);
-              setCmdOpen(true);
-            }}
-            className="inline-flex h-9 min-w-[104px] items-center gap-2 text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] active:scale-95 focus:outline-none"
-          >
-            <Search className="h-4 w-4 shrink-0" />
-            <span>Search…</span>
-          </button>
-
-          <div className="mr-1.5 ml-2 h-5 w-px bg-[var(--border)]" />
-
-          <button
-            type="button"
-            onClick={() => {
-              playSoftClick();
-              setMobileMenuOpen((v) => !v);
-            }}
-            aria-label="Toggle Menu"
-            aria-expanded={mobileMenuOpen}
-            className="relative flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-xl transition-colors hover:bg-[var(--muted-bg)] active:scale-95 focus:outline-none"
-          >
-            <span
-              className={`block h-0.5 w-4 rounded-full bg-[var(--foreground)] transition-transform duration-200 ${
-                mobileMenuOpen ? "translate-y-[4px] rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`block h-0.5 w-4 rounded-full bg-[var(--foreground)] transition-transform duration-200 ${
-                mobileMenuOpen ? "-translate-y-[4px] -rotate-45" : ""
-              }`}
-            />
-          </button>
-        </div>
       </div>
 
       {/* ====================================================================
@@ -642,14 +629,14 @@ export default function Header({
          ==================================================================== */}
       {cmdOpen && (
         <div
-          className="fixed inset-0 z-[100] flex items-start justify-center bg-black/55 px-3 pt-12 backdrop-blur-[2px] sm:pt-24"
+          className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/55 px-3 py-[8dvh] backdrop-blur-[2px]"
           onClick={() => {
             playTickClick();
             setCmdOpen(false);
           }}
         >
           <div
-            className="animate-cd-popover w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] shadow-2xl"
+            className="animate-cd-popover w-full max-w-lg overflow-hidden rounded-2xl border glass-overlay text-[var(--foreground)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2.5 border-b border-[var(--line)] px-3.5 py-3 sm:py-2.5">
@@ -738,7 +725,7 @@ export default function Header({
             window.scrollTo({ top: 0 });
           }}
           aria-label="Scroll to top"
-          className="fixed right-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-white/95 text-[var(--foreground)] shadow-md backdrop-blur-md transition-transform hover:-translate-y-0.5 active:scale-95 sm:right-4 sm:bottom-4 dark:border-zinc-800 dark:bg-zinc-950/95"
+          className="fixed right-3 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex h-9 w-9 items-center justify-center rounded-xl border glass-overlay text-[var(--foreground)] transition-transform hover:-translate-y-0.5 active:scale-95 min-[820px]:right-4 min-[820px]:bottom-4"
         >
           <ArrowUp className="h-4 w-4" />
         </button>

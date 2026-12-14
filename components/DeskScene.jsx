@@ -2,8 +2,56 @@
 
 import { useEffect, useRef } from "react";
 
-// The two illustrations share a 1402 × 1122 coordinate system. The moving parts
-// are drawn in that space so they stay aligned as the page changes size.
+// Uneven brush strokes give the Claude-inspired mark its hand-drawn outline.
+// Each ray stretches on its own axis, with a short delay around the center.
+const rays = [
+  [-8, 73, 6], [22, 58, 7], [47, 71, 6], [78, 64, 7],
+  [106, 74, 6], [137, 55, 7], [166, 72, 7], [193, 60, 5],
+  [218, 75, 7], [248, 66, 8], [278, 72, 6], [309, 62, 7], [332, 54, 5],
+];
+
+function ClaudeBurst() {
+  return (
+    <g transform="translate(362 144)" className="claude-burst">
+      <defs>
+        <radialGradient id="burst-halo">
+          <stop stopColor="var(--coral)" stopOpacity=".34" />
+          <stop offset="1" stopColor="var(--coral)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle r="144" fill="url(#burst-halo)">
+        <animate attributeName="opacity" values=".5;1;.5" dur="3.6s" repeatCount="indefinite" />
+      </circle>
+      <g fill="var(--coral)">
+        <animateTransform attributeName="transform" type="rotate" dur="7.2s" repeatCount="indefinite"
+          values="0;12;-5;0;96;89;90;90" keyTimes="0;.22;.4;.48;.61;.66;.7;1"
+          accumulate="sum" />
+        <circle r="13" />
+        {rays.map(([angle, length, width], i) => (
+          <g key={angle} transform={`rotate(${angle})`}>
+            <path d={`M-6 0L${-width} ${6-length} Q${-width} ${-length} 0 ${-length} L${width} ${3-length} L6 0Z`}>
+              <animateTransform attributeName="transform" type="scale" dur="3.6s"
+                begin={`${i * .055 - 3.6}s`} repeatCount="indefinite"
+                keyTimes="0;.08;.17;.31;.58;1"
+                values="1 1;1 .56;1 1.12;1 .96;1 1;1 1" />
+            </path>
+          </g>
+        ))}
+      </g>
+      {[32, 150, 259].map((angle, i) => (
+        <g key={angle} transform={`rotate(${angle})`}>
+          <circle r={i === 1 ? 5 : 7} fill={i === 1 ? "var(--violet)" : "var(--coral)"} opacity="0">
+            <animate attributeName="cy" values="-55;-112;-121" dur="3.6s" keyTimes="0;.24;1"
+              begin={`${i * .12}s`} repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0;1;0;0" dur="3.6s" keyTimes="0;.12;.24;1"
+              begin={`${i * .12}s`} repeatCount="indefinite" />
+          </circle>
+        </g>
+      ))}
+    </g>
+  );
+}
+
 function Sparkle({ x, y, delay }) {
   return (
     <g transform={`translate(${x} ${y})`}>
@@ -28,7 +76,7 @@ function Editor() {
           <path d="M95 347H462" />
         </g>
         <g fill="var(--blue)">
-          <circle cx="129" cy="319" r="8" /><circle cx="157" cy="319" r="8" />
+          <circle cx="129" cy="319" r="8" fill="var(--coral)" /><circle cx="157" cy="319" r="8" fill="var(--violet)" />
           <circle cx="185" cy="319" r="8" />
         </g>
         <g fill="none" strokeWidth="14" stroke="var(--ink)">
@@ -131,6 +179,7 @@ function Blink() {
   );
 }
 
+// Both theme illustrations and the moving parts use the same 1402 × 1122 viewBox.
 export default function DeskScene({ enabled, suspended }) {
   const scene = useRef(null);
 
@@ -156,7 +205,7 @@ export default function DeskScene({ enabled, suspended }) {
       <svg className="desk-art" ref={scene} viewBox="0 0 1402 1122" aria-hidden="true"
         strokeLinecap="round" strokeLinejoin="round">
         <Editor />
-        <Sparkle x={456} y={180} delay="-1s" />
+        <ClaudeBurst />
         <Sparkle x={1058} y={304} delay="-.1s" />
         <PaperPlane />
         <Blink />

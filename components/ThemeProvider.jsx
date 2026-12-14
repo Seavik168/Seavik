@@ -12,7 +12,7 @@ export function ThemeProvider({ children }) {
 
   const syncThemeColorMeta = (isDark) => {
     if (typeof document === "undefined") return;
-    const color = isDark ? "#09090b" : "#ffffff";
+    const color = isDark ? "#080707" : "#faf7f2";
     let meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) {
       meta = document.createElement("meta");
@@ -87,7 +87,7 @@ export function ThemeProvider({ children }) {
 
     // Fallback for browsers without View Transitions support
     setAnimating(true);
-    const targetBg = next ? "#09090b" : "#ffffff";
+    const targetBg = next ? "#080707" : "#faf7f2";
     setClipStyle({
       position: "fixed",
       inset: 0,

@@ -1,173 +1,671 @@
+/* ==========================================================================
+   Get in Touch Section + 2D Pixel Courier Stage
+   ========================================================================== */
 .portfolio .contact {
   display: grid;
-  grid-template-columns: minmax(0, 44fr) minmax(0, 53fr);
+  grid-template-columns: minmax(0, 45fr) minmax(0, 52fr);
   align-items: center;
-  gap: 7%;
-  padding-bottom: 20px;
+  gap: 6.5%;
+  padding-bottom: 32px;
 }
-.air-mail { display: block; width: min(88%, 374px); margin: 0 0 18px -5px; --mist: #e3edff; }
-.dark .air-mail { --mist: #1c315e; }
+
+.contact-pixel-stage {
+  width: min(100%, 348px);
+  margin: 0 0 18px;
+  --px-shadow: rgba(15, 23, 42, 0.14);
+  --px-horizon-line: rgba(87, 120, 183, 0.28);
+  --px-star-color: #94a3b8;
+  --px-signal-color: rgba(32, 79, 245, 0.38);
+}
+
+.dark .contact-pixel-stage {
+  --px-shadow: rgba(0, 0, 0, 0.56);
+  --px-horizon-line: rgba(255, 255, 255, 0.16);
+  --px-star-color: #d8dee9;
+  --px-signal-color: rgba(135, 167, 255, 0.34);
+}
+
+.air-mail {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.contact-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-input);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--copy);
+}
+
+.contact-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #14b571;
+  box-shadow: 0 0 0 3px rgba(20, 181, 113, 0.18);
+  flex: none;
+}
+
 .contact-intro h2 {
   font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: clamp(42px, 4.4vw, 60px);
-  line-height: 1.08;
+  font-size: clamp(40px, 4.2vw, 56px);
+  line-height: 1.06;
   font-weight: 700;
   letter-spacing: -.044em;
 }
-.contact-intro h2 span, .contact-address a { color: var(--blue); }
-.contact-intro p { max-width: 44ch; font-size: clamp(16px, 1.27vw, 18px); margin-top: 14px; line-height: 1.62; text-wrap: pretty; }
-.contact-address, .contact-address a, .contact-profiles, .contact-profiles a {
+
+.contact-intro h2 span { color: var(--coral); }
+
+.contact-intro p {
+  max-width: 44ch;
+  font-size: clamp(15.5px, 1.22vw, 17px);
+  margin-top: 12px;
+  line-height: 1.62;
+  color: var(--copy);
+  text-wrap: pretty;
+}
+
+.contact-address,
+.contact-address a,
+.contact-profiles,
+.contact-profiles a {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.contact-address { position: relative; width: fit-content; margin-top: 18px; }
-.contact-address a { font-size: clamp(17px, 1.5vw, 21px); letter-spacing: -.035em; font-weight: 600; gap: 10px; min-height: 44px; }
-.contact-address a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.contact-address {
+  position: relative;
+  width: fit-content;
+  margin-top: 20px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 14px;
+  gap: 10px;
+}
+
+.contact-address a {
+  color: var(--ink);
+  font-size: clamp(15.5px, 1.3vw, 17.5px);
+  letter-spacing: -.025em;
+  font-weight: 600;
+  gap: 9px;
+  min-height: 38px;
+}
+
+.contact-address a svg {
+  color: var(--blue);
+  flex: none;
+}
+
+.contact-address a:hover {
+  color: var(--blue);
+}
+
 .contact-address button {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   border-radius: 10px;
+  border: 1px solid var(--glass-edge);
   color: var(--copy);
-  background: var(--soft);
+  background: var(--glass-input);
+  transition: color .18s ease, border-color .18s ease, background-color .18s ease, transform .14s ease;
 }
+
+.contact-address button:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--blue) 42%, var(--glass-edge));
+}
+
+.contact-address button:active {
+  transform: scale(.93);
+}
+
 .contact-address small:not(:empty) {
   position: absolute;
-  bottom: calc(100% + 4px);
+  bottom: calc(100% + 6px);
   right: 0;
-  padding: 6px 10px;
+  padding: 5px 10px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
   color: var(--background);
   background: var(--ink);
   border-radius: 7px;
   pointer-events: none;
 }
-.contact-profiles { gap: 6px clamp(16px, 2vw, 29px); flex-wrap: wrap; margin-top: 11px; }
-.contact-profiles a { color: var(--ink); font-size: 14px; font-weight: 500; min-height: 42px; }
-.contact-profiles img { height: auto; }
 
+.contact-profiles {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.contact-profiles a {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 550;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  transition: transform .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.contact-profiles img {
+  height: auto;
+  flex: none;
+}
+
+/* Message Form */
 .message-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 16px;
-  padding: clamp(24px, 2.6vw, 36px);
-  border-radius: 22px;
-  background: var(--card, var(--soft));
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--edge);
-  box-shadow: 0 12px 34px -20px rgba(23, 44, 87, 0.14);
+  gap: 20px 16px;
+  padding: clamp(24px, 2.6vw, 34px);
 }
-.message-form label { font-size: 14px; font-weight: 550; }
-.message-form label:last-of-type, .message-form button, .message-form p { grid-column: 1 / -1; }
+
+.message-form label {
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.message-form label:last-of-type,
+.message-form button,
+.message-form p {
+  grid-column: 1 / -1;
+}
+
 .message-form :is(input, textarea) {
   width: 100%;
   display: block;
-  margin-top: 8px;
+  margin-top: 7px;
   padding: 12px 14px;
-  background: var(--background);
+  background: var(--glass-input);
   color: var(--ink);
-  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  border-radius: 10px;
-  font-size: 16px;
+  border: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
+  border-radius: 11px;
+  font-size: 15.5px;
   font-weight: 400;
-  box-shadow: 0 1px 3px #15254208;
-  transition: border-color .2s, box-shadow .2s;
+  box-shadow: 0 1px 3px rgba(21, 37, 66, 0.04);
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
-.message-form textarea { resize: vertical; min-height: 116px; }
-.message-form :is(input, textarea)::placeholder { color: var(--copy); font-size: 15px; opacity: .88; }
-.message-form :is(input, textarea):focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 14%, transparent); }
+
+.message-form textarea {
+  resize: vertical;
+  min-height: 118px;
+}
+
+.message-form :is(input, textarea)::placeholder {
+  color: var(--copy);
+  font-size: 14.5px;
+  opacity: .78;
+}
+
+.message-form :is(input, textarea):focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 15%, transparent);
+}
+
 .message-form label:focus-within { color: var(--blue); }
 .message-form button:disabled { cursor: wait; opacity: .75; }
-.message-form p { margin: -8px 0 0; font-size: 14px; line-height: 1.5; text-align: center; }
+.message-form p { margin: -6px 0 0; font-size: 13.5px; line-height: 1.5; text-align: center; }
 .message-form p:empty { display: none; }
 .message-form[data-status="submitted"] .action.primary { background: #087958; }
 .message-form:is([data-status="error"], [data-status="empty"]) p { color: #be3034; }
 .dark .message-form:is([data-status="error"], [data-status="empty"]) p { color: #ff979a; }
 
-/* The foreground bank of the river continues behind the footer links. */
+/* ==========================================================================
+   Footer — Curved 2D Pixel Engineering Horizon + Grounded Bar
+   ========================================================================== */
 .portfolio-end {
-  --haze: #e9f1ff;
-  --hill: #ccdeff;
-  --grove: #749ef2;
-  --window: #fffbec;
-  --water: #abcaff;
-  --shore: #eff5ff;
+  margin-top: 28px;
   background: transparent;
+  --px-sky-top: #faf7f2;
+  --px-sky-bottom: #f3e8dc;
+  --px-aura-inner: #d97757;
+  --px-aura-mid: #eab790;
+  --px-ground: #f1ebe2;
+  --px-horizon-line: rgba(61, 51, 44, 0.2);
+  --px-star-color: #9e8f82;
+  --px-shadow: rgba(20, 16, 12, 0.14);
 }
+
 .dark .portfolio-end {
-  --haze: #121e37;
-  --hill: #1d345f;
-  --grove: #385997;
-  --window: #ffe2a4;
-  --water: #26477e;
-  --shore: #101b31;
+  --px-sky-top: #080707;
+  --px-sky-bottom: #26140e;
+  --px-aura-inner: #d97757;
+  --px-aura-mid: #7d361e;
+  --px-ground: #0c0a09;
+  --px-horizon-line: rgba(232, 194, 155, 0.16);
+  --px-star-color: #e6d8ca;
+  --px-shadow: rgba(0, 0, 0, 0.62);
 }
-.riverside { background: transparent; overflow: hidden; }
-.footer-shore { background: var(--shore); margin-top: -1px; }
-.riverside svg { display: block; width: 100%; height: max(112px, 12.64vw); }
-.river-night, .dark .river-sun { display: none; }
-.dark .river-night { display: block; }
-.footer-inner, .footer-credit {
-  display: flex;
-  align-items: center;
-  gap: clamp(18px, 2.5vw, 36px);
-}
-.footer-inner { justify-content: space-between; padding-block: 28px 36px; color: var(--copy); font-size: 14px; }
-.footer-credit { gap: 17px; margin-right: auto; }
-.footer-inner a { gap: 5px; min-height: 42px; font-weight: 500; color: var(--ink); }
-.footer-inner .brand { gap: 0; min-height: 0; }
-.footer-inner .brand svg { width: 42px; }
-.footer-inner .return-top { gap: 11px; }
-.return-top span {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-  border-radius: 50%;
+
+.riverside.pixel-horizon {
+  background: transparent;
   overflow: hidden;
 }
 
-/* Motion is opt-in through the portfolio preference and viewport observer. */
-[data-motion="on"] .contact-intro.in-view .mail-trail { animation: mail-trace 1.7s linear infinite; }
-[data-motion="on"] .contact-intro.in-view .mail-note { animation: mail-lift 4.8s ease-in-out infinite; }
-[data-motion="on"] .contact-intro.in-view .mail-plane {
-  transform-origin: 324px 47px;
-  animation: mail-glide 4.8s ease-in-out infinite;
+.riverside.pixel-horizon svg {
+  display: block;
+  width: 100%;
+  height: clamp(132px, 14.5vw, 198px);
 }
-[data-motion="on"] .contact-intro.in-view .mail-star {
+
+.footer-shore {
+  margin-top: -2px;
+  background: var(--px-ground);
+  border-top: 1px solid color-mix(in srgb, var(--px-horizon-line) 55%, transparent);
+}
+
+.footer-inner,
+.footer-credit,
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.footer-inner {
+  justify-content: space-between;
+  padding-block: 22px 28px;
+  color: var(--copy);
+  font-size: 13.5px;
+}
+
+.footer-credit {
+  gap: 12px;
+  margin-right: auto;
+}
+
+.footer-meta {
+  color: var(--copy);
+  opacity: .88;
+  font-size: 13px;
+}
+
+.footer-inner a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.footer-inner .brand {
+  gap: 0;
+  min-height: 0;
+}
+
+.footer-inner .brand svg {
+  width: 40px;
+}
+
+.footer-inner .footer-nav {
+  color: var(--copy);
+}
+
+.footer-inner .footer-nav:hover {
+  color: var(--blue);
+}
+
+.footer-inner .return-top {
+  gap: 10px;
+}
+
+.return-top span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 50%;
+  overflow: hidden;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.return-top:hover span {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+}
+
+/* ==========================================================================
+   2D Pixel Sprite Animations (Active only when motion="on" & in-view)
+   ========================================================================== */
+.px-bot {
+  cursor: pointer;
+  outline: none;
+}
+
+.px-bot:focus-visible .px-shadow {
+  fill: var(--coral);
+  opacity: 0.45;
+}
+
+.px-shadow {
+  fill: var(--px-shadow);
+}
+
+.px-bot.is-hopped .px-hop-wrap {
+  animation: px-hop .42s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Shared ambient pixel star twinkle */
+[data-motion="on"] :is(.contact-intro, .riverside).in-view .px-star {
   transform-box: fill-box;
   transform-origin: center;
-  animation: mail-flash 3s ease-in-out infinite;
+  animation: px-twinkle 2.8s ease-in-out infinite;
 }
-[data-motion="on"] .contact-intro.in-view .mail-star + .mail-star { animation-delay: -1.5s; }
-[data-motion="on"] .contact:has([data-status="submitted"]) .mail-flight { animation: mail-dispatch 1.65s var(--glide); }
+
+[data-motion="on"] :is(.contact-intro, .riverside).in-view .px-star-2 {
+  animation-delay: -1.1s;
+  animation-duration: 3.4s;
+}
+
+[data-motion="on"] :is(.contact-intro, .riverside).in-view .px-star-3 {
+  animation-delay: -2.1s;
+  animation-duration: 2.5s;
+}
+
+/* 1) Courier Bot — energetic pixel trot & cap bob */
+[data-motion="on"] :is(.contact-intro, .riverside).in-view .px-courier-body {
+  animation: px-trot-bob .56s steps(2, end) infinite;
+}
+
+[data-motion="on"] :is(.contact-intro, .riverside).in-view .px-legs-a {
+  animation: px-step-a .56s steps(2, end) infinite;
+}
+
+[data-motion="on"] :is(.contact-intro, .riverside).in-view .px-legs-b {
+  animation: px-step-b .56s steps(2, end) infinite;
+}
+
+[data-motion="on"] :is(.contact-intro, .riverside).in-view .px-courier-arm {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: px-arm-swing .56s steps(2, end) infinite;
+}
+
+/* Contact signal packets streaming to inbox */
+[data-motion="on"] .contact-intro.in-view .px-signal-rail {
+  animation: px-rail-flow 1.4s linear infinite;
+}
+
+[data-motion="on"] .contact-intro.in-view .px-packet {
+  animation: px-packet-send 2.1s cubic-bezier(.32, .08, .24, 1) infinite;
+}
+
+[data-motion="on"] .contact-intro.in-view .px-packet-2 {
+  animation-delay: -.7s;
+}
+
+[data-motion="on"] .contact-intro.in-view .px-packet-3 {
+  animation-delay: -1.4s;
+}
+
+[data-motion="on"] .contact-intro.in-view .px-inbox-led {
+  animation: px-blink 1.6s steps(2, jump-none) infinite;
+}
+
+[data-motion="on"] .contact-intro.in-view .px-msg-line-1 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: px-code-type 3.2s ease-in-out infinite;
+}
+
+[data-motion="on"] .contact-intro.in-view .px-msg-line-2 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: px-code-type 3.2s -.8s ease-in-out infinite;
+}
+
+/* Celebratory courier dash when contact form submits */
+[data-motion="on"] .contact:has([data-status="submitted"]) .contact-courier-run {
+  animation: px-dispatch-burst 1.2s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* 2) Builder Bot — rhythmic hammer strike on red deploy bell + sparks */
+[data-motion="on"] .riverside.in-view .px-builder-body {
+  animation: px-builder-recoil 1.15s ease-in-out infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-hammer {
+  transform-origin: 58px 37px;
+  animation: px-hammer-swing 1.15s cubic-bezier(.55, .06, .68, .19) infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-bell-cap {
+  animation: px-bell-press 1.15s ease-out infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-spark-1 {
+  animation: px-spark-up 1.15s ease-out infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-spark-2 {
+  animation: px-spark-right 1.15s ease-out infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-spark-3 {
+  animation: px-spark-left 1.15s ease-out infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-spark-side {
+  animation: px-twinkle 1.8s ease-in-out infinite;
+}
+
+/* 3) Coder Bot — rapid mechanical typing + floating code terminal */
+[data-motion="on"] .riverside.in-view .px-terminal {
+  animation: px-term-float 3.4s ease-in-out infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-paw-l {
+  animation: px-type-l .34s steps(2, end) infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-paw-r {
+  animation: px-type-r .34s steps(2, end) infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-key-l {
+  animation: px-key-flash .34s steps(2, end) infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-key-r {
+  animation: px-key-flash .34s -.17s steps(2, end) infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-code-1 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: px-code-type 2.8s steps(6, end) infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-code-2 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: px-code-type 2.8s -.9s steps(7, end) infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-code-3 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: px-code-type 2.8s -1.7s steps(5, end) infinite;
+}
+
+[data-motion="on"] :is(.contact-intro, .riverside).in-view .px-caret {
+  animation: px-blink .9s steps(2, jump-none) infinite;
+}
+
+[data-motion="on"] .riverside.in-view .px-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: px-eye-blink 4.8s ease-in-out infinite;
+}
+
+[data-motion="on"] .riverside.in-view .horizon-glow {
+  animation: horizon-light 6.5s ease-in-out infinite alternate;
+}
+
 [data-motion="on"] .contact-address small:not(:empty),
-[data-motion="on"] .message-form p:not(:empty) { animation: rise-in .33s var(--lift); }
-[data-motion="on"] .message-form[data-status="pending"] button svg { animation: mail-wait .95s linear infinite; }
-[data-motion="on"] .riverside.in-view .river-clouds { animation: river-cross 25s ease-in-out infinite alternate; }
-[data-motion="on"] .riverside.in-view .river-birds { animation: river-cross 10s ease-in-out infinite alternate; }
-[data-motion="on"] .riverside.in-view .river-wings { animation: river-flap 1.6s ease-in-out infinite; }
-[data-motion="on"] .riverside.in-view g:nth-child(2) .river-wings { animation-delay: -.55s; }
-[data-motion="on"] .riverside.in-view .river-glints { animation: river-light 3.2s ease-in-out infinite alternate; }
-[data-motion="on"] .riverside.in-view .river-night circle { animation: river-light 2.5s ease-in-out infinite alternate; }
-@keyframes mail-trace { to { stroke-dashoffset: -24; } }
-@keyframes mail-lift { 45%, 60% { transform: translateY(-12px); } }
-@keyframes mail-glide { 50% { transform: translate(-10px, 9px) rotate(5deg); } }
-@keyframes mail-flash { 50% { opacity: .4; transform: scale(.55) rotate(45deg); } }
-@keyframes mail-dispatch {
-  10% { transform: translate(-11px, 4px); }
-  40% { opacity: 0; transform: translate(125px, -65px); }
-  41% { opacity: 0; transform: translate(-118px, 47px) scale(.75); }
-  100% { opacity: 1; transform: none; }
+[data-motion="on"] .message-form p:not(:empty) {
+  animation: rise-in .33s var(--lift);
 }
-@keyframes mail-wait { to { transform: rotate(360deg); } }
-@keyframes river-cross { from { transform: translateX(-55px); } to { transform: translateX(65px); } }
-@keyframes river-flap { 50% { transform: scaleY(-.4); } }
-@keyframes river-light { to { opacity: .32; } }
-@keyframes return-arrow { 45% { transform: translateY(-32px); } 46% { transform: translateY(32px); } }
+
+[data-motion="on"] .message-form[data-status="pending"] button svg {
+  animation: mail-wait .95s linear infinite;
+}
+
+/* Keyframes */
+@keyframes px-hop {
+  0%, 100% { transform: translateY(0); }
+  38% { transform: translateY(-13px); }
+  68% { transform: translateY(-3px); }
+}
+
+@keyframes px-trot-bob {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes px-step-a {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes px-step-b {
+  0% { transform: translateY(-3px); }
+  50% { transform: translateY(0); }
+}
+
+@keyframes px-arm-swing {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(-16deg); }
+}
+
+@keyframes px-rail-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+@keyframes px-packet-send {
+  0% { transform: translateX(0) scale(.6); opacity: 0; }
+  14% { opacity: 1; transform: translateX(14px) scale(1); }
+  82% { opacity: 1; transform: translateX(102px) scale(1); }
+  100% { transform: translateX(118px) scale(.5); opacity: 0; }
+}
+
+@keyframes px-dispatch-burst {
+  0% { transform: translateX(0); }
+  35% { transform: translateX(96px) translateY(-6px); }
+  55% { transform: translateX(110px) translateY(0); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes px-builder-recoil {
+  0%, 54%, 100% { transform: translateY(0); }
+  62% { transform: translateY(1.8px); }
+  76% { transform: translateY(-1px); }
+}
+
+@keyframes px-hammer-swing {
+  0%, 16% { transform: rotate(-28deg); }
+  42% { transform: rotate(-34deg); }
+  58% { transform: rotate(28deg); }
+  66% { transform: rotate(20deg); }
+  100% { transform: rotate(-28deg); }
+}
+
+@keyframes px-bell-press {
+  0%, 55%, 82%, 100% { transform: translateY(0); filter: brightness(1); }
+  60%, 70% { transform: translateY(2.5px); filter: brightness(1.38); }
+}
+
+@keyframes px-spark-up {
+  0%, 56% { opacity: 0; transform: translate(0, 6px) scale(.5); }
+  62% { opacity: 1; transform: translate(0, -3px) scale(1.1); }
+  88%, 100% { opacity: 0; transform: translate(-2px, -14px) scale(.4); }
+}
+
+@keyframes px-spark-right {
+  0%, 56% { opacity: 0; transform: translate(-4px, 5px) scale(.5); }
+  62% { opacity: 1; transform: translate(4px, -4px) scale(1); }
+  88%, 100% { opacity: 0; transform: translate(11px, -11px) scale(.4); }
+}
+
+@keyframes px-spark-left {
+  0%, 56% { opacity: 0; transform: translate(4px, 5px) scale(.5); }
+  62% { opacity: 1; transform: translate(-4px, -3px) scale(1); }
+  88%, 100% { opacity: 0; transform: translate(-10px, -10px) scale(.4); }
+}
+
+@keyframes px-term-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4.5px); }
+}
+
+@keyframes px-type-l {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(2.5px); }
+}
+
+@keyframes px-type-r {
+  0% { transform: translateY(2.5px); }
+  50% { transform: translateY(0); }
+}
+
+@keyframes px-key-flash {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes px-code-type {
+  0%, 10% { transform: scaleX(.22); opacity: .7; }
+  55%, 88% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(.22); opacity: .7; }
+}
+
+@keyframes px-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes px-eye-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(.12); }
+}
+
+@keyframes px-twinkle {
+  0%, 100% { opacity: .88; transform: scale(1); }
+  50% { opacity: .22; transform: scale(.65); }
+}
+
+@keyframes horizon-light {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+@keyframes mail-wait {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes return-arrow {
+  45% { transform: translateY(-32px); }
+  46% { transform: translateY(32px); }
+}
+
 @media (hover: hover) {
   [data-motion="on"] .contact-profiles a:hover { transform: translateY(-2px); }
   [data-motion="on"] .message-form[data-status="idle"] button svg,
@@ -176,43 +674,75 @@
   [data-motion="on"] .footer-source:hover svg { transform: translate(3px, -3px); }
   [data-motion="on"] .return-top:hover svg { animation: return-arrow .55s var(--glide); }
 }
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
 @media (max-width: 990px) {
-  .portfolio .contact { gap: 4%; }
-  .contact-profiles { gap: 12px; }
-  .contact-profiles a { font-size: 13px; gap: 5px; }
+  .portfolio .contact { gap: 4.5%; }
+  .contact-profiles { gap: 8px; }
+  .contact-profiles a { font-size: 13px; padding: 0 12px; }
   .message-form { grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 22px; }
   .message-form textarea { height: 125px; }
   .footer-inner { font-size: 13px; }
 }
+
 @media (max-width: 760px) {
-  .portfolio .contact { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-bottom: 14px; }
-  .air-mail { width: min(85%, 298px); margin-bottom: 14px; }
-  .contact-intro h2 { font-size: clamp(36px, 9vw, 44px); }
-  .contact-intro p { margin-top: 10px; }
-  .contact-address { margin-top: 12px; }
-  .contact-profiles { margin-top: 4px; gap: 6px 18px; }
-  .footer-inner { gap: 14px; padding-block: 22px 26px; }
-  .footer-credit { gap: 12px; }
-  .riverside svg { height: clamp(74px, 15vw, 110px); }
+  .portfolio .contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-bottom: 18px;
+  }
+  .contact-intro {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  .contact-pixel-stage {
+    width: min(92%, 312px);
+    margin: 0 auto 14px;
+  }
+  .contact-intro h2 { font-size: clamp(34px, 8.8vw, 44px); }
+  .contact-intro p { margin-top: 10px; text-wrap: balance; }
+  .contact-address { margin-top: 16px; }
+  .contact-profiles { justify-content: center; margin-top: 12px; }
+  .footer-inner {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-block: 20px calc(24px + env(safe-area-inset-bottom));
+  }
+  .footer-meta { display: none; }
+  .riverside.pixel-horizon svg {
+    height: clamp(92px, 24vw, 146px);
+  }
 }
-@media (max-width: 580px) {
-  /* Keep the village, birds and sun together on a narrow riverbank. */
-  .riverside svg { width: 172%; margin-left: -15%; height: auto; }
-  .river-wings { vector-effect: non-scaling-stroke; stroke-width: 1.3px; }
+
+@media (min-width: 560px) and (max-width: 760px) {
+  .message-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+@media (max-width: 560px) {
+  /* Keep all 3 pixel mascots cleanly framed with breathing room on phones */
+  .riverside.pixel-horizon svg {
+    width: 100%;
+    margin-left: 0;
+    height: clamp(82px, 24.5vw, 114px);
+  }
+}
+
 @media (max-width: 480px) {
   .message-form { padding: 18px; border-radius: 17px; }
   .footer-inner .return-top { font-size: 0; gap: 0; }
-  .footer-credit { gap: 8px; font-size: 12px; }
+  .footer-credit { gap: 9px; font-size: 12.5px; }
+  .footer-links { gap: 12px; }
   .footer-inner .brand svg { width: 32px; }
-  .footer-inner { gap: 8px; }
-  .footer-inner .footer-source { gap: 2px; font-size: 12px; }
+  .footer-inner .footer-source,
+  .footer-inner .footer-nav { font-size: 12.5px; }
 }
-@media (max-width: 350px) {
-  .footer-credit { flex-direction: column; align-items: flex-start; gap: 4px; }
-}
+
 @media (max-width: 360px) {
-  .contact-profiles { gap: 11px; }
-  .contact-profiles a { font-size: 12px; }
+  .contact-address { padding: 5px 6px 5px 11px; }
+  .contact-address a { font-size: 14px; }
+  .contact-profiles a { font-size: 12px; padding: 0 10px; }
   .message-form { padding: 14px; }
 }

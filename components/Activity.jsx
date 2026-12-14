@@ -135,7 +135,7 @@ export default function Activity() {
   }, [year, refresh]);
 
   return (
-    <div className="activity">
+    <div className="activity glass-panel">
       <div className="activity-tools">
         <a href="https://github.com/Seavik2142" target="_blank" rel="noreferrer" className="activity-brand" onClick={() => playSoftClick()}>
           <span className="activity-live" aria-hidden="true" />

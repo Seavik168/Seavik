@@ -1,0 +1,215 @@
+/* Leave the portfolio's grid and pointer lighting visible through the shelf. */
+.work-folders {
+  --folder-shadow: #10255638;
+  --folder-glow: #326aff;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7%;
+  padding: 5.2% 5.6% 5%;
+  isolation: isolate;
+}
+.dark .work-folders {
+  --folder-shadow: #0008;
+  --folder-glow: #386fff;
+}
+.work-folder:nth-of-type(2) { --folder-glow: #915bff; }
+.work-folder:nth-of-type(3) { --folder-glow: var(--coral); }
+.folder-wiring {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: clip;
+  display: grid;
+  place-content: center;
+  z-index: -1;
+  pointer-events: none;
+}
+.folder-circuit {
+  width: 100cqw;
+  height: 100cqh;
+  stroke: var(--blue);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.25;
+  stroke-opacity: .28;
+}
+.compact-circuit { display: none; }
+.circuit-ports { fill: var(--background); stroke-opacity: .58; stroke-width: 1.5; }
+.circuit-current { display: none; }
+[data-motion="on"] .work-folders.in-view .circuit-current {
+  display: block;
+  stroke-opacity: .9;
+  stroke-dasharray: 12 100;
+  stroke-width: 2;
+  animation: folder-signal 5.6s ease-in-out infinite;
+}
+[data-motion="on"] .work-folders.in-view .circuit-current:last-child { animation-delay: -3.8s; }
+@keyframes folder-signal {
+  0% { stroke-dashoffset: 12; opacity: 0; stroke: var(--blue); }
+  15%, 45% { opacity: 1; }
+  32% { stroke: var(--violet); }
+  65%, 100% { stroke-dashoffset: -100; opacity: 0; stroke: var(--coral); }
+}
+.portfolio .work-folder {
+  --unfold: 0;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 322 / 258;
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  text-align: left;
+  color: white;
+  border-radius: 7%;
+  -webkit-tap-highlight-color: transparent;
+}
+.work-folder::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -30% -24%;
+  background: radial-gradient(ellipse 49% 47% at 50% 52%, var(--folder-glow) 20%, transparent);
+  opacity: calc(.28 + var(--unfold) * .28);
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+.portfolio .work-folder:focus-visible { outline: 2px solid var(--blue); outline-offset: 7px; }
+.folder-back, .folder-front, .folder-files, .folder-file, .folder-label, .folder-handle {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.folder-back, .folder-front { inset: 0; background: center / 100% 100% no-repeat; }
+.folder-back {
+  background-image: url("/images/folders/back.svg");
+  filter: drop-shadow(0 14px 14px var(--folder-shadow));
+}
+.folder-front {
+  top: 27.13%;
+  background-image: url("/images/folders/front.svg");
+  transform-origin: bottom;
+}
+.folder-files { inset: 0; }
+.folder-file {
+  top: calc(34% + var(--sheet) * 5.5%);
+  left: calc(10% - var(--sheet) * 1%);
+  height: 50%;
+  width: 80%;
+  border-radius: 5cqw 5cqw 1cqw 1cqw;
+  object-fit: cover;
+  object-position: center top;
+  background-color: #c9ccd4;
+  box-shadow: 0 -1px 0 #ffffff29, 0 -4px 12px #0004;
+  transform-origin: 50% 95%;
+}
+.folder-label {
+  left: 8.5%;
+  bottom: 10.5%;
+  color: #e5e5e7;
+  font-size: clamp(12px, 4.75cqw, 17px);
+  font-weight: 650;
+  letter-spacing: .005em;
+  line-height: 1.25;
+  text-shadow: 0 1px 5px #07080c80;
+}
+.folder-label strong {
+  display: block;
+  color: white;
+  font-size: 9.7cqw;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+.folder-handle {
+  right: 6.5%;
+  bottom: 8%;
+  width: 17.5%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 32%;
+  background: linear-gradient(160deg, #35363ade, #191a1efc);
+  box-shadow: inset 0 1px 1px #ffffff47, inset 0 0 0 1px #ffffff0e, 0 5px 10px #0004;
+  color: white;
+}
+.folder-handle span, .folder-handle svg { grid-area: 1 / 1; }
+.folder-handle span { display: flex; gap: .4cqw; }
+.folder-handle i { width: 2.7cqw; aspect-ratio: 1; border: 1.6px solid currentColor; border-radius: 45%; }
+.folder-handle svg { width: 48%; height: auto; }
+
+/* Unfold around the bottom seam and stagger the file edges like a real stack. */
+[data-motion="on"] .work-folders.arrive { animation: none; }
+[data-motion="on"] .work-folders.arrive .work-folder { animation: rise-in .65s var(--lift) calc(var(--order) * 90ms) backwards; }
+[data-motion="on"] .work-folders.arrive .folder-files {
+  animation: file-peek 1s calc(.16s + var(--order) * .12s) var(--glide);
+}
+@keyframes file-peek {
+  36% { transform: translateY(-12%); }
+  70% { transform: translateY(1.5%); }
+}
+[data-motion="on"] .work-folder :is(.folder-back, .folder-front, .folder-file, .folder-handle, .folder-label) {
+  transition: transform .58s var(--lift), filter .45s ease;
+}
+[data-motion="on"] .work-folder .folder-file { transition-delay: calc((2 - var(--sheet)) * 35ms); }
+[data-motion="on"] .folder-handle > * { transition: transform .35s var(--glide), opacity .25s; }
+.work-folder:is(:focus-visible, [aria-expanded="true"], :active) { --unfold: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .work-folder:hover { --unfold: 1; }
+}
+[data-motion="on"] .folder-back { transform: translateY(calc(var(--unfold) * -2%)); }
+[data-motion="on"] .folder-file {
+  transform: translate(
+    calc(var(--unfold) * (var(--sheet) - 1) * 8%),
+    calc(var(--unfold) * (-76% + var(--sheet) * 18%)))
+    rotate(calc(var(--unfold) * (var(--sheet) - 1) * 8deg));
+}
+[data-motion="on"] .folder-front {
+  transform: perspective(350cqw) rotateX(calc(var(--unfold) * -43deg));
+  filter: brightness(calc(1 + var(--unfold) * .22));
+}
+[data-motion="on"] .folder-label, [data-motion="on"] .folder-handle {
+  transform: translateY(calc(var(--unfold) * -6%));
+}
+.work-folder .folder-handle span {
+  opacity: calc(1 - var(--unfold));
+  transform: scale(calc(1 - var(--unfold) * .4));
+}
+.work-folder .folder-handle svg {
+  opacity: var(--unfold);
+  transform: translate(calc((var(--unfold) - 1) * 25%), calc((1 - var(--unfold)) * 25%));
+}
+#folder-contents { padding-top: 32px; scroll-margin-top: var(--bar); }
+#folder-contents:focus { outline: none; }
+.folder-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+.folder-heading h3 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; }
+.folder-heading .inline-link { min-height: 40px; }
+.portfolio .folder-heading button:hover svg { transform: translateY(-3px); }
+.award-label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--blue); }
+[data-motion="on"] #folder-contents .certificate-grid { animation: rise-in .6s var(--lift) backwards; }
+@media (min-width: 921px) {
+  .project-grid:has(.award-label) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .work-folders { padding: 7% 4%; gap: 4%; }
+}
+@media (max-width: 599px) {
+  .work-folders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(36px, 11vw, 62px) 6%;
+    padding: 10% 5% 7%;
+  }
+  .work-folder:first-of-type {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 68%;
+  }
+  .folder-circuit { display: none; }
+  .compact-circuit { display: block; }
+  .folder-label strong { font-size: max(17px, 10cqw); }
+  .work-folder:not(:first-of-type) .folder-label { font-size: clamp(11px, 8.5cqw, 14px); }
+  .work-folder:not(:first-of-type) .folder-handle { width: 19%; }
+  .folder-handle i { border-width: 1px; }
+  .folder-heading .inline-link { font-size: 13px; gap: 4px; }
+  .folder-heading { margin-bottom: 16px; }
+}

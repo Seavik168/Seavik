@@ -28,10 +28,10 @@ export default function DigitalGallery({ projects = [] }) {
     <>
       <section
         id="digital"
-        className="screen-line-top screen-line-bottom relative border-x border-[var(--line)]"
+        className="archive-section"
       >
         {/* Header */}
-        <header className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
+        <header className="flex flex-wrap items-baseline justify-between gap-2 py-3">
           <div className="flex items-baseline gap-2">
             <h2 className="text-2xl font-medium tracking-tight text-[var(--foreground)] sm:text-3xl">
               Beyond Code — Digital Projects
@@ -47,10 +47,10 @@ export default function DigitalGallery({ projects = [] }) {
 
         {/* Featured Hero Digital Project */}
         {hero && (
-          <div className="screen-line-bottom p-4">
+          <div>
             <div
               onClick={() => openMedia(hero)}
-              className="group/hero grid cursor-pointer gap-4 rounded-xl border border-[var(--border)] bg-zinc-50/40 p-3 transition-all duration-200 hover:border-zinc-900/40 hover:bg-zinc-100/70 dark:hover:border-white/35 dark:hover:bg-zinc-900/70 sm:grid-cols-[1.25fr_1fr] sm:p-4 dark:bg-zinc-900/30"
+              className="glass-panel group/hero grid cursor-pointer gap-4 p-3 sm:grid-cols-[1.25fr_1fr] sm:p-4"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--muted-bg)]">
                 <img
@@ -108,7 +108,7 @@ export default function DigitalGallery({ projects = [] }) {
         )}
 
         {/* Remaining Digital Projects Grid */}
-        <div className="grid gap-px bg-[var(--line)] sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           {rest.map((project) => {
             const url = project.image || project.file || "";
             const isDocPdf = isPdf(url);
@@ -118,7 +118,7 @@ export default function DigitalGallery({ projects = [] }) {
               <div
                 key={project.num}
                 onClick={() => openMedia(project)}
-                className="group/dcard flex cursor-pointer flex-col justify-between bg-[var(--background)] p-4 transition-colors hover:bg-zinc-50/50 dark:hover:bg-zinc-900/30"
+                className="group/dcard flex cursor-pointer flex-col justify-between glass-panel p-4"
               >
                 <div>
                   <div className="relative mb-3 aspect-[16/10] w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--muted-bg)]">

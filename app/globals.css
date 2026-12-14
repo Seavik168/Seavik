@@ -3,51 +3,51 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #09090b;
-  --muted-bg: #f4f4f5;
-  --muted-foreground: #71717a;
-  --border: #e4e4e7;
-  --line: #ebebef;
-  --stripe-color: rgba(228, 228, 231, 0.72);
-  --accent-muted: rgba(244, 244, 245, 0.7);
-  --info: #2563eb;
+  --background: #faf7f2;
+  --foreground: #141210;
+  --muted-bg: #f1ebe2;
+  --muted-foreground: #6b6259;
+  --border: #e5ddd2;
+  --line: #eae3d9;
+  --stripe-color: rgba(217, 119, 87, 0.2);
+  --accent-muted: rgba(241, 235, 226, 0.72);
+  --info: #d97757;
   --success: #16a34a;
-  --dimension: #d4d4d8;
-  --dimension-foreground: #a1a1aa;
+  --dimension: #d6cdc2;
+  --dimension-foreground: #9b9084;
 
   /* Theme aliases for media modal & archive subpages */
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --text: #09090b;
-  --muted: #71717a;
-  --light-gray: #e4e4e7;
-  --surface-rgb: 255, 255, 255;
+  --bg: #faf7f2;
+  --surface: #fcfaf7;
+  --surface-2: #f1ebe2;
+  --text: #141210;
+  --muted: #6b6259;
+  --light-gray: #e5ddd2;
+  --surface-rgb: 250, 247, 242;
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --muted-bg: #27272a;
-  --muted-foreground: #a1a1aa;
-  --border: #27272a;
-  --line: #1f1f23;
-  --stripe-color: rgba(39, 39, 42, 0.75);
-  --accent-muted: rgba(39, 39, 42, 0.4);
-  --info: #3b82f6;
+  --background: #080707;
+  --foreground: #f6f1eb;
+  --muted-bg: #1a1715;
+  --muted-foreground: #a89f96;
+  --border: #2a2420;
+  --line: #211c19;
+  --stripe-color: rgba(217, 119, 87, 0.16);
+  --accent-muted: rgba(34, 29, 26, 0.52);
+  --info: #d97757;
   --success: #22c55e;
-  --dimension: #3f3f46;
-  --dimension-foreground: #71717a;
+  --dimension: #3d342f;
+  --dimension-foreground: #8c8278;
 
   /* Theme aliases for media modal & archive subpages */
-  --bg: #09090b;
-  --surface: #121215;
-  --surface-2: #18181b;
-  --text: #fafafa;
-  --muted: #a1a1aa;
-  --light-gray: #27272a;
-  --surface-rgb: 18, 18, 21;
+  --bg: #080707;
+  --surface: #12100f;
+  --surface-2: #191614;
+  --text: #f6f1eb;
+  --muted: #a89f96;
+  --light-gray: #2a2420;
+  --surface-rgb: 18, 16, 15;
 }
 
 html {
@@ -331,13 +331,11 @@ body {
   max-width: 1200px;
   height: 90vh;
   max-height: 920px;
-  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 20px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
   animation: mediaModalScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -358,7 +356,7 @@ body {
   justify-content: space-between;
   gap: 16px;
   padding: 14px 20px;
-  background: var(--surface-2);
+  background: var(--glass-input);
   border-bottom: 1px solid var(--line);
   flex-shrink: 0;
 }
@@ -616,7 +614,7 @@ body {
   color: #e5e7eb;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-height: 520px) {
   .media-modal-overlay {
     padding: 0;
   }
@@ -627,7 +625,8 @@ body {
     max-height: 100dvh;
     border-radius: 0;
     margin: 0;
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
 
   .media-modal-header {
