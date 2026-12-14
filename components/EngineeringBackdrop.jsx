@@ -86,10 +86,16 @@ export default function EngineeringBackdrop({ motionEnabled = true }) {
     let hidden = document.hidden;
 
     const rowHeight = 22;
-    const resolvedMono =
-      getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim() ||
-      '"JetBrains Mono"';
-    const binaryFont = `500 11.5px ${resolvedMono}, ui-monospace, SFMono-Regular, monospace`;
+    let binaryFont = '500 11.5px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+    const resolveBinaryFont = () => {
+      const monoVar = getComputedStyle(document.documentElement)
+        .getPropertyValue("--font-mono")
+        .trim();
+      binaryFont = monoVar
+        ? `500 11.5px ${monoVar}, ui-monospace, SFMono-Regular, Menlo, monospace`
+        : '500 11.5px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+    };
+    resolveBinaryFont();
 
     const createStream = (x, viewW, viewH, seedIndex) => {
       const len = 7 + ((seedIndex * 5) % 10);
@@ -97,15 +103,15 @@ export default function EngineeringBackdrop({ motionEnabled = true }) {
       // Keep outer left/right margins gently clearer, soften center text lane for effortless readability
       const normX = viewW > 0 ? x / viewW : 0.5;
       const distFromCenter = Math.abs(normX - 0.5) * 2; // 0 center .. 1 edge
-      const laneWeight = viewW < 768
-        ? 0.48 + distFromCenter * 0.42
-        : 0.34 + Math.pow(distFromCenter, 1.35) * 0.88;
+      const laneWeight = viewW < 1024
+        ? 0.56 + distFromCenter * 0.54
+        : 0.36 + Math.pow(distFromCenter, 1.3) * 0.88;
 
       const isAccent = seedIndex % 3 === 0;
       return {
         x,
         y: ((seedIndex * 173) % (viewH + len * rowHeight)) - len * rowHeight * 0.6,
-        speed: 17 + ((seedIndex * 11) % 21), // calm, composed 17..37 px/s
+        speed: 19 + ((seedIndex * 11) % 22), // calm, composed 19..40 px/s
         len,
         bits,
         laneWeight,
@@ -117,16 +123,18 @@ export default function EngineeringBackdrop({ motionEnabled = true }) {
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const vv = window.visualViewport;
+      width = Math.round(vv?.width || window.innerWidth || document.documentElement.clientWidth);
+      height = Math.round(vv?.height || window.innerHeight || document.documentElement.clientHeight);
+      if (width <= 0 || height <= 0) return;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Generous column spacing aligned to architectural rhythm (clean, never cluttered)
-      const colStep = width < 640 ? 52 : width < 1024 ? 50 : 46;
+      // Generous column spacing aligned to architectural rhythm (clean on iPad, phone, and desktop)
+      const colStep = width < 640 ? 48 : width < 1024 ? 46 : 46;
       const count = Math.max(6, Math.floor(width / colStep));
       const offsetX = (width - (count - 1) * colStep) / 2;
       columns = Array.from({ length: count }, (_, idx) =>
@@ -271,13 +279,35 @@ export default function EngineeringBackdrop({ motionEnabled = true }) {
     drawFrame(0);
     startLoop();
 
+    let disposed = false;
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (!disposed) {
+          resolveBinaryFont();
+          drawFrame(0);
+        }
+      });
+    }
+
+    const onOrientationChange = () => {
+      setTimeout(() => {
+        if (!disposed) {
+          resize();
+          drawFrame(0);
+        }
+      }, 120);
+    };
+
     window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("orientationchange", onOrientationChange, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
+      disposed = true;
       if (rafId) window.cancelAnimationFrame(rafId);
       themeObserver.disconnect();
       window.removeEventListener("resize", resize);
+      window.removeEventListener("orientationchange", onOrientationChange);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [motionEnabled]);
