@@ -1,5 +1,5 @@
-/* Avoid a second scroll container that traps the sticky header on mobile. */
-body:has(.portfolio), .portfolio { overflow-x: clip; }
+/* Avoid a second scroll container that traps the sticky header or WebKit fixed backdrop on iPad/mobile. */
+body:has(.portfolio) { overflow-x: clip; }
 
 .portfolio {
   --ink: #11131a;

@@ -185,15 +185,21 @@ export default function DeskScene({ enabled, suspended }) {
 
   useEffect(() => {
     const svg = scene.current;
-    if (!svg) return;
-    if (!enabled || suspended) {
+    if (!svg || typeof svg.pauseAnimations !== "function") return;
+    if (enabled === false || suspended) {
       svg.pauseAnimations();
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) svg.unpauseAnimations();
-      else svg.pauseAnimations();
-    });
+    // Ensure SMIL animations stay running immediately when in view (WebKit/iPadOS safe)
+    svg.unpauseAnimations();
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) svg.unpauseAnimations();
+        else svg.pauseAnimations();
+      },
+      { rootMargin: "120px 0px 120px 0px", threshold: 0.01 }
+    );
     observer.observe(svg);
     return () => observer.disconnect();
   }, [enabled, suspended]);

@@ -29,6 +29,8 @@
   overflow: hidden;
   pointer-events: none;
   background-color: #faf7f2;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
   transition: background-color 0.35s ease;
 }
 
@@ -130,15 +132,17 @@
 .eng-bg-atmosphere::before { top: 48%; left: 4%; }
 .eng-bg-atmosphere::after { top: 60%; left: 1%; transform: rotate(-19deg); opacity: 0.65; }
 
-/* 2. Clean monospace Binary Code (0/1) canvas layer */
+/* 2. Clean monospace Binary Code (0/1) canvas layer
+   (No CSS mask-image on <canvas>: avoids iPadOS/iOS WebKit GPU mask blanking bug;
+   edge attenuation is computed cleanly inside the Canvas 2D draw pass.) */
 .eng-bg-binary {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
-  mask-image: radial-gradient(ellipse 98% 92% at 50% 48%, black 52%, rgba(0, 0, 0, 0.5) 84%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 98% 92% at 50% 48%, black 52%, rgba(0, 0, 0, 0.5) 84%, transparent 100%);
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
 }
 
 /* 3. Dual-scale engineering blueprint grid + Claude terracotta coordinate dots */
@@ -181,6 +185,34 @@
 
 .eng-backdrop[data-motion="on"][data-pointer="active"] .eng-bg-spotlight {
   opacity: 1;
+}
+
+/* On iPad / touch devices (no hover cursor), drift a gentle Claude terracotta light sweep */
+@media (hover: none), (pointer: coarse) {
+  .eng-backdrop[data-motion="on"] .eng-bg-spotlight {
+    opacity: 0.78;
+    background-image:
+      radial-gradient(52% 48% at 50% 38%, var(--eng-spot-glow), transparent 72%);
+    background-size: 140% 140%;
+    mask-image: none;
+    -webkit-mask-image: none;
+    animation: eng-touch-glow 14s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes eng-touch-glow {
+  0% {
+    transform: translate3d(-12%, -8%, 0) scale(1);
+    opacity: 0.52;
+  }
+  50% {
+    transform: translate3d(10%, 6%, 0) scale(1.08);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-6%, 14%, 0) scale(1.03);
+    opacity: 0.62;
+  }
 }
 
 /* 5. Architectural vertical alignment rails flanking the 1140px workspace */
@@ -295,14 +327,14 @@
   opacity: 0.042;
 }
 
-/* Keep small viewports uncluttered and ultra-legible */
-@media (max-width: 1240px) {
+/* Keep circuit traces undistorted on iPad landscape & desktop; hide on portrait tablets & phones */
+@media (max-width: 1000px) {
   .eng-bg-traces {
     display: none;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 760px) {
   .eng-bg-rails {
     display: none;
   }
