@@ -17,9 +17,9 @@ body:has(.portfolio) { overflow-x: clip; }
   letter-spacing: -.014em;
 }
 .dark .portfolio {
-  --ink: #f4f6ff;
-  --copy: #c0cbe0;
-  --blue: #87a7ff;
+  --ink: #fafafa;
+  --copy: #a1a1aa;
+  --blue: #60a5fa;
 }
 .portfolio .wrap {
   --gutter: clamp(16px, 5vw, 72px);

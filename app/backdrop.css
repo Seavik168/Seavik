@@ -1,25 +1,25 @@
 /* ==========================================================================
-   Black + Claude AI Animated Binary Code Architectural Backdrop
+   Pure Black Software Engineer Architectural & Binary Code Backdrop
    ========================================================================== */
 .eng-backdrop {
-  /* Light Mode: Claude Warm Parchment Ivory + Charcoal Ink + Terracotta (#D97757) */
-  --eng-grid-minor: rgba(28, 25, 23, 0.036);
-  --eng-grid-major: rgba(217, 119, 87, 0.085);
-  --eng-dot: rgba(201, 100, 66, 0.22);
-  --eng-rail: rgba(28, 25, 23, 0.08);
-  --eng-tick: rgba(201, 100, 66, 0.42);
-  --eng-trace: rgba(201, 100, 66, 0.22);
-  --eng-pulse: #c96442;
-  --eng-pulse-alt: #1c1917;
-  --eng-aura-primary: rgba(217, 119, 87, 0.16);
-  --eng-aura-secondary: rgba(235, 191, 148, 0.22);
-  --eng-aura-tertiary: rgba(28, 25, 23, 0.055);
-  --eng-warm: rgba(217, 119, 87, 0.16);
-  --eng-amber: rgba(238, 186, 138, 0.2);
-  --eng-arc-edge: rgba(217, 119, 87, 0.16);
-  --eng-arc-glow: rgba(217, 119, 87, 0.07);
-  --eng-spot-line: rgba(201, 100, 66, 0.17);
-  --eng-spot-glow: rgba(217, 119, 87, 0.09);
+  /* Light Mode: Crisp Studio White + Neutral Graphite Grid */
+  --eng-grid-minor: rgba(9, 9, 11, 0.036);
+  --eng-grid-major: rgba(9, 9, 11, 0.075);
+  --eng-dot: rgba(9, 9, 11, 0.2);
+  --eng-rail: rgba(9, 9, 11, 0.08);
+  --eng-tick: rgba(9, 9, 11, 0.34);
+  --eng-trace: rgba(9, 9, 11, 0.16);
+  --eng-pulse: #18181b;
+  --eng-pulse-alt: #2563eb;
+  --eng-aura-primary: rgba(15, 23, 42, 0.045);
+  --eng-aura-secondary: rgba(37, 99, 235, 0.05);
+  --eng-aura-tertiary: rgba(9, 9, 11, 0.035);
+  --eng-warm: rgba(15, 23, 42, 0.04);
+  --eng-amber: rgba(37, 99, 235, 0.04);
+  --eng-arc-edge: rgba(9, 9, 11, 0.07);
+  --eng-arc-glow: rgba(9, 9, 11, 0.025);
+  --eng-spot-line: rgba(9, 9, 11, 0.14);
+  --eng-spot-glow: rgba(37, 99, 235, 0.06);
   --cursor-x: 68vw;
   --cursor-y: 28vh;
 
@@ -28,42 +28,42 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background-color: #faf7f2;
+  background-color: #ffffff;
   transform: translate3d(0, 0, 0);
   -webkit-transform: translate3d(0, 0, 0);
   transition: background-color 0.35s ease;
 }
 
 .dark .eng-backdrop {
-  /* Dark Mode: Deep Obsidian Black + Claude AI Terracotta (#D97757) + Warm Ember */
-  background-color: #080707;
-  --eng-grid-minor: rgba(235, 224, 212, 0.026);
-  --eng-grid-major: rgba(217, 119, 87, 0.072);
-  --eng-dot: rgba(217, 119, 87, 0.26);
-  --eng-rail: rgba(232, 194, 155, 0.085);
-  --eng-tick: rgba(217, 119, 87, 0.48);
-  --eng-trace: rgba(217, 119, 87, 0.24);
-  --eng-pulse: #d97757;
-  --eng-pulse-alt: #f2c49b;
-  --eng-aura-primary: rgba(217, 119, 87, 0.22);
-  --eng-aura-secondary: rgba(154, 62, 34, 0.19);
-  --eng-aura-tertiary: rgba(232, 184, 138, 0.11);
-  --eng-warm: rgba(217, 119, 87, 0.24);
-  --eng-amber: rgba(182, 86, 48, 0.18);
-  --eng-arc-edge: rgba(232, 194, 155, 0.14);
-  --eng-arc-glow: rgba(217, 119, 87, 0.12);
-  --eng-spot-line: rgba(217, 119, 87, 0.22);
-  --eng-spot-glow: rgba(217, 119, 87, 0.12);
+  /* Dark Mode: Pure Software Engineer Black (#050507) + Subtle Titanium / Charcoal Depth */
+  background-color: #050507;
+  --eng-grid-minor: rgba(255, 255, 255, 0.026);
+  --eng-grid-major: rgba(255, 255, 255, 0.06);
+  --eng-dot: rgba(255, 255, 255, 0.22);
+  --eng-rail: rgba(255, 255, 255, 0.075);
+  --eng-tick: rgba(255, 255, 255, 0.34);
+  --eng-trace: rgba(255, 255, 255, 0.14);
+  --eng-pulse: #e4e4e7;
+  --eng-pulse-alt: #60a5fa;
+  --eng-aura-primary: rgba(255, 255, 255, 0.048);
+  --eng-aura-secondary: rgba(96, 165, 250, 0.055);
+  --eng-aura-tertiary: rgba(255, 255, 255, 0.032);
+  --eng-warm: rgba(255, 255, 255, 0.036);
+  --eng-amber: rgba(59, 130, 246, 0.048);
+  --eng-arc-edge: rgba(255, 255, 255, 0.065);
+  --eng-arc-glow: rgba(255, 255, 255, 0.025);
+  --eng-spot-line: rgba(255, 255, 255, 0.16);
+  --eng-spot-glow: rgba(255, 255, 255, 0.065);
 }
 
-/* 1. Animated Black + Claude AI atmospheric color flow */
+/* 1. Whisper-subtle studio depth lighting over pure black (zero muddy wash) */
 .eng-bg-atmosphere {
   position: absolute;
   inset: -14%;
   background:
-    radial-gradient(50% 54% at 80% 24%, var(--eng-aura-primary), transparent 72%),
-    radial-gradient(46% 52% at 14% 66%, var(--eng-aura-secondary), transparent 74%),
-    radial-gradient(48% 48% at 76% 88%, var(--eng-aura-tertiary), transparent 74%);
+    radial-gradient(48% 50% at 78% 18%, var(--eng-aura-primary), transparent 72%),
+    radial-gradient(44% 48% at 14% 64%, var(--eng-aura-secondary), transparent 74%),
+    radial-gradient(44% 46% at 78% 86%, var(--eng-aura-tertiary), transparent 74%);
   transform: translate3d(0, 0, 0);
   will-change: transform, opacity;
 }
@@ -72,48 +72,47 @@
   position: absolute;
   inset: -10%;
   background:
-    radial-gradient(38% 44% at 22% 18%, var(--eng-warm), transparent 74%),
-    radial-gradient(42% 40% at 72% 48%, var(--eng-amber), transparent 74%),
-    radial-gradient(36% 36% at 18% 90%, var(--eng-warm), transparent 78%);
+    radial-gradient(36% 40% at 24% 16%, var(--eng-warm), transparent 74%),
+    radial-gradient(40% 38% at 72% 48%, var(--eng-amber), transparent 74%);
   opacity: 0.72;
   will-change: transform, opacity;
 }
 
 .eng-backdrop[data-motion="on"] .eng-bg-atmosphere {
-  animation: eng-claude-breathe 18s ease-in-out infinite alternate;
+  animation: eng-studio-breathe 18s ease-in-out infinite alternate;
 }
 
 .eng-backdrop[data-motion="on"] .eng-sunset {
-  animation: eng-claude-drift 15s -4s ease-in-out infinite alternate;
+  animation: eng-studio-drift 15s -4s ease-in-out infinite alternate;
 }
 
-@keyframes eng-claude-breathe {
+@keyframes eng-studio-breathe {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.86;
+    opacity: 0.82;
   }
   50% {
-    transform: translate3d(-1.8%, 1.4%, 0) scale(1.045);
+    transform: translate3d(-1.5%, 1.2%, 0) scale(1.04);
     opacity: 1;
   }
   100% {
-    transform: translate3d(1.6%, -1.2%, 0) scale(1.02);
-    opacity: 0.9;
+    transform: translate3d(1.4%, -1%, 0) scale(1.02);
+    opacity: 0.88;
   }
 }
 
-@keyframes eng-claude-drift {
+@keyframes eng-studio-drift {
   0% {
     opacity: 0.48;
     transform: translate3d(4%, -4%, 0) scale(1);
   }
   100% {
-    opacity: 0.92;
-    transform: translate3d(-6%, 5%, 0) scale(1.08);
+    opacity: 0.9;
+    transform: translate3d(-6%, 5%, 0) scale(1.07);
   }
 }
 
-/* Subtle sculptural curved glass light arcs */
+/* Subtle sculptural architectural rim arcs */
 .eng-bg-atmosphere::before,
 .eng-bg-atmosphere::after {
   content: "";
@@ -124,13 +123,13 @@
   transform: rotate(-26deg);
   border: 1px solid var(--eng-arc-edge);
   box-shadow: inset 0 8px 34px var(--eng-arc-glow), 0 -8px 42px var(--eng-arc-glow);
-  background: linear-gradient(174deg, var(--eng-arc-glow), transparent 42%);
+  background: linear-gradient(174deg, var(--eng-arc-glow), transparent 40%);
   mask-image: linear-gradient(100deg, transparent 22%, black 58%, transparent 100%);
   -webkit-mask-image: linear-gradient(100deg, transparent 22%, black 58%, transparent 100%);
 }
 
 .eng-bg-atmosphere::before { top: 48%; left: 4%; }
-.eng-bg-atmosphere::after { top: 60%; left: 1%; transform: rotate(-19deg); opacity: 0.65; }
+.eng-bg-atmosphere::after { top: 60%; left: 1%; transform: rotate(-19deg); opacity: 0.6; }
 
 /* 2. Clean monospace Binary Code (0/1) canvas layer
    (No CSS mask-image on <canvas>: avoids iPadOS/iOS WebKit GPU mask blanking bug;
@@ -145,9 +144,9 @@
   -webkit-transform: translate3d(0, 0, 0);
 }
 
-/* 3. Dual-scale engineering blueprint grid + Claude terracotta coordinate dots */
+/* 3. Dual-scale engineering blueprint grid + titanium coordinate dots */
 .eng-bg-grid {
-  opacity: 0.58;
+  opacity: 0.62;
   position: absolute;
   inset: 0;
   background-image:
@@ -167,7 +166,7 @@
   -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 34%, black 36%, rgba(0, 0, 0, 0.32) 76%, transparent 100%);
 }
 
-/* 4. Interactive cursor-illuminated Claude terracotta precision spotlight */
+/* 4. Interactive cursor-illuminated precision grid spotlight */
 .eng-bg-spotlight {
   position: absolute;
   inset: 0;
@@ -187,12 +186,12 @@
   opacity: 1;
 }
 
-/* On iPad / touch devices (no hover cursor), drift a gentle Claude terracotta light sweep */
+/* On iPad / touch devices (no hover cursor), drift a subtle crisp titanium glow */
 @media (hover: none), (pointer: coarse) {
   .eng-backdrop[data-motion="on"] .eng-bg-spotlight {
-    opacity: 0.78;
+    opacity: 0.72;
     background-image:
-      radial-gradient(52% 48% at 50% 38%, var(--eng-spot-glow), transparent 72%);
+      radial-gradient(50% 46% at 50% 38%, var(--eng-spot-glow), transparent 72%);
     background-size: 140% 140%;
     mask-image: none;
     -webkit-mask-image: none;
@@ -203,15 +202,15 @@
 @keyframes eng-touch-glow {
   0% {
     transform: translate3d(-12%, -8%, 0) scale(1);
-    opacity: 0.52;
+    opacity: 0.48;
   }
   50% {
     transform: translate3d(10%, 6%, 0) scale(1.08);
-    opacity: 0.85;
+    opacity: 0.82;
   }
   100% {
     transform: translate3d(-6%, 14%, 0) scale(1.03);
-    opacity: 0.62;
+    opacity: 0.58;
   }
 }
 
@@ -259,7 +258,7 @@
 .eng-rail-tick-bl { bottom: 132px; left: -5px; }
 .eng-rail-tick-br { bottom: 132px; right: -5px; }
 
-/* 6. Outer-gutter orthogonal signal bus traces (wide desktop only) */
+/* 6. Outer-gutter orthogonal signal bus traces */
 .eng-bg-traces {
   position: absolute;
   inset: 0;
@@ -288,7 +287,7 @@
 }
 
 .eng-backdrop[data-motion="on"] .eng-trace-pulse {
-  opacity: 0.78;
+  opacity: 0.72;
   animation: eng-signal-travel 9.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
@@ -303,10 +302,10 @@
     opacity: 0;
   }
   12% {
-    opacity: 0.78;
+    opacity: 0.72;
   }
   82% {
-    opacity: 0.78;
+    opacity: 0.72;
   }
   100% {
     stroke-dashoffset: -12;
@@ -318,13 +317,13 @@
 .eng-bg-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.028;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-size: 160px 160px;
 }
 
 .dark .eng-bg-grain {
-  opacity: 0.042;
+  opacity: 0.036;
 }
 
 /* Keep circuit traces undistorted on iPad landscape & desktop; hide on portrait tablets & phones */
