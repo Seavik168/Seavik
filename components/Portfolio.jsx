@@ -213,25 +213,18 @@ function Hero({ enabled, suspended }) {
   );
 }
 
-function Title({ children, action, variant, enabled }) {
-  return (
-    <div className="section-title">
-      <ClaudeHeadingCombo text={children} variant={variant} enabled={enabled} />
-      {action}
-    </div>
-  );
+function Title({ children, action }) {
+  return <div className="section-title"><h2>{children}</h2>{action}</div>;
 }
 
 function Tags({ items }) {
   return <ul className="tags">{items.map(item => <li key={item}>{item}</li>)}</ul>;
 }
 
-function Timeline({ education = false, preview, motionEnabled }) {
+function Timeline({ education = false, preview }) {
   return (
     <section id={education ? "education" : "trainings"} className="block-section">
       <Title
-        variant={education ? "grad" : "builder"}
-        enabled={motionEnabled}
         action={education && <a className="inline-link" href="#awards" onClick={() => playSoftClick()}>Certificates <ArrowDown size={16}/></a>}
       >
         {education ? "Education" : "Experience"}
@@ -277,12 +270,10 @@ function Timeline({ education = false, preview, motionEnabled }) {
   );
 }
 
-function Skills({ motionEnabled }) {
+function Skills() {
   return (
     <section id="what-i-can-do" className="block-section">
-      <Title variant="coder" enabled={motionEnabled}>
-        Skills & tools
-      </Title>
+      <Title>Skills &amp; tools</Title>
       <div className="stack">{STACK_CATEGORIES.map(category => (
         <div className="glass-panel" key={category.category}>
           <h3>{category.category}</h3>
@@ -304,12 +295,10 @@ function Skills({ motionEnabled }) {
   );
 }
 
-function Certificates({ preview, motionEnabled }) {
+function Certificates({ preview }) {
   return (
     <section id="awards" className="block-section">
-      <Title variant="trophy" enabled={motionEnabled}>
-        Certificates
-      </Title>
+      <Title>Certificates</Title>
       <CertificateGrid preview={preview} />
     </section>
   );
@@ -402,10 +391,10 @@ export default function Portfolio() {
         <Hero enabled={motion.enabled} suspended={!!media} />
         <SelectedProjects preview={setMedia} motionEnabled={motion.enabled} />
         <About resume={resume} huggingFace={huggingFace} motionEnabled={motion.enabled} />
-        <Timeline preview={setMedia} motionEnabled={motion.enabled} />
-        <Skills motionEnabled={motion.enabled} />
-        <Timeline education preview={setMedia} motionEnabled={motion.enabled} />
-        <Certificates preview={setMedia} motionEnabled={motion.enabled} />
+        <Timeline preview={setMedia} />
+        <Skills />
+        <Timeline education preview={setMedia} />
+        <Certificates preview={setMedia} />
         <Contact motionEnabled={motion.enabled} />
       </main>
       <Footer />
