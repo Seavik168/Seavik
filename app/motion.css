@@ -17,7 +17,6 @@
 [data-motion="on"] .drawing { animation: draw-in .9s var(--glide) backwards; }
 [data-motion="on"] .available::before { animation: online 2.6s ease-out infinite; }
 [data-motion="on"] .intro .primary svg { animation: arrow-cue 3.6s 1s ease-in-out infinite; }
-[data-motion="on"] .site-bar [aria-current]::after { animation: mark-in .46s var(--glide); }
 [data-motion="on"] .site-bar .brand:hover::after { animation: dot-land .55s var(--glide); }
 
 @keyframes word-in {
@@ -48,7 +47,7 @@
   0%, 72%, 93%, 100% { transform: translateY(0); }
   83% { transform: translateY(4px); }
 }
-@keyframes mark-in { from { transform: scaleX(0); } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
 @keyframes rise-in { from { transform: translateY(24px); opacity: 0; } }
 
 /* Animate content, never the scroll anchors themselves. */

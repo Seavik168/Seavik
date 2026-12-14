@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowDown, ArrowUp, ArrowUpRight, Check, ChevronDown, Clock3, Copy,
-  Download, FileText, Github, Linkedin, Mail, MapPin, Menu, Volume2, VolumeX, X,
+  ArrowDown, ArrowUp, ArrowUpRight, Award, BriefcaseBusiness, Check, ChevronDown,
+  Clock3, CodeXml, Copy, Download, FolderOpen, Github, GraduationCap, Home,
+  Linkedin, Mail, MapPin, UserRound, Volume2, VolumeX,
 } from "lucide-react";
 import mark from "../lib/seavik-mark.json";
 import ThemeToggle from "./ThemeToggle";
@@ -18,7 +19,7 @@ import {
   setSoundEnabled,
 } from "../lib/sound";
 import { EDUCATION, EXPERIENCE, STACK_CATEGORIES, WHAT_I_CAN_DO } from "../data/profile";
-import { CERTIFICATES } from "../data/certificates";
+import CertificateGrid from "./CertificateGrid";
 import SelectedProjects from "./SelectedProjects";
 import MediaModal from "./MediaModal";
 import About from "./About";
@@ -34,8 +35,13 @@ const github = "https://github.com/Seavik2142";
 const linkedin = "https://www.linkedin.com/in/mao-seavik";
 const huggingFace = "https://huggingface.co/Maoseavik";
 const sections = [
-  ["hero", "Home"], ["work", "Projects"], ["about", "About"],
-  ["trainings", "Experience"], ["what-i-can-do", "Skills"], ["education", "Education"],
+  ["hero", "Home", Home],
+  ["work", "Projects", FolderOpen],
+  ["about", "About", UserRound],
+  ["trainings", "Experience", BriefcaseBusiness],
+  ["what-i-can-do", "Skills", CodeXml],
+  ["education", "Education", GraduationCap],
+  ["awards", "Certificates", Award],
 ];
 
 function Monogram() {
@@ -51,6 +57,8 @@ function Navigation() {
   const [active, setActive] = useState("hero");
   const [soundOn, setSoundOn] = useState(true);
   const menuButton = useRef(null);
+  const header = useRef(null);
+  const activeIndex = sections.findIndex(([id]) => id === active);
 
   useEffect(() => {
     setSoundOn(isSoundEnabled());
@@ -64,7 +72,7 @@ function Navigation() {
   }
 
   useEffect(() => {
-    const targets = [...sections.map(([id]) => id), "contact"].map(id => document.getElementById(id));
+    const targets = [...sections.map(([id]) => id), "contact"].map(id => document.getElementById(id)).filter(Boolean);
     function update() {
       const current = targets.filter(el => el.getBoundingClientRect().top <= 130).pop();
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
@@ -72,18 +80,37 @@ function Navigation() {
     }
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 901px)");
+    const close = () => setOpen(false);
+    function closeOutside(event) {
+      if (!header.current?.contains(event.target)) close();
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      desktop.removeEventListener("change", close);
+    };
+  }, [open]);
+
   return (
-    <header className="site-bar" onKeyDown={event => {
+    <header className="site-bar" ref={header} onKeyDown={event => {
       if (open && event.key === "Escape") {
         playTickClick();
         setOpen(false);
         menuButton.current.focus();
       }
-    }} onBlur={event => {
-      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
     }}>
       <div className="wrap bar-inner">
         <a href="#top" className="brand" aria-label="Mao Seavik, home" onClick={() => {
@@ -105,23 +132,29 @@ function Navigation() {
             {soundOn ? <Volume2 size={17} /> : <VolumeX size={17} />}
           </button>
           <ThemeToggle className="icon-control" />
-          <a className="action ink" href="#contact" onClick={() => {
+          <a className="action ink" href="#contact" aria-current={active === "contact" ? "location" : undefined} onClick={() => {
             playSoftClick();
             setOpen(false);
-          }}>Get in touch <ArrowUpRight size={16} /></a>
-          <button className="menu-toggle" ref={menuButton} aria-label={open ? "Close menu" : "Open menu"}
+          }}>Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <button type="button" className="menu-toggle" ref={menuButton} aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open} aria-controls="site-links" onClick={() => {
               if (open) playCollapseSound();
               else playExpandSound();
               setOpen(!open);
             }}>
-            {open ? <X /> : <Menu />}
+            <span aria-hidden="true" />
           </button>
         </div>
-        <nav id="site-links" aria-label="Main" data-open={open}>
-          {sections.map(([id, label]) => <a key={id} href={id === "hero" ? "#top" : "#" + id}
-            onClick={() => { playSoftClick(); setOpen(false); }} aria-current={id === active ? "location" : undefined}>{label}</a>)}
-          <a className="mobile-only" href="#awards" onClick={() => { playSoftClick(); setOpen(false); }}>Certificates</a>
+        <nav id="site-links" aria-label="Main" data-open={open}
+          style={{ "--active-index": activeIndex < 0 ? sections.length - 1 : activeIndex }}>
+          {sections.map(([id, label, Icon], index) => (
+            <a key={id} href={id === "hero" ? "#top" : "#" + id}
+              aria-label={label} aria-current={id === active ? "location" : undefined}
+              style={{ "--index": index }} onClick={() => { playSoftClick(); setOpen(false); }}>
+              <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+              <span>{label}</span>
+            </a>
+          ))}
         </nav>
       </div>
     </header>
@@ -201,7 +234,7 @@ function Timeline({ education = false, preview }) {
         const { start, end } = entry.period;
         const links = entry.certificates || (entry.certificate ? [entry.certificate] : []);
         return (
-          <details key={entry.id} className="timeline-row" open={index === 0}>
+          <details key={entry.id} className="timeline-row glass-panel" open={index === 0}>
             <summary onClick={(event) => {
               const isOpen = event.currentTarget.parentElement?.open;
               if (isOpen) playCollapseSound();
@@ -241,14 +274,14 @@ function Skills() {
     <section id="what-i-can-do" className="block-section">
       <Title>Skills &amp; tools</Title>
       <div className="stack">{STACK_CATEGORIES.map(category => (
-        <div key={category.category}>
+        <div className="glass-panel" key={category.category}>
           <h3>{category.category}</h3>
           {category.items.map(item => <a key={item.title} href={item.href} target="_blank" rel="noreferrer" onClick={() => playTickClick()}>
             <img src={item.logo} alt="" loading="lazy" />{item.title}
           </a>)}
         </div>
       ))}</div>
-      {WHAT_I_CAN_DO.map(skill => <details className="skill" key={skill.group}>
+      {WHAT_I_CAN_DO.map(skill => <details className="skill glass-panel" key={skill.group}>
         <summary onClick={(event) => {
           const isOpen = event.currentTarget.parentElement?.open;
           if (isOpen) playCollapseSound();
@@ -265,23 +298,7 @@ function Certificates({ preview }) {
   return (
     <section id="awards" className="block-section">
       <Title>Certificates</Title>
-      <div className="certificate-grid">
-        {CERTIFICATES.map(cert => <article key={cert.id} className="certificate">
-          <button onClick={() => {
-            playMiniMapOpen();
-            preview({ url: cert.image, title: cert.title, subtitle: cert.org });
-          }}>
-            <img src={cert.image} alt={"Preview " + cert.title} loading="lazy" />
-          </button>
-          <small>{cert.date}</small>
-          <h3>{cert.title}</h3>
-          <p>{cert.subtitle} · {cert.org}</p>
-          <p>{cert.desc}</p>
-          <a className="inline-link" href={cert.pdf} target="_blank" rel="noreferrer" onClick={() => playSoftClick()}>
-            <FileText size={16} /> View certificate <ArrowUpRight size={15} />
-          </a>
-        </article>)}
-      </div>
+      <CertificateGrid preview={preview} />
     </section>
   );
 }
@@ -308,19 +325,23 @@ function Contact() {
     <section id="contact" className="block-section contact" aria-labelledby="contact-title">
       <div className="contact-intro">
         <AirMail />
+        <div className="contact-eyebrow">
+          <span className="contact-dot" aria-hidden="true" />
+          <span>Open to software engineering roles</span>
+        </div>
         <h2 id="contact-title">Get in touch<span aria-hidden="true">.</span></h2>
-        <p>I’m open to software engineering roles in full-stack development, backend APIs, and applied AI.</p>
-        <div className="contact-address">
-          <a href={"mailto:" + email} onClick={() => playTickClick()}><Mail size={21} /> {email}</a>
+        <p>Available for full-stack development, backend APIs, and applied AI collaborations. Send a note or reach out directly.</p>
+        <div className="contact-address glass-panel">
+          <a href={"mailto:" + email} onClick={() => playTickClick()}><Mail size={19} /> {email}</a>
           <button aria-label="Copy email address" title="Copy email address" onClick={copyEmail}>
-            {copyStatus === "Copied" ? <Check size={17} /> : <Copy size={17} />}
+            {copyStatus === "Copied" ? <Check size={16} /> : <Copy size={16} />}
           </button>
           <small role="status">{copyStatus}</small>
         </div>
         <div className="contact-profiles">
-          <a href={github} onClick={() => playTickClick()}><Github size={18} /> GitHub</a>
-          <a href={linkedin} onClick={() => playTickClick()}><Linkedin size={18} /> LinkedIn</a>
-          <a href={huggingFace} onClick={() => playTickClick()}><img src="/images/logos/huggingface.svg" width="20" height="18" alt="" /> Hugging Face</a>
+          <a className="glass-panel" href={github} target="_blank" rel="noreferrer" onClick={() => playTickClick()}><Github size={16} /> GitHub</a>
+          <a className="glass-panel" href={linkedin} target="_blank" rel="noreferrer" onClick={() => playTickClick()}><Linkedin size={16} /> LinkedIn</a>
+          <a className="glass-panel" href={huggingFace} target="_blank" rel="noreferrer" onClick={() => playTickClick()}><img src="/images/logos/huggingface.svg" width="18" height="16" alt="" /> Hugging Face</a>
         </div>
       </div>
       <ContactForm />
@@ -337,9 +358,14 @@ function Footer() {
           <div className="footer-credit">
             <a className="brand" href="#top" aria-label="Mao Seavik, home" onClick={() => playMetalClick()}><Monogram /></a>
             <span>© {new Date().getFullYear()} Mao Seavik</span>
+            <span className="footer-meta" aria-hidden="true">·</span>
+            <span className="footer-meta">Phnom Penh, Cambodia</span>
           </div>
-          <a className="footer-source" href={github + "/Seavik"} onClick={() => playSoftClick()}>Source code <ArrowUpRight size={15} /></a>
-          <a href="#top" className="return-top" onClick={() => playSoftClick()}>Back to top <span><ArrowUp size={18} /></span></a>
+          <div className="footer-links">
+            <a className="footer-nav" href="/work" onClick={() => playSoftClick()}>Archive</a>
+            <a className="footer-source" href={github + "/Seavik"} target="_blank" rel="noreferrer" onClick={() => playSoftClick()}>Source code <ArrowUpRight size={15} /></a>
+            <a href="#top" className="return-top" onClick={() => playSoftClick()}>Back to top <span><ArrowUp size={17} /></span></a>
+          </div>
         </div>
       </div>
     </footer>

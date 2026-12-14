@@ -22,7 +22,7 @@ export default function usePortfolioMotion(container) {
     const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         // Loop illustrations only while they are in view.
-        if (target.matches(".bio, .contact-intro, .riverside, .organizations")) {
+        if (target.matches(".bio, .contact-intro, .riverside, .organizations, .work-folders")) {
           target.classList.toggle("in-view", isIntersecting);
           if (isIntersecting) target.classList.add("arrive");
           continue;
@@ -34,7 +34,7 @@ export default function usePortfolioMotion(container) {
       }
     }, { rootMargin: "0px 0px -4% 0px" });
     const elements = container.current.querySelectorAll(
-      ".block-section .section-title, .bio, .code-workbench, .activity, .organizations, .timeline-row, .stack > div, .certificate, .contact-intro, .message-form, .riverside, .footer-inner"
+      ".block-section .section-title, .work-folders, .bio, .code-workbench, .activity, .organizations, .timeline-row, .stack > div, .certificate, .contact-intro, .message-form, .riverside, .footer-inner"
     );
     elements.forEach(el => observer.observe(el));
     return () => {

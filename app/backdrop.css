@@ -1,22 +1,25 @@
-/* ============================================================================
-   SOFTWARE ENGINEERING ARCHITECTURAL BACKDROP
-   Harmonized with the cobalt-blue (#204ff5 / #87a7ff) editorial UI in both
-   Light Mode and Dark Mode. Respects data-motion="off" & reduced-motion.
-   ============================================================================ */
-
+/* ==========================================================================
+   Black + Claude AI Animated Binary Code Architectural Backdrop
+   ========================================================================== */
 .eng-backdrop {
-  --eng-grid-minor: rgba(17, 19, 26, 0.042);
-  --eng-grid-major: rgba(32, 79, 245, 0.082);
-  --eng-dot: rgba(32, 79, 245, 0.16);
-  --eng-rail: rgba(17, 19, 26, 0.065);
-  --eng-tick: rgba(32, 79, 245, 0.36);
-  --eng-trace: rgba(32, 79, 245, 0.22);
-  --eng-pulse: #204ff5;
-  --eng-aura-primary: rgba(32, 79, 245, 0.085);
-  --eng-aura-secondary: rgba(14, 165, 233, 0.06);
-  --eng-aura-tertiary: rgba(99, 102, 241, 0.05);
-  --eng-spot-line: rgba(32, 79, 245, 0.16);
-  --eng-spot-glow: rgba(32, 79, 245, 0.06);
+  /* Light Mode: Claude Warm Parchment Ivory + Charcoal Ink + Terracotta (#D97757) */
+  --eng-grid-minor: rgba(28, 25, 23, 0.036);
+  --eng-grid-major: rgba(217, 119, 87, 0.085);
+  --eng-dot: rgba(201, 100, 66, 0.22);
+  --eng-rail: rgba(28, 25, 23, 0.08);
+  --eng-tick: rgba(201, 100, 66, 0.42);
+  --eng-trace: rgba(201, 100, 66, 0.22);
+  --eng-pulse: #c96442;
+  --eng-pulse-alt: #1c1917;
+  --eng-aura-primary: rgba(217, 119, 87, 0.16);
+  --eng-aura-secondary: rgba(235, 191, 148, 0.22);
+  --eng-aura-tertiary: rgba(28, 25, 23, 0.055);
+  --eng-warm: rgba(217, 119, 87, 0.16);
+  --eng-amber: rgba(238, 186, 138, 0.2);
+  --eng-arc-edge: rgba(217, 119, 87, 0.16);
+  --eng-arc-glow: rgba(217, 119, 87, 0.07);
+  --eng-spot-line: rgba(201, 100, 66, 0.17);
+  --eng-spot-glow: rgba(217, 119, 87, 0.09);
   --cursor-x: 68vw;
   --cursor-y: 28vh;
 
@@ -25,52 +28,122 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background-color: var(--background);
+  background-color: #faf7f2;
+  transition: background-color 0.35s ease;
 }
 
 .dark .eng-backdrop {
-  --eng-grid-minor: rgba(135, 167, 255, 0.036);
-  --eng-grid-major: rgba(135, 167, 255, 0.082);
-  --eng-dot: rgba(135, 167, 255, 0.2);
-  --eng-rail: rgba(135, 167, 255, 0.09);
-  --eng-tick: rgba(135, 167, 255, 0.42);
-  --eng-trace: rgba(135, 167, 255, 0.24);
-  --eng-pulse: #87a7ff;
-  --eng-aura-primary: rgba(37, 99, 235, 0.18);
-  --eng-aura-secondary: rgba(14, 165, 233, 0.09);
-  --eng-aura-tertiary: rgba(99, 102, 241, 0.1);
-  --eng-spot-line: rgba(135, 167, 255, 0.22);
-  --eng-spot-glow: rgba(59, 130, 246, 0.1);
+  /* Dark Mode: Deep Obsidian Black + Claude AI Terracotta (#D97757) + Warm Ember */
+  background-color: #080707;
+  --eng-grid-minor: rgba(235, 224, 212, 0.026);
+  --eng-grid-major: rgba(217, 119, 87, 0.072);
+  --eng-dot: rgba(217, 119, 87, 0.26);
+  --eng-rail: rgba(232, 194, 155, 0.085);
+  --eng-tick: rgba(217, 119, 87, 0.48);
+  --eng-trace: rgba(217, 119, 87, 0.24);
+  --eng-pulse: #d97757;
+  --eng-pulse-alt: #f2c49b;
+  --eng-aura-primary: rgba(217, 119, 87, 0.22);
+  --eng-aura-secondary: rgba(154, 62, 34, 0.19);
+  --eng-aura-tertiary: rgba(232, 184, 138, 0.11);
+  --eng-warm: rgba(217, 119, 87, 0.24);
+  --eng-amber: rgba(182, 86, 48, 0.18);
+  --eng-arc-edge: rgba(232, 194, 155, 0.14);
+  --eng-arc-glow: rgba(217, 119, 87, 0.12);
+  --eng-spot-line: rgba(217, 119, 87, 0.22);
+  --eng-spot-glow: rgba(217, 119, 87, 0.12);
 }
 
-/* 1. Soft architectural ambient lighting */
+/* 1. Animated Black + Claude AI atmospheric color flow */
 .eng-bg-atmosphere {
+  position: absolute;
+  inset: -14%;
+  background:
+    radial-gradient(50% 54% at 80% 24%, var(--eng-aura-primary), transparent 72%),
+    radial-gradient(46% 52% at 14% 66%, var(--eng-aura-secondary), transparent 74%),
+    radial-gradient(48% 48% at 76% 88%, var(--eng-aura-tertiary), transparent 74%);
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+.eng-sunset {
   position: absolute;
   inset: -10%;
   background:
-    radial-gradient(46% 38% at 78% 12%, var(--eng-aura-primary), transparent 70%),
-    radial-gradient(40% 34% at 14% 48%, var(--eng-aura-secondary), transparent 72%),
-    radial-gradient(44% 36% at 84% 86%, var(--eng-aura-tertiary), transparent 72%);
-  transform: translate3d(0, 0, 0);
+    radial-gradient(38% 44% at 22% 18%, var(--eng-warm), transparent 74%),
+    radial-gradient(42% 40% at 72% 48%, var(--eng-amber), transparent 74%),
+    radial-gradient(36% 36% at 18% 90%, var(--eng-warm), transparent 78%);
+  opacity: 0.72;
+  will-change: transform, opacity;
 }
 
 .eng-backdrop[data-motion="on"] .eng-bg-atmosphere {
-  animation: eng-aura-breathe 18s ease-in-out infinite alternate;
+  animation: eng-claude-breathe 18s ease-in-out infinite alternate;
 }
 
-@keyframes eng-aura-breathe {
+.eng-backdrop[data-motion="on"] .eng-sunset {
+  animation: eng-claude-drift 15s -4s ease-in-out infinite alternate;
+}
+
+@keyframes eng-claude-breathe {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.92;
+    opacity: 0.86;
+  }
+  50% {
+    transform: translate3d(-1.8%, 1.4%, 0) scale(1.045);
+    opacity: 1;
   }
   100% {
-    transform: translate3d(-1.2%, 1.4%, 0) scale(1.04);
-    opacity: 1;
+    transform: translate3d(1.6%, -1.2%, 0) scale(1.02);
+    opacity: 0.9;
   }
 }
 
-/* 2. Dual-scale engineering blueprint grid + major coordinate dots */
+@keyframes eng-claude-drift {
+  0% {
+    opacity: 0.48;
+    transform: translate3d(4%, -4%, 0) scale(1);
+  }
+  100% {
+    opacity: 0.92;
+    transform: translate3d(-6%, 5%, 0) scale(1.08);
+  }
+}
+
+/* Subtle sculptural curved glass light arcs */
+.eng-bg-atmosphere::before,
+.eng-bg-atmosphere::after {
+  content: "";
+  position: absolute;
+  width: 110%;
+  height: 86%;
+  border-radius: 50%;
+  transform: rotate(-26deg);
+  border: 1px solid var(--eng-arc-edge);
+  box-shadow: inset 0 8px 34px var(--eng-arc-glow), 0 -8px 42px var(--eng-arc-glow);
+  background: linear-gradient(174deg, var(--eng-arc-glow), transparent 42%);
+  mask-image: linear-gradient(100deg, transparent 22%, black 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(100deg, transparent 22%, black 58%, transparent 100%);
+}
+
+.eng-bg-atmosphere::before { top: 48%; left: 4%; }
+.eng-bg-atmosphere::after { top: 60%; left: 1%; transform: rotate(-19deg); opacity: 0.65; }
+
+/* 2. Clean monospace Binary Code (0/1) canvas layer */
+.eng-bg-binary {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  mask-image: radial-gradient(ellipse 98% 92% at 50% 48%, black 52%, rgba(0, 0, 0, 0.5) 84%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 98% 92% at 50% 48%, black 52%, rgba(0, 0, 0, 0.5) 84%, transparent 100%);
+}
+
+/* 3. Dual-scale engineering blueprint grid + Claude terracotta coordinate dots */
 .eng-bg-grid {
+  opacity: 0.58;
   position: absolute;
   inset: 0;
   background-image:
@@ -86,11 +159,11 @@
     28px 28px,
     28px 28px;
   background-position: top center;
-  mask-image: radial-gradient(ellipse 92% 86% at 50% 34%, black 38%, rgba(0, 0, 0, 0.35) 76%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 34%, black 38%, rgba(0, 0, 0, 0.35) 76%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 86% at 50% 34%, black 36%, rgba(0, 0, 0, 0.32) 76%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 34%, black 36%, rgba(0, 0, 0, 0.32) 76%, transparent 100%);
 }
 
-/* 3. Interactive cursor-illuminated engineering grid spotlight */
+/* 4. Interactive cursor-illuminated Claude terracotta precision spotlight */
 .eng-bg-spotlight {
   position: absolute;
   inset: 0;
@@ -110,7 +183,7 @@
   opacity: 1;
 }
 
-/* 4. Architectural vertical alignment rails flanking the 1140px workspace */
+/* 5. Architectural vertical alignment rails flanking the 1140px workspace */
 .eng-bg-rails {
   position: absolute;
   inset-block: 0;
@@ -154,7 +227,7 @@
 .eng-rail-tick-bl { bottom: 132px; left: -5px; }
 .eng-rail-tick-br { bottom: 132px; right: -5px; }
 
-/* 5. Outer-gutter orthogonal signal bus traces (wide desktop only) */
+/* 6. Outer-gutter orthogonal signal bus traces (wide desktop only) */
 .eng-bg-traces {
   position: absolute;
   inset: 0;
@@ -183,12 +256,13 @@
 }
 
 .eng-backdrop[data-motion="on"] .eng-trace-pulse {
-  opacity: 0.72;
+  opacity: 0.78;
   animation: eng-signal-travel 9.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .eng-backdrop[data-motion="on"] .eng-trace-pulse-delayed {
   animation-delay: -4.75s;
+  stroke: var(--eng-pulse-alt);
 }
 
 @keyframes eng-signal-travel {
@@ -197,10 +271,10 @@
     opacity: 0;
   }
   12% {
-    opacity: 0.72;
+    opacity: 0.78;
   }
   82% {
-    opacity: 0.72;
+    opacity: 0.78;
   }
   100% {
     stroke-dashoffset: -12;
@@ -208,7 +282,7 @@
   }
 }
 
-/* 6. Whisper-quiet tactile noise texture */
+/* 7. Whisper-quiet tactile studio grain */
 .eng-bg-grain {
   position: absolute;
   inset: 0;
@@ -218,7 +292,7 @@
 }
 
 .dark .eng-bg-grain {
-  opacity: 0.04;
+  opacity: 0.042;
 }
 
 /* Keep small viewports uncluttered and ultra-legible */
@@ -244,6 +318,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .eng-backdrop .eng-bg-atmosphere,
+  .eng-backdrop .eng-sunset,
   .eng-backdrop .eng-trace-pulse {
     animation: none !important;
   }

@@ -2,9 +2,17 @@
 
 import { useEffect, useRef } from "react";
 
+/* Animated Black + Claude AI architectural backdrop:
+   - Slow-breathing obsidian + Claude terracotta (#D97757) ambient light field
+   - Subtle, high-DPI monospace Binary Code (0/1) telemetry streams aligned to grid
+   - Interactive cursor warmth & precision blueprint grid + signal traces */
+
 export default function EngineeringBackdrop({ motionEnabled = true }) {
   const rootRef = useRef(null);
+  const canvasRef = useRef(null);
+  const pointerRef = useRef({ x: -9999, y: -9999, active: false });
 
+  // Pointer tracking for both CSS spotlight & subtle binary cursor illumination
   useEffect(() => {
     const el = rootRef.current;
     if (!el || !motionEnabled) return;
@@ -25,6 +33,9 @@ export default function EngineeringBackdrop({ motionEnabled = true }) {
       rafId = 0;
       el.style.setProperty("--cursor-x", `${targetX}px`);
       el.style.setProperty("--cursor-y", `${targetY}px`);
+      pointerRef.current.x = targetX;
+      pointerRef.current.y = targetY;
+      pointerRef.current.active = true;
       if (!active) {
         active = true;
         el.setAttribute("data-pointer", "active");
@@ -39,6 +50,9 @@ export default function EngineeringBackdrop({ motionEnabled = true }) {
 
     const onLeave = () => {
       active = false;
+      pointerRef.current.active = false;
+      pointerRef.current.x = -9999;
+      pointerRef.current.y = -9999;
       el.removeAttribute("data-pointer");
     };
 
@@ -52,6 +66,222 @@ export default function EngineeringBackdrop({ motionEnabled = true }) {
     };
   }, [motionEnabled]);
 
+  // High-DPI, low-CPU animated Binary Code (0/1) telemetry canvas
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || typeof window === "undefined") return;
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const animate = Boolean(motionEnabled) && !reducedMotion;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let isDark = document.documentElement.classList.contains("dark");
+    let columns = [];
+    let rafId = 0;
+    let lastTime = 0;
+    let hidden = document.hidden;
+
+    const rowHeight = 22;
+    const resolvedMono =
+      getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim() ||
+      '"JetBrains Mono"';
+    const binaryFont = `500 11.5px ${resolvedMono}, ui-monospace, SFMono-Regular, monospace`;
+
+    const createStream = (x, viewW, viewH, seedIndex) => {
+      const len = 7 + ((seedIndex * 5) % 10);
+      const bits = Array.from({ length: len }, (_, i) => ((seedIndex + i * 3) % 2 === 0 ? "0" : "1"));
+      // Keep outer left/right margins gently clearer, soften center text lane for effortless readability
+      const normX = viewW > 0 ? x / viewW : 0.5;
+      const distFromCenter = Math.abs(normX - 0.5) * 2; // 0 center .. 1 edge
+      const laneWeight = viewW < 768
+        ? 0.48 + distFromCenter * 0.42
+        : 0.34 + Math.pow(distFromCenter, 1.35) * 0.88;
+
+      const isAccent = seedIndex % 3 === 0;
+      return {
+        x,
+        y: ((seedIndex * 173) % (viewH + len * rowHeight)) - len * rowHeight * 0.6,
+        speed: 17 + ((seedIndex * 11) % 21), // calm, composed 17..37 px/s
+        len,
+        bits,
+        laneWeight,
+        isAccent,
+        flipTimer: 0,
+        flipRate: 0.24 + ((seedIndex * 7) % 10) * 0.045,
+      };
+    };
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Generous column spacing aligned to architectural rhythm (clean, never cluttered)
+      const colStep = width < 640 ? 52 : width < 1024 ? 50 : 46;
+      const count = Math.max(6, Math.floor(width / colStep));
+      const offsetX = (width - (count - 1) * colStep) / 2;
+      columns = Array.from({ length: count }, (_, idx) =>
+        createStream(offsetX + idx * colStep, width, height, idx + 1)
+      );
+    };
+
+    const drawFrame = (dt) => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = binaryFont;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      const ptr = pointerRef.current;
+      const glowRadius = 215;
+
+      for (let c = 0; c < columns.length; c++) {
+        const col = columns[c];
+
+        if (animate && dt > 0) {
+          col.y += col.speed * dt;
+          col.flipTimer += dt;
+          if (col.flipTimer >= col.flipRate) {
+            col.flipTimer = 0;
+            const flipIdx = Math.floor(Math.random() * col.len);
+            col.bits[flipIdx] = col.bits[flipIdx] === "0" ? "1" : "0";
+          }
+          if (col.y - col.len * rowHeight > height + 24) {
+            col.y = -rowHeight * (1 + Math.random() * 5);
+          }
+        }
+
+        for (let i = 0; i < col.len; i++) {
+          const bitY = col.y - i * rowHeight;
+          if (bitY < -20 || bitY > height + 20) continue;
+
+          // Smooth top & bottom viewport fade
+          const edgeFade = Math.min(1, Math.min(bitY / 110, (height - bitY) / 130));
+          if (edgeFade <= 0.02) continue;
+
+          // Head bit is brightest; tail decays cleanly
+          const tailRatio = 1 - i / col.len;
+          const isHead = i === 0;
+          const isSubHead = i === 1;
+
+          // Cursor proximity boost (subtle Claude terracotta warmth near pointer)
+          let cursorBoost = 0;
+          if (ptr.active) {
+            const dx = col.x - ptr.x;
+            const dy = bitY - ptr.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < glowRadius * glowRadius) {
+              const norm = 1 - Math.sqrt(distSq) / glowRadius;
+              cursorBoost = norm * norm;
+            }
+          }
+
+          if (isDark) {
+            const baseAlpha = (isHead ? 0.34 : isSubHead ? 0.2 : 0.145 * tailRatio) * col.laneWeight * edgeFade;
+            const alpha = Math.min(0.62, baseAlpha + cursorBoost * 0.28 * edgeFade);
+            if (alpha < 0.012) continue;
+
+            if (isHead || cursorBoost > 0.28) {
+              // Signature Claude AI Terracotta (#D97757) / Warm Sand (#F2C49B)
+              const useSand = col.isAccent && isHead && cursorBoost < 0.2;
+              ctx.fillStyle = useSand
+                ? `rgba(242, 196, 155, ${Math.min(0.56, alpha * 1.15).toFixed(3)})`
+                : `rgba(217, 119, 87, ${Math.min(0.68, alpha * 1.25).toFixed(3)})`;
+            } else {
+              // Clean warm charcoal-parchment ash over Obsidian Black
+              ctx.fillStyle = `rgba(226, 214, 202, ${alpha.toFixed(3)})`;
+            }
+          } else {
+            const baseAlpha = (isHead ? 0.26 : isSubHead ? 0.16 : 0.115 * tailRatio) * col.laneWeight * edgeFade;
+            const alpha = Math.min(0.46, baseAlpha + cursorBoost * 0.24 * edgeFade);
+            if (alpha < 0.012) continue;
+
+            if (isHead || cursorBoost > 0.26) {
+              // Claude AI Deep Terracotta (#C96442) on Warm Parchment
+              ctx.fillStyle = `rgba(201, 100, 66, ${Math.min(0.52, alpha * 1.25).toFixed(3)})`;
+            } else {
+              // Warm obsidian ink on Claude Parchment
+              ctx.fillStyle = `rgba(28, 25, 23, ${alpha.toFixed(3)})`;
+            }
+          }
+
+          ctx.fillText(col.bits[i], col.x, bitY);
+        }
+      }
+    };
+
+    const tick = (now) => {
+      if (hidden) {
+        rafId = 0;
+        return;
+      }
+      if (!lastTime) lastTime = now;
+      const elapsed = now - lastTime;
+      // Smooth ~30fps cadence keeps animations silky while keeping CPU minimal
+      if (elapsed >= 32) {
+        const dt = Math.min(elapsed / 1000, 0.08);
+        lastTime = now;
+        drawFrame(dt);
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (!animate) {
+        drawFrame(0);
+        return;
+      }
+      if (!rafId && !hidden) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const onVisibility = () => {
+      hidden = document.hidden;
+      if (hidden && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!hidden) {
+        startLoop();
+      }
+    };
+
+    const themeObserver = new MutationObserver(() => {
+      const nextDark = document.documentElement.classList.contains("dark");
+      if (nextDark !== isDark) {
+        isDark = nextDark;
+        drawFrame(0);
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    resize();
+    drawFrame(0);
+    startLoop();
+
+    window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      themeObserver.disconnect();
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [motionEnabled]);
+
   return (
     <div
       ref={rootRef}
@@ -59,16 +289,20 @@ export default function EngineeringBackdrop({ motionEnabled = true }) {
       data-motion={motionEnabled ? "on" : "off"}
       aria-hidden="true"
     >
-      {/* Layer 1: Calibrated cobalt + slate atmospheric lighting */}
+      {/* Layer 1: Animated Obsidian Black + Claude AI Terracotta / Amber atmosphere */}
       <div className="eng-bg-atmosphere" />
+      <div className="eng-sunset" />
 
-      {/* Layer 2: Dual-scale architectural blueprint grid + dot coordinates */}
+      {/* Layer 2: Clean monospace Binary Code (0/1) telemetry canvas */}
+      <canvas ref={canvasRef} className="eng-bg-binary" />
+
+      {/* Layer 3: Dual-scale architectural blueprint grid + terracotta coordinate dots */}
       <div className="eng-bg-grid" />
 
-      {/* Layer 3: Cursor-illuminated precision blueprint grid (desktop fine pointer) */}
+      {/* Layer 4: Cursor-illuminated precision Claude terracotta grid spotlight */}
       <div className="eng-bg-spotlight" />
 
-      {/* Layer 4: Outer-gutter architectural frame rails & registration ticks */}
+      {/* Layer 5: Outer-gutter architectural frame rails & registration ticks */}
       <div className="eng-bg-rails">
         <span className="eng-rail-tick eng-rail-tick-tl" />
         <span className="eng-rail-tick eng-rail-tick-tr" />
@@ -76,7 +310,7 @@ export default function EngineeringBackdrop({ motionEnabled = true }) {
         <span className="eng-rail-tick eng-rail-tick-br" />
       </div>
 
-      {/* Layer 5: Subtle orthogonal signal traces in outer desktop gutters */}
+      {/* Layer 6: Subtle orthogonal signal traces in outer desktop gutters */}
       <svg
         className="eng-bg-traces"
         viewBox="0 0 1440 900"
@@ -131,7 +365,7 @@ export default function EngineeringBackdrop({ motionEnabled = true }) {
         <circle className="eng-trace-node" cx="1386" cy="656" r="2.75" />
       </svg>
 
-      {/* Layer 6: Ultra-fine tactile studio grain */}
+      {/* Layer 7: Ultra-fine tactile studio grain */}
       <div className="eng-bg-grain" />
     </div>
   );

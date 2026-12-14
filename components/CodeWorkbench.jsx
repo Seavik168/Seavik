@@ -9,6 +9,7 @@ const TABS = [
   {
     id: "engineer",
     file: "engineer.ts",
+    shortLabel: "TS",
     lang: "TypeScript",
     runtimeTitle: "profile.inspect()",
     badge: "200 OK",
@@ -86,6 +87,7 @@ const TABS = [
   {
     id: "api",
     file: "khqr_verify.py",
+    shortLabel: "Python",
     lang: "Python 3.12",
     runtimeTitle: "POST /api/v1/khqr/verify",
     badge: "18ms p95",
@@ -173,6 +175,7 @@ const TABS = [
   {
     id: "deploy",
     file: "pipeline.yml",
+    shortLabel: "YAML",
     lang: "CI / CD",
     runtimeTitle: "GitHub Actions · main",
     badge: "Passing",
@@ -384,7 +387,7 @@ export default function CodeWorkbench({ motionEnabled = true }) {
   return (
     <div
       ref={hostRef}
-      className="code-workbench"
+      className="code-workbench glass-panel"
       data-done={done}
       aria-label="Interactive software engineering code workbench"
     >
@@ -402,12 +405,15 @@ export default function CodeWorkbench({ motionEnabled = true }) {
               key={item.id}
               type="button"
               role="tab"
+              aria-label={item.shortLabel + " · " + item.file}
+              title={item.file}
               aria-selected={idx === activeIndex}
               className="cw-tab"
               onClick={() => selectTab(idx)}
             >
               <span className="cw-tab-dot" aria-hidden="true" />
-              <span>{item.file}</span>
+              <span className="cw-file">{item.file}</span>
+              <span className="cw-short">{item.shortLabel}</span>
             </button>
           ))}
         </div>

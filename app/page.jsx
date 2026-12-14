@@ -5,6 +5,7 @@ import "./motion.css";
 import "./about.css";
 import "./organizations.css";
 import "./selected-projects.css";
+import "./work-folders.css";
 import "./contact.css";
 
 export const metadata = { alternates: { canonical: "/" } };

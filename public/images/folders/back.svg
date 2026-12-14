@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 322 258" fill="none">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#585b61"/>
+      <stop offset=".2" stop-color="#35383f"/>
+      <stop offset=".46" stop-color="#1b1e25"/>
+      <stop offset="1" stop-color="#0b0d13"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#85888e"/><stop offset=".5" stop-color="#41434b"/><stop offset="1" stop-color="#22242a"/>
+    </linearGradient>
+  </defs>
+  <path d="M1 53Q1 32 22 32H139C162 32 161 1 185 1H300Q321 1 321 22V236Q321 257 300 257H22Q1 257 1 236Z"
+    fill="url(#metal)" stroke="url(#rim)" stroke-width="1.4"/>
+</svg>

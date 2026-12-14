@@ -40,7 +40,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="message-form" method="post" onSubmit={send} data-status={status}
+    <form className="message-form glass-panel" method="post" onSubmit={send} data-status={status}
       aria-label="Send a message" onInput={() => { if (!sending && status !== "idle") setStatus("idle"); }}>
       <label>Name
         <input name="name" autoComplete="name" placeholder="Your name" required readOnly={sending} />

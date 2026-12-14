@@ -1,4 +1,4 @@
-// Separate layers keep the landmarks still while the boat, birds and river move.
+// The rooftops and towers share a waterline at y=97.
 function PalaceRoof({ x, y, scale = 1 }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`} stroke="currentColor" strokeLinejoin="round">
@@ -25,17 +25,48 @@ export default function PhnomPenh() {
   return (
     <svg className="skyline" viewBox="0 0 400 120" fill="none" aria-hidden="true">
       <defs>
+        <radialGradient id="city-horizon">
+          <stop stopColor="var(--coral)" stopOpacity=".48" />
+          <stop offset="1" stopColor="var(--coral)" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="city-sun" x2="0" y2="1">
+          <stop stopColor="#ffd493" />
+          <stop offset="1" stopColor="#ff744e" />
+        </linearGradient>
+        <clipPath id="city-bank">
+          <path d="M0 0H400V97H0Z" />
+        </clipPath>
         <pattern id="tower-windows" width="5" height="6" patternUnits="userSpaceOnUse">
           <path d="M1 2h2" stroke="var(--stone)" strokeWidth="2" />
         </pattern>
       </defs>
+      <g className="city-sunset">
+        <ellipse cx="210" cy="73" rx="104" ry="70" fill="url(#city-horizon)" />
+        <circle cx="210" cy="61" r="22" fill="url(#city-sun)" />
+      </g>
       <g fill="currentColor" opacity=".18">
         <path d="M0 91V45h19v17h5V39h11v23h10v21h82V67h17V56h13v10h13v-9h8v-9h12v27h6V38h25v34h7V55h17v23h16V42h14V24h16v23h20V33h25v34h13V52h12V40h18v24h7V35h14v56Z" />
       </g>
-      <g className="skyline-towers" fill="currentColor" opacity=".56">
-        <path d="M232 94V68h13V44l16-4v54m9 0V53h15v41m3 0V26l24-8v76m6 0V43l9-5v-7h13v63m5 0V62h20v32m6 0V47h11v47m3 0V60h15v34Z" />
-        <path d="M299 24V7m4 15V12m30 23V19" stroke="currentColor" />
-        <path d="M248 46h10v40h-10zm43-18h17v62h-17zm37 10h9v44h-9zm21 27h13v21h-13z" fill="url(#tower-windows)" />
+      <g clipPath="url(#city-bank)">
+        <g className="skyline-tower">
+          <path d="M232 94V68h13V44l16-4v54m9 0V53h15v41" />
+          <path d="M248 46h10v40h-10z" fill="url(#tower-windows)" />
+          <path className="city-lights" d="M251 50h2m3 12h2m-7 6h2m-2 6h2" />
+        </g>
+        <g className="skyline-tower">
+          <path d="M288 94V26l24-8v76Z" />
+          <path d="M299 24V7m4 15V12" stroke="currentColor" />
+          <path d="M291 28h17v62h-17z" fill="url(#tower-windows)" />
+          <path className="city-lights" d="M291 32h2m3 6h2m3 0h2m-7 12h2m3 6h2m-12 6h2m3 12h2" />
+          <path className="city-lights" d="M301 32h2m-12 12h2m8 6h2m-7 12h2m3 6h2m-12 6h2" />
+          <circle className="city-beacon" cx="299" cy="7" r="1.7" fill="var(--coral)" />
+        </g>
+        <g className="skyline-tower">
+          <path d="M318 94V43l9-5v-7h13v63m5 0V62h20v32m6 0V47h11v47m3 0V60h15v34Z" />
+          <path d="M333 35V19" stroke="currentColor" />
+          <path d="M328 38h9v44h-9zm21 27h13v21h-13z" fill="url(#tower-windows)" />
+          <path className="city-lights" d="M331 44h2m-2 12h2m-2 6h2m18 6h2m3 6h2" />
+        </g>
       </g>
       <g className="skyline-palace">
         <PalaceRoof x={38} y={80} scale={.68} />
@@ -55,6 +86,7 @@ export default function PhnomPenh() {
       <g className="river-lines" stroke="currentColor" opacity=".55" strokeWidth="1.4" strokeLinecap="round">
         <path d="M-20 101h82m7 0h9m12 0h77m12 0h17m48 0h68m8 0h12m6 0h90m-403 5h80m8 0h21m174 0h46m27 0h21M-7 111h57m16 0h23m45 0h32m12 0h18m34 0h31m31 0h84m-372 6h99m60 0h45m46 0h44m22 0h87" />
       </g>
+      <path className="city-reflection" d="M183 99h48m-41 4h34m-25 4h17m4 0h4m-30 4h14m-6 4h15" stroke="var(--coral)" strokeLinecap="round" strokeWidth="1.5" />
       <g className="river-boat" fill="var(--ink)">
         <path d="M165 104h57l5-2-4 6h-54zM173 99l3-3h31l4 3Z" />
         <path d="M177 99v6m8-6v6m8-6v6m8-6v6m6-6v6" stroke="var(--ink)" strokeWidth="1.4" />
