@@ -24,9 +24,11 @@ import SelectedProjects from "./SelectedProjects";
 import MediaModal from "./MediaModal";
 import About from "./About";
 import DeskScene from "./DeskScene";
+import HeroNameMascot from "./HeroNameMascot";
 import usePortfolioMotion from "./usePortfolioMotion";
 import ContactForm from "./ContactForm";
 import { AirMail, Riverside } from "./ContactArt";
+import ClaudeHeadingCombo from "./ClaudeHeadingCombo";
 import EngineeringBackdrop from "./EngineeringBackdrop";
 
 const resume = "/resume/Mao%20Seavik_Resume.pdf";
@@ -187,10 +189,7 @@ function Hero({ enabled, suspended }) {
             <MapPin size={15} /> Phnom Penh, Cambodia
           </a>
         </div>
-        <h1 id="name" aria-label="Mao Seavik">
-          <span aria-hidden="true">Mao</span>{" "}<span aria-hidden="true">Seavik</span>
-          <span aria-hidden="true">.</span>
-        </h1>
+        <HeroNameMascot enabled={enabled} suspended={suspended} />
         <p className="profession">
           <span className="sr-only">{roles[0]}</span>
           <span className="role-track" aria-hidden="true">
@@ -214,18 +213,27 @@ function Hero({ enabled, suspended }) {
   );
 }
 
-function Title({ children, action }) {
-  return <div className="section-title"><h2>{children}</h2>{action}</div>;
+function Title({ children, action, variant, enabled }) {
+  return (
+    <div className="section-title">
+      <ClaudeHeadingCombo text={children} variant={variant} enabled={enabled} />
+      {action}
+    </div>
+  );
 }
 
 function Tags({ items }) {
   return <ul className="tags">{items.map(item => <li key={item}>{item}</li>)}</ul>;
 }
 
-function Timeline({ education = false, preview }) {
+function Timeline({ education = false, preview, motionEnabled }) {
   return (
     <section id={education ? "education" : "trainings"} className="block-section">
-      <Title action={education && <a className="inline-link" href="#awards" onClick={() => playSoftClick()}>Certificates <ArrowDown size={16}/></a>}>
+      <Title
+        variant={education ? "grad" : "builder"}
+        enabled={motionEnabled}
+        action={education && <a className="inline-link" href="#awards" onClick={() => playSoftClick()}>Certificates <ArrowDown size={16}/></a>}
+      >
         {education ? "Education" : "Experience"}
       </Title>
       {(education ? EDUCATION : EXPERIENCE).map((entry, index) => {
@@ -269,10 +277,12 @@ function Timeline({ education = false, preview }) {
   );
 }
 
-function Skills() {
+function Skills({ motionEnabled }) {
   return (
     <section id="what-i-can-do" className="block-section">
-      <Title>Skills &amp; tools</Title>
+      <Title variant="coder" enabled={motionEnabled}>
+        Skills & tools
+      </Title>
       <div className="stack">{STACK_CATEGORIES.map(category => (
         <div className="glass-panel" key={category.category}>
           <h3>{category.category}</h3>
@@ -294,16 +304,18 @@ function Skills() {
   );
 }
 
-function Certificates({ preview }) {
+function Certificates({ preview, motionEnabled }) {
   return (
     <section id="awards" className="block-section">
-      <Title>Certificates</Title>
+      <Title variant="trophy" enabled={motionEnabled}>
+        Certificates
+      </Title>
       <CertificateGrid preview={preview} />
     </section>
   );
 }
 
-function Contact() {
+function Contact({ motionEnabled }) {
   const [copyStatus, setCopyStatus] = useState("");
   const timer = useRef(null);
 
@@ -329,7 +341,12 @@ function Contact() {
           <span className="contact-dot" aria-hidden="true" />
           <span>Open to software engineering roles</span>
         </div>
-        <h2 id="contact-title">Get in touch<span aria-hidden="true">.</span></h2>
+        <ClaudeHeadingCombo
+          id="contact-title"
+          text="Get in touch."
+          variant="courier"
+          enabled={motionEnabled}
+        />
         <p>Available for full-stack development, backend APIs, and applied AI collaborations. Send a note or reach out directly.</p>
         <div className="contact-address glass-panel">
           <a href={"mailto:" + email} onClick={() => playTickClick()}><Mail size={19} /> {email}</a>
@@ -385,11 +402,11 @@ export default function Portfolio() {
         <Hero enabled={motion.enabled} suspended={!!media} />
         <SelectedProjects preview={setMedia} motionEnabled={motion.enabled} />
         <About resume={resume} huggingFace={huggingFace} motionEnabled={motion.enabled} />
-        <Timeline preview={setMedia} />
-        <Skills />
-        <Timeline education preview={setMedia} />
-        <Certificates preview={setMedia} />
-        <Contact />
+        <Timeline preview={setMedia} motionEnabled={motion.enabled} />
+        <Skills motionEnabled={motion.enabled} />
+        <Timeline education preview={setMedia} motionEnabled={motion.enabled} />
+        <Certificates preview={setMedia} motionEnabled={motion.enabled} />
+        <Contact motionEnabled={motion.enabled} />
       </main>
       <Footer />
       {media && <MediaModal isOpen media={media} onClose={() => setMedia(null)} />}

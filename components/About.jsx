@@ -7,7 +7,12 @@ import { useTheme } from "./ThemeProvider";
 import Activity from "./Activity";
 import CodeWorkbench from "./CodeWorkbench";
 import Organizations from "./Organizations";
-import PhnomPenh from "./PhnomPenh";
+import {
+  ClaudePillarIcon,
+  IdentityClaudeStage,
+  IdentitySkyPixels,
+} from "./ClaudePixelIcons";
+import ClaudeHeadingCombo from "./ClaudeHeadingCombo";
 import profileMonoLightImg from "../public/images/about/profile-mono-light.jpg";
 import profileMonoDarkImg from "../public/images/about/profile-mono-dark.jpg";
 import profileLightImg from "../public/images/about/profile-light.jpg";
@@ -23,9 +28,9 @@ const SEAVIK_DOT_STROKE =
   "M 158.8 57.6 C 160.0 57.9 161.2 57.9 162.4 57.6";
 
 const FOCUS_PILLARS = [
-  { title: "Backend & APIs", detail: "FastAPI, Laravel & PostgreSQL" },
-  { title: "Full-Stack Web", detail: "React, Next.js & TypeScript" },
-  { title: "Applied Cloud AI", detail: "PyTorch, LangChain & ZeroGPU" },
+  { kind: "backend", title: "Backend & APIs", detail: "FastAPI, Laravel & PostgreSQL" },
+  { kind: "fullstack", title: "Full-Stack Web", detail: "React, Next.js & TypeScript" },
+  { kind: "ai", title: "Applied Cloud AI", detail: "PyTorch, LangChain & ZeroGPU" },
 ];
 
 function Signature({ enabled }) {
@@ -79,18 +84,7 @@ function Identity({ motionEnabled }) {
 
   return (
     <aside className="identity-card glass-panel" aria-label="Mao Seavik profile card">
-      <svg
-        className="sky"
-        viewBox="0 0 400 200"
-        aria-hidden="true"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      >
-        <path className="cloud" d="M-23 68H75q-1-13-16-12C56 33 22 31 18 53Q5 48-2 61M43 76h13m-29 0h7" />
-        <path className="cloud" d="M320 131h96m-94 0q2-13 18-12c1-25 38-27 42-3q9-2 14 6m-46 18h30m-8 6h21" />
-      </svg>
+      <IdentitySkyPixels />
 
       <div className="identity-meta">
         <span className="identity-status">Available for work</span>
@@ -149,7 +143,7 @@ function Identity({ motionEnabled }) {
       </span>
 
       <div className="identity-skyline">
-        <PhnomPenh />
+        <IdentityClaudeStage />
       </div>
     </aside>
   );
@@ -162,9 +156,12 @@ export default function About({ resume, huggingFace, motionEnabled }) {
         <Identity motionEnabled={motionEnabled} />
 
         <div className="bio-copy">
-          <h2 id="about-title">
-            About me<span>.</span>
-          </h2>
+          <ClaudeHeadingCombo
+            id="about-title"
+            text="About me."
+            variant="spark"
+            enabled={motionEnabled}
+          />
 
           <p>
             I’m a software engineer studying computer science at <strong>Norton University</strong>. I graduated from{" "}
@@ -176,10 +173,13 @@ export default function About({ resume, huggingFace, motionEnabled }) {
           </p>
 
           <ul className="bio-pillars" aria-label="Core engineering focus">
-            {FOCUS_PILLARS.map(({ title, detail }) => (
+            {FOCUS_PILLARS.map(({ kind, title, detail }) => (
               <li key={title}>
-                <strong>{title}</strong>
-                <span>{detail}</span>
+                <ClaudePillarIcon kind={kind} />
+                <div>
+                  <strong>{title}</strong>
+                  <span>{detail}</span>
+                </div>
               </li>
             ))}
           </ul>
