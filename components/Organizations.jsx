@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { BookOpen, GraduationCap, LayoutGrid, MoveHorizontal, QrCode } from "lucide-react";
 import { STACK_CATEGORIES, SUPPORTED_COMPANIES } from "../data/profile";
 import { playCollapseSound, playExpandSound, playTickClick } from "../lib/sound";
-import ClaudeHeadingCombo from "./ClaudeHeadingCombo";
 
 const icons = {
   "norton-cs": GraduationCap,
@@ -85,13 +84,7 @@ export default function Organizations({ motionEnabled }) {
   return (
     <section className="organizations" id="organizations" aria-labelledby="organizations-title">
       <div className="org-heading">
-        <ClaudeHeadingCombo
-          as="h3"
-          id="organizations-title"
-          text="Organizations & technologies."
-          variant="org"
-          enabled={motionEnabled}
-        />
+        <h3 id="organizations-title">Organizations &amp; technologies<span aria-hidden="true">.</span></h3>
         <div className="org-controls">
           <button type="button" className="inline-link" aria-controls="org-content"
             aria-expanded={expanded} onClick={() => {

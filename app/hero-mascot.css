@@ -150,19 +150,8 @@
 }
 
 /* Extra subtle breathing space around runner headings so upside-down runs stay airy */
-.portfolio .section-title {
-  margin-top: 8px;
-  margin-bottom: 32px;
-}
-
 .portfolio .bio-copy .claude-heading-stage,
 .portfolio .contact-intro .claude-heading-stage {
   margin-top: 8px;
   margin-bottom: 6px;
-}
-
-@media (max-width: 720px) {
-  .portfolio .section-title {
-    margin-bottom: 26px;
-  }
 }

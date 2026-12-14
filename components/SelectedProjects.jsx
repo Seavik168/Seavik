@@ -6,7 +6,6 @@ import { PROJECTS } from "../lib/projects";
 import ProjectArt from "./ProjectArt";
 import CertificateGrid from "./CertificateGrid";
 import WorkFolders, { awards } from "./WorkFolders";
-import ClaudeHeadingCombo from "./ClaudeHeadingCombo";
 import {
   playCollapseSound,
   playExpandSound,
@@ -178,12 +177,7 @@ export default function SelectedProjects({ preview, motionEnabled }) {
   return (
     <section id="work" className="block-section projects" aria-labelledby="work-title">
       <div className="section-title">
-        <ClaudeHeadingCombo
-          id="work-title"
-          text="Selected projects."
-          variant="rocket"
-          enabled={motionEnabled}
-        />
+        <h2 id="work-title">Selected projects<span aria-hidden="true">.</span></h2>
         <button className="inline-link work-toggle"
           aria-label={folder === "Projects" ? "Close projects" : "View all projects"}
           aria-expanded={folder === "Projects"} aria-controls="folder-contents"
