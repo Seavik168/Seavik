@@ -133,7 +133,7 @@ export const EXPERIENCE = [
     ],
     certificates: [
       { name: "Hugging Face Profile & Model Hub (hf.co/Maoseavik)", link: "https://huggingface.co/Maoseavik" },
-      { name: "ChhlatAI - OmniChat CRM Architecture (GitHub)", link: "https://github.com/Seavik2142/ChhlatAI" },
+      { name: "ChhlatAI - OmniChat CRM Architecture (GitHub)", link: "https://github.com/Seavik168/ChhlatAI" },
       { name: "AgriSystem AI Expert System (GitHub)", link: "https://github.com/CHHORNGL/Project_Assignment" },
     ],
     images: [

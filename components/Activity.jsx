@@ -137,11 +137,11 @@ export default function Activity() {
   return (
     <div className="activity glass-panel">
       <div className="activity-tools">
-        <a href="https://github.com/Seavik2142" target="_blank" rel="noreferrer" className="activity-brand" onClick={() => playSoftClick()}>
+        <a href="https://github.com/Seavik168" target="_blank" rel="noreferrer" className="activity-brand" onClick={() => playSoftClick()}>
           <span className="activity-live" aria-hidden="true" />
           <Github size={17} />
           <span>GitHub activity</span>
-          <span className="activity-handle">@Seavik2142</span>
+          <span className="activity-handle">@Seavik168</span>
         </a>
         <select aria-label="Contribution period" value={year} onChange={event => {
           playTickClick();
@@ -186,7 +186,7 @@ export default function Activity() {
           </span>
         </div>
       </> : <p role="status">{failed ?
-        <a className="inline-link" href="https://github.com/Seavik2142">View contribution history on GitHub ↗</a> :
+        <a className="inline-link" href="https://github.com/Seavik168">View contribution history on GitHub ↗</a> :
         "Loading contributions…"}</p>}
     </div>
   );

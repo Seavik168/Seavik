@@ -322,13 +322,13 @@ export default function Header({
       },
       {
         id: "act-gh",
-        label: "GitHub Profile (@Seavik2142)",
+        label: "GitHub Profile (@Seavik168)",
         meta: "External",
         icon: Github,
         onSelect: () => {
           playSoftClick();
           setCmdOpen(false);
-          window.open("https://github.com/Seavik2142", "_blank", "noopener,noreferrer");
+          window.open("https://github.com/Seavik168", "_blank", "noopener,noreferrer");
         },
       },
       {
@@ -435,11 +435,11 @@ export default function Header({
 
             {/* GitHub Icon + Stars/Repos Link */}
             <a
-              href="https://github.com/Seavik2142"
+              href="https://github.com/Seavik168"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playSoftClick()}
-              title="GitHub (@Seavik2142)"
+              title="GitHub (@Seavik168)"
               className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[var(--foreground)] transition-all duration-150 hover:bg-[var(--muted-bg)] active:scale-95 sm:h-7 sm:px-1.5"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
