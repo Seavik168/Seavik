@@ -31,6 +31,7 @@ import ContactForm from "./ContactForm";
 import { AirMail, Riverside } from "./ContactArt";
 import ClaudeHeadingCombo from "./ClaudeHeadingCombo";
 import EngineeringBackdrop from "./EngineeringBackdrop";
+import ServicesFloatingDock from "./ServicesFloatingDock";
 
 const resume = "/resume/Mao%20Seavik_Resume.pdf";
 const email = "MaoSeavik@gmail.com";
@@ -410,7 +411,7 @@ function Footer() {
             <span className="footer-meta">Phnom Penh, Cambodia</span>
           </div>
           <div className="footer-links">
-            <a className="footer-nav" href="/work" onClick={() => playSoftClick()}>Archive</a>
+            <a className="footer-nav" href="/services" onClick={() => playSoftClick()}>Services</a>
             <a className="footer-source" href={github + "/Seavik"} target="_blank" rel="noreferrer" onClick={() => playSoftClick()}>Source code <ArrowUpRight size={15} /></a>
             <a href="#top" className="return-top" onClick={() => playSoftClick()}>Back to top <span><ArrowUp size={17} /></span></a>
           </div>
@@ -441,6 +442,7 @@ export default function Portfolio() {
         <Contact motionEnabled={motion.enabled} />
       </main>
       <Footer />
+      <ServicesFloatingDock />
       {media && <MediaModal isOpen media={media} onClose={() => setMedia(null)} />}
     </div>
   );

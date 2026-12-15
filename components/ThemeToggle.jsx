@@ -21,13 +21,16 @@ export default function ThemeToggle({ className = "", style }) {
 
   useEffect(() => {
     const onKeyDown = (e) => {
+      if (typeof e.key !== "string") return;
+      const active = document.activeElement;
       if (
         e.key.toLowerCase() === "d" &&
         !e.metaKey &&
         !e.ctrlKey &&
         !e.altKey &&
-        document.activeElement &&
-        !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)
+        active &&
+        !active.isContentEditable &&
+        !["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName)
       ) {
         triggerToggle({ currentTarget: btnRef.current });
       }
