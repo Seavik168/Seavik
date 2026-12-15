@@ -18,7 +18,7 @@ A fast, open-source **Software Engineer portfolio template** built with Next.js 
 
 - **Procedural Clawd SVG Animations** — Zero-dependency 60fps hero wordmark runner (`lib/clawdRunner.js`), navigation silk swing (`lib/clawdSwing.js`), and interactive 2D pixel engineering scenes with automatic `prefers-reduced-motion` and off-screen pausing.
 - **Live GitHub Contributions Graph** — Server-side `/api/github-contributions` route supporting real-time GitHub GraphQL (`GITHUB_TOKEN`) with automatic public HTML & JSON fallbacks.
-- **Interactive Coding Workbench & Project Archive** — Live tabbed code preview (`components/CodeWorkbench.jsx`), featured project folders (`/`), and a searchable full archive (`/work` & `/projects`).
+- **Interactive Coding Workbench & Project Showcase** — Live tabbed code preview (`components/CodeWorkbench.jsx`), interactive project folders (`/`), and a dedicated **Products & AI Services** page (`/services`).
 - **Tactile Web Audio UI Sounds** — Crisp procedural clicks, toggles, signature audio, and mute control (`lib/sound.js`) with zero external audio files.
 - **Pure-Black Dark & Light Themes** — Instant theme toggle (`components/ThemeProvider.jsx`) with self-hosted variable `Inter`, `Plus Jakarta Sans`, and `JetBrains Mono` typography.
 - **Mobile & iPadOS Optimized** — Smooth responsive layouts, touch gestures, and WebKit-safe animations.
@@ -68,7 +68,8 @@ npm start
 
 | What to customize | File(s) |
 | --- | --- |
-| Name, role, links, email, résumé path | `components/Portfolio.jsx`, `components/Header.jsx`, `app/layout.jsx` |
+| Name, role, links, email, résumé path | `components/Portfolio.jsx`, `app/layout.jsx` |
+| Services, starting prices & add-ons | `data/services.js`, `components/ServicesStore.jsx` |
 | Bio, focus pillars, portrait photos | `components/About.jsx`, `public/images/about/` |
 | Experience, education, skills, organizations | `data/profile.js` |
 | Featured & archive projects | `lib/projects.js`, `public/images/` |

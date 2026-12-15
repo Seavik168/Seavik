@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Github, Maximize2, Search, Trophy, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Github, Maximize2, Trophy, X } from "lucide-react";
 import { PROJECTS } from "../lib/projects";
 import ProjectArt from "./ProjectArt";
 import CertificateGrid from "./CertificateGrid";
@@ -201,7 +201,6 @@ export default function SelectedProjects({ preview, motionEnabled }) {
                 setFilter(key);
               }}>{key}</button>)}
           </div>
-          <a href="/work" className="inline-link" onClick={() => playSoftClick()}><Search size={15} /> Search archive</a>
           <span className="sr-only" role="status">{projects.length} projects</span>
         </div>}
         {folder === "Certificates" && <CertificateGrid preview={preview} />}

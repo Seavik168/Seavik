@@ -9,6 +9,7 @@ import "./organizations.css";
 import "./selected-projects.css";
 import "./work-folders.css";
 import "./contact.css";
+import "./services-dock.css";
 
 export const metadata = { alternates: { canonical: "/" } };
 

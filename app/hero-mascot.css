@@ -62,8 +62,8 @@
   }
 }
 
-/* 2. Interactive Section Heading Clawd Runner (h2 / h3) */
-.portfolio :is(h2, h3).claude-heading-stage {
+/* 2. Interactive Section & Hero Heading Clawd Runner (h1 / h2 / h3) */
+.portfolio :is(h1, h2, h3).claude-heading-stage {
   position: relative;
   display: inline-block;
   clip-path: none !important;
@@ -75,15 +75,15 @@
 }
 
 /* Prevent legacy heading-in clip-path or span coral rules from clipping or tinting letters */
-.portfolio[data-motion="on"] :is(.section-title.arrive, .bio.arrive) :is(h2, h3).claude-heading-stage {
+.portfolio[data-motion="on"] :is(.section-title.arrive, .bio.arrive) :is(h1, h2, h3).claude-heading-stage {
   animation: none !important;
 }
 
-.portfolio :is(.projects, .bio-copy, .contact-intro, .org-heading) :is(h2, h3).claude-heading-stage span {
+.portfolio :is(.projects, .bio-copy, .contact-intro, .org-heading, .svc-hero-copy) :is(h1, h2, h3).claude-heading-stage span {
   color: inherit;
 }
 
-.portfolio :is(h2, h3).claude-heading-stage .hn-letter-dot {
+.portfolio :is(h1, h2, h3).claude-heading-stage .hn-letter-dot {
   color: var(--coral) !important;
 }
 

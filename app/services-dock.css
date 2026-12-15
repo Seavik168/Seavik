@@ -1,0 +1,398 @@
+/* ==========================================================================
+   Floating Right-Side Services Button with Animated Clawd Service Icon
+   Follows the viewport cleanly on scroll along the right rail.
+   ========================================================================== */
+
+.svc-dock {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 38;
+  pointer-events: none;
+}
+
+.svc-dock-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink, var(--foreground));
+  pointer-events: auto;
+  outline: none;
+}
+
+/* Main Floating Glass Rail Pill */
+.svc-dock-pill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 8px 10px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, #e48c6e 38%, var(--glass-edge, rgba(255, 255, 255, 0.14)));
+  background: var(--glass-sheen, none), var(--glass-tint, rgba(16, 16, 20, 0.84));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    var(--glass-rim, inset 0 1px 0 rgba(255, 255, 255, 0.08)),
+    0 12px 32px -12px rgba(0, 0, 0, 0.42);
+  transition: transform 0.18s ease-out, border-color 0.18s ease-out, box-shadow 0.18s ease-out;
+}
+
+.svc-dock-trigger:hover .svc-dock-pill,
+.svc-dock-trigger:focus-visible .svc-dock-pill {
+  transform: translateX(-3px);
+  border-color: color-mix(in srgb, #e48c6e 78%, var(--glass-edge, rgba(255, 255, 255, 0.2)));
+  box-shadow:
+    var(--glass-rim, inset 0 1px 0 rgba(255, 255, 255, 0.12)),
+    0 14px 36px -12px rgba(228, 140, 110, 0.36);
+}
+
+.svc-dock-trigger:active .svc-dock-pill {
+  transform: translateX(-2px) scale(0.96);
+}
+
+.svc-dock-trigger:focus-visible .svc-dock-pill {
+  outline: 2px solid var(--blue, #60a5fa);
+  outline-offset: 3px;
+}
+
+/* Subtle Coral Live Dot on Top-Right Corner */
+.svc-dock-pulse {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #14b571;
+  box-shadow: 0 0 0 3px rgba(20, 181, 113, 0.18);
+}
+
+.svc-dock-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 38px;
+}
+
+.svc-dock-clawd {
+  width: 40px;
+  height: 38px;
+  display: block;
+  overflow: visible;
+}
+
+.svc-dock-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink, var(--foreground));
+  line-height: 1;
+  padding-block: 2px;
+}
+
+.svc-dock-arrow {
+  color: #e48c6e;
+  transition: transform 0.18s ease-out;
+}
+
+.svc-dock-trigger:hover .svc-dock-arrow {
+  transform: translate(1px, -1px);
+}
+
+/* Slide-out Quick Preview Card (desktop hover / keyboard focus) */
+.svc-dock-card {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  width: 248px;
+  padding: 13px 14px;
+  border-radius: 15px;
+  border: 1px solid var(--glass-edge, rgba(255, 255, 255, 0.14));
+  background: var(--background, #08080b);
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.56);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(10px, -50%, 0);
+  transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+}
+
+.dark .svc-dock-card {
+  background: #0c0c10;
+}
+
+.svc-dock-trigger:hover .svc-dock-card,
+.svc-dock-trigger:focus-visible .svc-dock-card {
+  opacity: 1;
+  transform: translate3d(0, -50%, 0);
+}
+
+.svc-dock-card-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink, var(--foreground));
+}
+
+.svc-dock-card-head strong {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.svc-dock-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #14b571;
+  flex: none;
+}
+
+.svc-dock-price {
+  margin-left: auto;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #e48c6e;
+}
+
+.svc-dock-list {
+  display: grid;
+  gap: 6px;
+}
+
+.svc-dock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-edge, rgba(255, 255, 255, 0.1));
+  background: var(--glass-input, rgba(255, 255, 255, 0.035));
+  font-size: 11.5px;
+}
+
+.svc-dock-row-name {
+  color: var(--ink, var(--foreground));
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.svc-dock-row-price {
+  flex: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #e48c6e;
+}
+
+.svc-dock-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue, #60a5fa);
+}
+
+/* ==========================================================================
+   Crisp Pixel Clawd Service Icon Animations (Compositor-Only)
+   ========================================================================== */
+.svc-clawd-body {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: svc-clawd-bob 1.9s ease-in-out infinite;
+}
+
+.svc-clawd-legs-a {
+  animation: svc-clawd-step-a 0.68s steps(2, end) infinite;
+}
+
+.svc-clawd-legs-b {
+  animation: svc-clawd-step-b 0.68s steps(2, end) infinite;
+}
+
+.svc-clawd-arm-l {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: svc-clawd-arm-l 1.9s ease-in-out infinite;
+}
+
+.svc-clawd-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svc-clawd-blink 4.4s ease-in-out infinite;
+}
+
+.svc-clawd-wave {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: svc-clawd-wave 1.8s ease-in-out infinite;
+}
+
+.svc-clawd-hat {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: svc-clawd-hat 1.9s ease-in-out infinite;
+}
+
+.svc-clawd-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svc-clawd-spark 2.1s ease-in-out infinite;
+}
+
+.svc-clawd-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svc-clawd-spark 2.7s -1s ease-in-out infinite;
+}
+
+.svc-clawd-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svc-clawd-shadow 1.9s ease-in-out infinite;
+}
+
+.svc-dock-trigger:hover .svc-clawd-body {
+  animation: svc-clawd-hop 0.42s ease-out infinite alternate;
+}
+
+@keyframes svc-clawd-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes svc-clawd-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.22; }
+  50% { transform: scaleX(0.86); opacity: 0.14; }
+}
+
+@keyframes svc-clawd-step-a {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.4px); }
+}
+
+@keyframes svc-clawd-step-b {
+  0%, 100% { transform: translateY(-1.4px); }
+  50% { transform: translateY(0); }
+}
+
+@keyframes svc-clawd-arm-l {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes svc-clawd-hop {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-3.5px) scale(1.04); }
+}
+
+@keyframes svc-clawd-hat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  56% { transform: translateY(-1.3px) rotate(-2deg); }
+}
+
+@keyframes svc-clawd-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.14); }
+}
+
+@keyframes svc-clawd-wave {
+  0%, 100% { transform: rotate(0deg); }
+  42% { transform: rotate(-16deg); }
+  68% { transform: rotate(5deg); }
+}
+
+@keyframes svc-clawd-spark {
+  0%, 100% { opacity: 0.96; transform: scale(1) translateY(0); }
+  50% { opacity: 0.3; transform: scale(0.76) translateY(-1.6px); }
+}
+
+/* Pause animations under motion="off" or prefers-reduced-motion */
+[data-motion="off"] .svc-clawd-body,
+[data-motion="off"] .svc-clawd-legs-a,
+[data-motion="off"] .svc-clawd-legs-b,
+[data-motion="off"] .svc-clawd-arm-l,
+[data-motion="off"] .svc-clawd-eyes,
+[data-motion="off"] .svc-clawd-wave,
+[data-motion="off"] .svc-clawd-hat,
+[data-motion="off"] .svc-clawd-spark,
+[data-motion="off"] .svc-clawd-star,
+[data-motion="off"] .svc-clawd-shadow {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-clawd-body,
+  .svc-clawd-legs-a,
+  .svc-clawd-legs-b,
+  .svc-clawd-arm-l,
+  .svc-clawd-eyes,
+  .svc-clawd-wave,
+  .svc-clawd-hat,
+  .svc-clawd-spark,
+  .svc-clawd-star,
+  .svc-clawd-shadow {
+    animation: none !important;
+  }
+}
+
+/* Mobile & Compact Viewport: Clean Compact Pill at Bottom-Right (Never overlaps body text) */
+@media (max-width: 820px) {
+  .svc-dock {
+    top: auto;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    right: max(14px, env(safe-area-inset-right));
+    transform: none;
+  }
+
+  .svc-dock-card {
+    display: none;
+  }
+
+  .svc-dock-pill {
+    flex-direction: row;
+    gap: 7px;
+    padding: 7px 13px 7px 9px;
+    border-radius: 999px;
+  }
+
+  .svc-dock-pulse {
+    top: 6px;
+    right: 6px;
+  }
+
+  .svc-dock-icon,
+  .svc-dock-clawd {
+    width: 30px;
+    height: 30px;
+  }
+
+  .svc-dock-label {
+    writing-mode: horizontal-tb;
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    padding-block: 0;
+  }
+
+  .svc-dock-trigger:hover .svc-dock-pill {
+    transform: translateY(-2px);
+  }
+}
