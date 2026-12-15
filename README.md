@@ -1,24 +1,100 @@
-# Mao Seavik’s Portfolio
+# Mao Seavik — Software Engineer Portfolio Template
 
-Next.js portfolio at `/`, searchable project archive at `/work` (aliased at `/projects`), and live GitHub contribution activity via `/api/github-contributions`.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-seavik.site-000000?style=flat-square&logo=vercel)](https://www.seavik.site/)
+[![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-18-149eca?style=flat-square&logo=react)](https://react.dev/)
+[![GitHub stars](https://img.shields.io/github/stars/Seavik168/Seavik?style=flat-square&color=d4845a)](https://github.com/Seavik168/Seavik/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/Seavik168/Seavik?style=flat-square)](https://github.com/Seavik168/Seavik/network/members)
 
-## Development
+A fast, open-source **Software Engineer portfolio template** built with Next.js 14 — featuring procedural zero-dependency Clawd SVG animations, a live real-time GitHub contributions calendar, an interactive coding workbench, tactile Web Audio UI sound effects, and a pure-black dark / crisp light theme.
 
-```sh
+> **Live site:** [https://www.seavik.site/](https://www.seavik.site/)
+>
+> **Like this template?** Click **Use this template** (or fork the repo) and please consider leaving a **Star** — it helps other developers discover the project!
+
+---
+
+## Features
+
+- **Procedural Clawd SVG Animations** — Zero-dependency 60fps hero wordmark runner (`lib/clawdRunner.js`), navigation silk swing (`lib/clawdSwing.js`), and interactive 2D pixel engineering scenes with automatic `prefers-reduced-motion` and off-screen pausing.
+- **Live GitHub Contributions Graph** — Server-side `/api/github-contributions` route supporting real-time GitHub GraphQL (`GITHUB_TOKEN`) with automatic public HTML & JSON fallbacks.
+- **Interactive Coding Workbench & Project Archive** — Live tabbed code preview (`components/CodeWorkbench.jsx`), featured project folders (`/`), and a searchable full archive (`/work` & `/projects`).
+- **Tactile Web Audio UI Sounds** — Crisp procedural clicks, toggles, signature audio, and mute control (`lib/sound.js`) with zero external audio files.
+- **Pure-Black Dark & Light Themes** — Instant theme toggle (`components/ThemeProvider.jsx`) with self-hosted variable `Inter`, `Plus Jakarta Sans`, and `JetBrains Mono` typography.
+- **Mobile & iPadOS Optimized** — Smooth responsive layouts, touch gestures, and WebKit-safe animations.
+
+---
+
+## Use This Template
+
+### 1. Create your copy
+
+Click the green **[Use this template](https://github.com/Seavik168/Seavik/generate)** button at the top of this repository, or clone it directly:
+
+```bash
+git clone https://github.com/Seavik168/Seavik.git my-portfolio
+cd my-portfolio
 npm ci
+```
+
+### 2. Configure environment variables (optional)
+
+Create a `.env.local` file in the project root to connect your live GitHub contributions calendar:
+
+```bash
+GITHUB_USERNAME=your-github-username
+# Optional: GitHub personal access token (read:user) for instant GraphQL updates
+GITHUB_TOKEN=your-github-token
+```
+
+> Without `GITHUB_TOKEN`, the portfolio automatically falls back to live public GitHub contributions.
+
+### 3. Run locally
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:3000. For a production build, run `npm run build` followed by `npm start`.
+Open [http://localhost:3000](http://localhost:3000). To test a production build:
 
-## Architecture
+```bash
+npm run build
+npm start
+```
 
-- `app/page.jsx`, `components/Portfolio.jsx`, `app/portfolio.css`, and `app/backdrop.css` power the main Software Engineering portfolio, animated coding desk (`components/DeskScene.jsx`), and live coding workbench (`components/CodeWorkbench.jsx`).
-- `components/About.jsx`, `components/Activity.jsx`, `components/ClaudePixelIcons.jsx`, and `app/about.css` define the biography, live GitHub activity graph, and animated Claude AI 2D pixel mascot icons.
-- `components/Organizations.jsx` and `app/organizations.css` showcase partner organizations and technology stack.
-- `components/SelectedProjects.jsx`, `app/work/page.jsx`, and `lib/projects.js` power the featured projects showcase and full archive.
-- `data/profile.js` and `data/certificates.js` store experience, education, skills, organizations, and certificates. Static assets live in `public/`.
-- Typography uses self-hosted variable `Inter`, `Plus Jakarta Sans`, and `JetBrains Mono` loaded via `next/font/google` in `app/layout.jsx`.
+---
+
+## Quick Customization Guide
+
+| What to customize | File(s) |
+| --- | --- |
+| Name, role, links, email, résumé path | `components/Portfolio.jsx`, `components/Header.jsx`, `app/layout.jsx` |
+| Bio, focus pillars, portrait photos | `components/About.jsx`, `public/images/about/` |
+| Experience, education, skills, organizations | `data/profile.js` |
+| Featured & archive projects | `lib/projects.js`, `public/images/` |
+| Certificates | `data/certificates.js` |
+| GitHub activity default username | `lib/github.js` (or `GITHUB_USERNAME` env var) |
+| Contact form endpoint | `components/ContactForm.jsx` |
+| Résumé / CV PDF | `public/resume/Mao Seavik_Resume.pdf` |
+| Clawd SVG runner & silk swing | `lib/clawdRunner.js`, `lib/clawdSwing.js`, `components/HeroNameMascot.jsx` |
+
+---
+
+## Deploy on Vercel
+
+1. Push your repository to GitHub.
+2. Import it in [Vercel](https://vercel.com/new) (Next.js is detected automatically).
+3. Add `GITHUB_USERNAME` (and optionally `GITHUB_TOKEN`) under **Project Settings → Environment Variables**.
+4. Deploy — every push to `main` redeploys automatically.
+
+---
+
+## Support & Community
+
+- **Star this repo** if you use it as inspiration or as your portfolio template!
+- Have questions about customizing the template? Open a topic in **[GitHub Discussions](https://github.com/Seavik168/Seavik/discussions)**.
+
+---
 
 ## Attribution
 
