@@ -117,7 +117,6 @@ export default function ServicesFloatingDock() {
 
         {/* Floating right-edge glass rail button with animated 2D Clawd */}
         <span className="svc-dock-pill">
-          <span className="svc-dock-pulse" aria-hidden="true" />
           <span className="svc-dock-icon">
             <ClawdServiceIcon />
           </span>

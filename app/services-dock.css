@@ -59,18 +59,6 @@
   outline-offset: 3px;
 }
 
-/* Subtle Coral Live Dot on Top-Right Corner */
-.svc-dock-pulse {
-  position: absolute;
-  top: 7px;
-  right: 7px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #14b571;
-  box-shadow: 0 0 0 3px rgba(20, 181, 113, 0.18);
-}
-
 .svc-dock-icon {
   display: grid;
   place-items: center;
@@ -372,11 +360,6 @@
     gap: 7px;
     padding: 7px 13px 7px 9px;
     border-radius: 999px;
-  }
-
-  .svc-dock-pulse {
-    top: 6px;
-    right: 6px;
   }
 
   .svc-dock-icon,
