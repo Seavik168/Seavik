@@ -336,11 +336,28 @@ body:has(.portfolio) { overflow-x: clip; }
   transition: transform .2s ease, border-color .2s ease;
 }
 .timeline-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.timeline-mark:is([data-mark="norton-cs"], [data-mark="norton-ai-innovation"], [data-mark="kru-backend"]) {
+.timeline-mark:is([data-mark="norton-cs"], [data-mark="norton-ai-innovation"], [data-mark="kru-backend"], [data-mark="angkor-green"]) {
   border-radius: 50%;
 }
-.timeline-mark[data-mark="dict-va"] img { object-fit: cover; }
+.timeline-mark[data-mark="angkor-green"] img { padding: 2px; }
 .timeline-mark[data-mark="salait-fullstack"] img { padding: 4px; }
+.timeline-marks {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.timeline-marks .timeline-mark {
+  width: 42px;
+  height: 42px;
+  position: relative;
+  box-shadow: 0 0 0 2px var(--background), 0 4px 14px -6px rgba(9, 9, 11, 0.28);
+}
+.timeline-marks .timeline-mark + .timeline-mark {
+  margin-left: -10px;
+}
+.timeline-row summary:hover .timeline-marks .timeline-mark + .timeline-mark {
+  transform: translateX(3px) scale(1.04);
+}
 .timeline-mark.is-monogram {
   background: var(--soft);
   color: var(--ink);
@@ -465,6 +482,8 @@ body:has(.portfolio) { overflow-x: clip; }
   .timeline-row .dates { grid-column: 1 / -1; margin-top: 0; font-size: 13px; }
   .timeline-heading.has-logo { gap: 12px; }
   .timeline-mark { width: 42px; height: 42px; border-radius: 11px; }
+  .timeline-marks .timeline-mark { width: 38px; height: 38px; }
+  .timeline-marks .timeline-mark + .timeline-mark { margin-left: -8px; }
   .timeline-row strong { font-size: 18px; }
   .entry { margin: 0; padding-right: 0; }
   .photos button { width: 30%; }

@@ -199,7 +199,10 @@ export const EXPERIENCE = [
   {
     id: "dict-va",
     companyName: "Department of Information and Communications Technology",
-    logo: "/images/partners/dg-academy.png",
+    logos: [
+      { src: "/images/partners/kru-it.png", alt: "Norton University logo", id: "norton-cs" },
+      { src: "/images/partners/angkor-green.png", alt: "Angkor Green logo", id: "angkor-green" },
+    ],
     location: "Phnom Penh, Cambodia",
     locationType: "Training",
     title: "Virtual Assistance & Digital Operations",
