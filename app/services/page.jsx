@@ -6,7 +6,7 @@ import "../contact.css";
 import "../services.css";
 
 export const metadata = {
-  title: "Services & Products — Mao Seavik",
+  title: "Services & Products",
   description:
     "Order custom Software Engineering & AI services: Building Portfolio and Build website + Chatbot AI by Mao Seavik.",
 };

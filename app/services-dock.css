@@ -239,8 +239,9 @@
 /* Stay inside the page gutter on smaller laptops. */
 @media (min-width: 901px) and (max-width: 1279px) {
   .svc-dock {
-    --rail-width: 44px;
-    right: max(clamp(2px, 5vw - 48px, 12px), env(safe-area-inset-right));
+    --rail-width: 46px;
+    --panel-width: min(326px, calc(100vw - 32px));
+    right: max(clamp(6px, 5vw - 44px, 14px), env(safe-area-inset-right));
   }
 }
 
@@ -253,15 +254,21 @@
   }
   .svc-dock-trigger { border-radius: 100px; }
   .svc-dock-card { display: none; }
-  .svc-dock-surface { width: auto; height: auto; }
+  .svc-dock-surface {
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    box-shadow: var(--glass-rim), 0 10px 28px -8px rgba(8, 13, 35, 0.42);
+  }
   .svc-dock-pill {
     position: static;
     width: auto;
+    min-height: 42px;
     flex-direction: row;
     gap: 8px;
-    padding: 7px 13px 7px 10px;
+    padding: 6px 14px 6px 10px;
   }
-  .svc-dock-clawd { width: 30px; height: 30px; }
+  .svc-dock-clawd { width: 28px; height: 28px; }
   .svc-dock-label {
     writing-mode: horizontal-tb;
     font: 600 13px/1 var(--font-sans), sans-serif;
@@ -269,6 +276,19 @@
     letter-spacing: -.015em;
   }
   .svc-dock-arrow { width: 15px; height: 15px; }
+}
+
+@media (max-width: 390px) {
+  .svc-dock {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .svc-dock-pill {
+    gap: 7px;
+    padding: 6px 12px 6px 9px;
+  }
+  .svc-dock-clawd { width: 26px; height: 26px; }
+  .svc-dock-label { font-size: 12.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
