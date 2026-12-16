@@ -285,8 +285,16 @@ function Timeline({ education = false, preview }) {
               else playExpandSound();
             }}>
               <span className="dates">{start}{end !== start && " – " + (end || "Present")}</span>
-              <span className={entry.logo || entry.logoType ? "timeline-heading has-logo" : "timeline-heading"}>
-                {entry.logo ? (
+              <span className={entry.logos || entry.logo || entry.logoType ? "timeline-heading has-logo" : "timeline-heading"}>
+                {entry.logos ? (
+                  <span className="timeline-marks">
+                    {entry.logos.map(item => (
+                      <span key={item.src} className="timeline-mark" data-mark={item.id}>
+                        <img src={item.src} alt={item.alt} loading="lazy" />
+                      </span>
+                    ))}
+                  </span>
+                ) : entry.logo ? (
                   <span className="timeline-mark" data-mark={entry.id}>
                     <img src={entry.logo} alt={`${organization} logo`} loading="lazy" />
                   </span>
