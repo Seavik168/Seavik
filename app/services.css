@@ -64,6 +64,11 @@
   background: var(--soft);
 }
 
+.svc-back-short,
+.svc-cta-short {
+  display: none;
+}
+
 .svc-bar-actions {
   display: flex;
   align-items: center;
@@ -192,6 +197,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  max-width: 100%;
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid var(--edge);
@@ -202,6 +208,7 @@
 }
 
 .svc-live-dot {
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -211,9 +218,9 @@
 
 .svc-hero h1,
 .svc-hero-title {
-  margin: 26px 0 18px;
+  margin: 24px 0 16px;
   font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: clamp(36px, 4.3vw, 54px);
+  font-size: clamp(30px, 4.4vw, 54px);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.042em;
@@ -290,6 +297,10 @@
 .svc-stage-dots i:nth-child(3) { background: #22c55e; }
 
 .svc-stage-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 10.5px;
   letter-spacing: 0.04em;
@@ -297,6 +308,7 @@
 }
 
 .svc-stage-pill {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -328,6 +340,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   padding: 13px 18px;
   border-bottom: 1px solid var(--edge);
   font-family: var(--font-mono), ui-monospace, monospace;
@@ -1893,11 +1907,18 @@
   }
 }
 
-/* Responsive Breakpoints */
+/* Responsive Breakpoints — Executive Scaling Across Tablet, Mobile & Compact Phones */
 @media (max-width: 960px) {
+  .svc-main {
+    padding-block: clamp(32px, 4.5vw, 52px) clamp(48px, 6vw, 72px);
+  }
   .svc-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
+  }
+  .svc-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 42px;
   }
   .svc-process {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1905,47 +1926,292 @@
 }
 
 @media (max-width: 780px) {
-  .svc-grid {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 44px;
-  }
-  .svc-bar-cta span {
+  .svc-cta-full {
     display: none;
   }
+  .svc-cta-short {
+    display: inline;
+  }
   .svc-bar .action.ink.svc-bar-cta {
-    width: 40px;
-    min-height: 40px;
-    padding: 0;
+    min-height: 38px;
+    padding-inline: 13px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .svc-addon-chip {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .svc-faq summary {
+    min-height: 52px;
+    padding: 15px 18px;
+    font-size: 14.5px;
+  }
+  .svc-faq p {
+    padding: 0 18px 18px;
+    font-size: 14px;
+  }
+  .svc-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .svc-cta-actions {
+    width: 100%;
+  }
+  .svc-cta-actions .svc-btn {
+    flex: 1 1 200px;
   }
 }
 
 @media (max-width: 580px) {
+  .svc-main {
+    padding-block: 26px 44px;
+  }
   .svc-bar-inner {
+    gap: 8px;
+  }
+  .svc-bar-left {
     gap: 10px;
   }
-  .svc-back-link span {
+  .svc-back-full {
     display: none;
   }
-  .svc-back-link {
-    width: 36px;
-    padding: 0;
-    justify-content: center;
+  .svc-back-short {
+    display: inline;
   }
-  .svc-process,
-  .order-grid,
-  .order-service-pills {
-    grid-template-columns: minmax(0, 1fr);
+  .svc-back-link {
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .svc-eyebrow {
+    padding: 5px 11px;
+    gap: 7px;
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  .svc-hero h1,
+  .svc-hero-title {
+    margin: 18px 0 12px;
+    font-size: clamp(29px, 8.2vw, 38px);
+    line-height: 1.1;
+  }
+  .svc-lead {
+    font-size: 14.5px;
+    line-height: 1.62;
+  }
+  .svc-hero-actions {
+    margin-top: 20px;
+    gap: 8px;
+  }
+  .svc-hero-actions .svc-btn {
+    flex: 1 1 155px;
+    min-height: 46px;
+    padding-inline: 14px;
+    font-size: 13.5px;
+  }
+  .svc-stage-bar {
+    padding: 8px 12px;
+  }
+  .svc-stage-title {
+    font-size: 10px;
+  }
+  .svc-spec-head {
+    padding: 11px 14px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+  .svc-spec-item {
+    padding: 14px;
+  }
+  .svc-spec-item dd {
+    font-size: clamp(20px, 5.4vw, 24px);
+  }
+  .svc-spec-item dt {
+    margin-top: 6px;
+    font-size: 12.5px;
+  }
+  .svc-spec-item span {
+    font-size: 11.5px;
+  }
+  .svc-catalog {
+    margin-top: 44px;
+  }
+  .svc-section {
+    margin-top: 48px;
+  }
+  .svc-card {
+    padding: 20px 18px;
+    border-radius: 18px;
+  }
+  .svc-bar-clawd {
+    right: 18px;
+    top: -24px;
+    width: 44px;
+    height: 33px;
+  }
+  .svc-card-top {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .svc-card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .svc-card-meta {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .svc-card-kicker {
+    font-size: 10.5px;
+  }
+  .svc-card-badge {
+    font-size: 11px;
+    padding: 3px 9px;
+  }
+  .svc-price-row {
+    align-items: center;
+    margin-top: 16px;
+    padding-block: 14px;
+  }
+  .svc-deliverables li {
+    font-size: 13.5px;
   }
   .svc-card-actions {
     flex-direction: column;
     align-items: stretch;
+    padding-top: 18px;
+  }
+  .svc-card-actions .svc-btn {
+    min-height: 46px;
   }
   .svc-sample-link {
+    min-height: 40px;
     justify-content: center;
   }
-  .order-head,
+
+  /* Crisp Mobile Comparison Spec Table */
+  .svc-compare {
+    border-radius: 16px;
+  }
+  .svc-compare table {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 12px;
+  }
+  .svc-compare th,
+  .svc-compare td {
+    padding: 11px 8px;
+  }
+  .svc-compare thead th:first-child,
+  .svc-compare tbody th {
+    width: 46%;
+  }
+  .svc-compare thead th:not(:first-child),
+  .svc-compare tbody td {
+    width: 27%;
+    text-align: center;
+  }
+  .svc-compare thead th {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .svc-compare td.is-mono {
+    font-size: 11.5px;
+  }
+  .cmp-yes,
+  .cmp-no {
+    margin-inline: auto;
+  }
+
+  /* Compact Scannable Mobile Process Steps */
+  .svc-process {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .svc-step {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .svc-step h3 {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+
+  .svc-cta {
+    padding: 20px 18px;
+    border-radius: 18px;
+  }
+  .svc-cta-actions {
+    flex-direction: column;
+  }
+  .svc-cta-actions .svc-btn {
+    flex: none;
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .svc-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-block: 20px calc(22px + env(safe-area-inset-bottom));
+  }
+  .svc-footer-links {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+  .svc-footer-links a {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Native Bottom-Sheet Order Modal on Mobile (Zero iOS Safari Input Auto-Zoom) */
+  .order-dialog {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+    border-inline: 0;
+    border-bottom: 0;
+  }
+  .order-panel {
+    max-height: 92dvh;
+  }
+  .order-head {
+    padding: 16px 18px 14px;
+  }
+  .order-head h2 {
+    font-size: 19px;
+  }
+  .order-close {
+    width: 40px;
+    height: 40px;
+  }
   .order-body {
-    padding-inline: 18px;
+    padding: 16px 18px calc(22px + env(safe-area-inset-bottom));
+  }
+  .order-grid,
+  .order-service-pills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .order-pill,
+  .order-addon {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+  .order-input-wrap :is(input, textarea) {
+    font-size: 16px;
+    padding: 11px 12px;
+  }
+  .order-channel {
+    padding: 12px 13px;
   }
   .order-channel-copy small {
     white-space: normal;
@@ -1954,16 +2220,26 @@
     flex-direction: column-reverse;
     align-items: stretch;
   }
-  .svc-compare table {
-    min-width: 0;
-    font-size: 12px;
+  .order-dispatch-actions .svc-btn {
+    min-height: 44px;
   }
-  .svc-compare th,
-  .svc-compare td {
-    padding: 11px 9px;
+}
+
+@media (max-width: 390px) {
+  .svc-bar-sep,
+  .svc-back-short {
+    display: none;
   }
-  .svc-compare thead th {
-    font-size: 11.5px;
-    line-height: 1.3;
+  .svc-back-link {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .svc-hero-actions {
+    flex-direction: column;
+  }
+  .svc-hero-actions .svc-btn {
+    flex: none;
+    width: 100%;
   }
 }

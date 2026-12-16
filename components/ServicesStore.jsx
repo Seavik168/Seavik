@@ -527,7 +527,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                 <input
                   type="text"
                   name="timeline"
-                  placeholder="e.g. Launch in 2 weeks · Telegram @username"
+                  placeholder="e.g. 2 weeks · @telegram"
                   value={timeline}
                   onChange={(e) => setTimeline(e.target.value)}
                 />
@@ -685,10 +685,12 @@ export default function ServicesStore() {
             <Link
               href="/"
               className="svc-back-link"
+              aria-label="Back to portfolio"
               onClick={() => playSoftClick()}
             >
               <ArrowLeft size={15} aria-hidden="true" />
-              <span>Back to portfolio</span>
+              <span className="svc-back-full" aria-hidden="true">Back to portfolio</span>
+              <span className="svc-back-short" aria-hidden="true">Back</span>
             </Link>
           </div>
 
@@ -708,9 +710,11 @@ export default function ServicesStore() {
             <button
               type="button"
               className="action ink svc-bar-cta"
+              aria-label="Book a project"
               onClick={() => openOrder("website-ai")}
             >
-              <span>Book a project</span>
+              <span className="svc-cta-full" aria-hidden="true">Book a project</span>
+              <span className="svc-cta-short" aria-hidden="true">Order</span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </button>
           </div>
