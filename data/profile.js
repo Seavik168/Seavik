@@ -109,6 +109,7 @@ export const EXPERIENCE = [
   {
     id: "hf-ml-engineering",
     companyName: "Independent software and open-source AI projects",
+    logoType: "monogram",
     location: "Phnom Penh, Cambodia",
     locationType: "Remote / Open Source",
     title: "Software Engineer — Full-Stack, Backend & Applied AI",
@@ -145,6 +146,7 @@ export const EXPERIENCE = [
   {
     id: "kru-backend",
     companyName: "KRU IT Solution & ETEC Center",
+    logo: "/images/partners/etec-center.png",
     location: "Phnom Penh, Cambodia",
     locationType: "On-site",
     title: "Backend Development Internship",
@@ -169,6 +171,7 @@ export const EXPERIENCE = [
   {
     id: "norton-ai-innovation",
     companyName: "Norton University — Department of Computer Studies",
+    logo: "/images/partners/kru-it.png",
     location: "Phnom Penh, Cambodia",
     locationType: "Competition",
     title: "AI Expert System & Innovation 2026 (Team Lead)",
@@ -196,6 +199,7 @@ export const EXPERIENCE = [
   {
     id: "dict-va",
     companyName: "Department of Information and Communications Technology",
+    logo: "/images/partners/dg-academy.png",
     location: "Phnom Penh, Cambodia",
     locationType: "Training",
     title: "Virtual Assistance & Digital Operations",
@@ -219,6 +223,7 @@ export const EDUCATION = [
   {
     id: "norton-cs",
     school: "Norton University",
+    logo: "/images/partners/kru-it.png",
     degree: "Bachelor of Computer Science (B.Sc.)",
     fieldOfStudy: "Software Development & Artificial Intelligence",
     period: { start: "Oct 2024", end: "Dec 2028 (expected)" },
@@ -244,6 +249,7 @@ export const EDUCATION = [
   {
     id: "salait-fullstack",
     school: "SalaIT",
+    logo: "/images/partners/sala-it.png",
     degree: "Intensive Engineering Program",
     fieldOfStudy: "Full-Stack Software Development",
     period: { start: "Feb 2025", end: "Apr 2026" },

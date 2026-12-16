@@ -285,7 +285,21 @@ function Timeline({ education = false, preview }) {
               else playExpandSound();
             }}>
               <span className="dates">{start}{end !== start && " – " + (end || "Present")}</span>
-              <span><strong>{title}</strong>{organization}</span>
+              <span className={entry.logo || entry.logoType ? "timeline-heading has-logo" : "timeline-heading"}>
+                {entry.logo ? (
+                  <span className="timeline-mark" data-mark={entry.id}>
+                    <img src={entry.logo} alt={`${organization} logo`} loading="lazy" />
+                  </span>
+                ) : entry.logoType === "monogram" ? (
+                  <span className="timeline-mark is-monogram" data-mark={entry.id} aria-hidden="true">
+                    <Monogram />
+                  </span>
+                ) : null}
+                <span className="timeline-copy">
+                  <strong>{title}</strong>
+                  <span className="timeline-org">{organization}</span>
+                </span>
+              </span>
               <ChevronDown size={20} />
             </summary>
             <div className="entry">
