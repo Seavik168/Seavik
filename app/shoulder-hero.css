@@ -1,21 +1,22 @@
-.silk-hero {
+.silk-hero,
+.shoulder-poster {
   position: absolute;
   top: 0;
   right: 0;
   pointer-events: none;
-  /* Softly feather the extended sky headroom above the portrait so web-swings never clip sharply */
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+  /* Feather only the entrance above the portrait. */
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 100%);
 }
 
-/* The replay target stays on the shoulder as Spider-Man swings down. */
+/* The replay target stays on the shoulder as the acrobat swings down. */
 .shoulder-replay {
   display: none;
   position: absolute;
   left: 77.2%;
-  top: 43.6%;
-  width: 19%;
-  height: 27%;
+  top: 44.2%;
+  width: 13.5%;
+  height: 26%;
   min-width: 44px;
   min-height: 44px;
   transform: translate(-50%, -50%);
@@ -27,5 +28,21 @@
   touch-action: manipulation;
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-motion="on"] .shoulder-replay:enabled { display: block; }
+  [data-motion="on"] .shoulder-replay[data-ready="true"]:enabled {
+    display: block;
+  }
+}
+.silk-hero:is([data-state="FALLBACK"], [data-state="STATIC"]) {
+  visibility: hidden;
+}
+.shoulder-poster {
+  display: none;
+}
+.silk-hero:is([data-state="FALLBACK"], [data-state="STATIC"]) + .shoulder-poster {
+  display: block;
+  background: url("/models/character.webp") center / 100% 100% no-repeat;
+}
+.shoulder-replay:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
