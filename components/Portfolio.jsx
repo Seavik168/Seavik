@@ -24,7 +24,7 @@ import CertificateGrid from "./CertificateGrid";
 import SelectedProjects from "./SelectedProjects";
 import MediaModal from "./MediaModal";
 import About from "./About";
-import DeskScene from "./DeskScene";
+import HeroPortrait from "./HeroPortrait";
 import HeroNameMascot from "./HeroNameMascot";
 import usePortfolioMotion from "./usePortfolioMotion";
 import ContactForm from "./ContactForm";
@@ -251,7 +251,7 @@ function Hero({ enabled, suspended, paused, onToggle }) {
           <LocalTime />
         </div>
       </div>
-      <DeskScene enabled={enabled} suspended={suspended} />
+      <HeroPortrait paused={paused || suspended} />
     </section>
   );
 }

@@ -436,8 +436,8 @@ export default function HeroNameMascot({ enabled, suspended, pausedByUser, onTog
         type="button"
         className="hero-runner-btn"
         onClick={togglePlayback}
-        aria-label={pausedByUser ? "Resume Clawd animations on the name and navigation bar" : "Pause Clawd animations on the name and navigation bar"}
-        title={pausedByUser ? "Click to resume Clawd" : "Click to pause Clawd"}
+        aria-label={pausedByUser ? "Resume Clawd and portrait animations" : "Pause Clawd and portrait animations"}
+        title={pausedByUser ? "Resume Clawd and portrait animations" : "Pause Clawd and portrait animations"}
       >
         <svg
           ref={svgRef}
