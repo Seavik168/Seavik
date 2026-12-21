@@ -206,7 +206,8 @@ body:has(.portfolio) { overflow-x: clip; }
   display: grid;
   grid-template-columns: 52% 48%;
   align-items: center;
-  padding-block: clamp(58px, 5.1vw, 80px);
+  --intro-padding: clamp(58px, 5.1vw, 80px);
+  padding-block: var(--intro-padding);
 }
 .byline { gap: 18px; font-size: 13px; color: var(--copy); font-weight: 500; }
 .byline a { gap: 6px; }
@@ -241,30 +242,37 @@ body:has(.portfolio) { overflow-x: clip; }
 .socials a:hover { transform: translateY(-2px); }
 .socials a svg { width: 21px; height: 21px; stroke-width: 1.9; }
 .local-time { border-left: 1px solid var(--edge); padding-left: 21px; color: var(--copy); font-family: var(--font-mono), ui-monospace, monospace; font-size: 12.5px; gap: 8px; font-variant-numeric: tabular-nums; }
-.drawing {
+.hero-portrait {
   position: relative;
-  background: transparent;
-  isolation: isolate;
+  justify-self: center;
+  width: 100%;
 }
-.drawing::before {
-  content: "";
-  position: absolute;
-  inset: -6% -8% -4%;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse 68% 60% at 54% 56%, rgba(32, 79, 245, 0.12), transparent 72%);
-}
-.dark .drawing::before {
-  background: radial-gradient(ellipse 68% 60% at 54% 56%, rgba(56, 114, 255, 0.22), rgba(14, 165, 233, 0.06) 48%, transparent 74%);
-}
-.drawing img {
+.hero-portrait img {
+  display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 16px 32px rgba(17, 24, 39, 0.12));
 }
-.dark .drawing img {
-  content: url("/images/about/seavik-coding-dark.webp?v=2");
-  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.55));
+.hero-portrait svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.watch-glint { opacity: 0; }
+
+/* Ground the waist crop on the section divider when there is enough room. */
+@media (min-width: 961px) {
+  .hero-portrait {
+    align-self: end;
+    margin-bottom: calc(-1 * var(--intro-padding));
+  }
+}
+@media (max-width: 960px) {
+  .hero-portrait img {
+    mask-image: linear-gradient(#000 89%, transparent);
+    -webkit-mask-image: linear-gradient(#000 89%, transparent);
+  }
 }
 /* Work and shared section styles */
 .block-section { position: relative; border-top: 1px solid var(--edge); padding-block: 64px; }
@@ -449,14 +457,13 @@ body:has(.portfolio) { overflow-x: clip; }
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     text-align: center;
-    padding-block: 42px 28px;
-    gap: 16px;
+    padding-block: 30px 28px;
   }
-  .intro-copy { width: min(100%, 500px); }
+  .intro-copy { display: contents; }
   .intro .byline, .intro .summary, .intro .actions { margin-inline: auto; }
   .intro .byline { padding-block: 8px; }
   .intro h1 { font-size: clamp(44px, 14vw, 78px); margin: 20px 0 6px; }
-  .intro .profession { font-size: clamp(25px, 7.2vw, 36px); }
+  .intro .profession { width: 100%; font-size: clamp(25px, 7.2vw, 36px); }
   .intro .summary { max-width: 44ch; margin-top: 14px; line-height: 1.55; text-wrap: balance; }
   .intro .actions {
     display: grid;
@@ -469,7 +476,12 @@ body:has(.portfolio) { overflow-x: clip; }
   .socials { justify-content: center; margin-top: 10px; gap: 6px; }
   .socials a { display: grid; place-items: center; width: 44px; height: 44px; }
   .local-time { margin-left: 7px; padding-left: 18px; }
-  .drawing { width: min(94%, 42svh, 380px); min-width: min(78%, 300px); }
+  .hero-portrait {
+    grid-row: 4;
+    justify-self: center;
+    margin: 18px auto 6px;
+    width: min(82%, clamp(200px, 32svh, 300px));
+  }
   .site-bar .brand svg { width: 43px; }
   .site-bar .brand::after { height: 6px; width: 6px; }
   .portfolio .action { min-height: 46px; font-size: 14px; }
@@ -511,7 +523,6 @@ body:has(.portfolio) { overflow-x: clip; }
 
 .intro h1 span { display: inline-block; }
 
-.desk-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .intro .profession { height: 1.24em; overflow: hidden; }
 .role-track, .role-track > span { display: block; white-space: nowrap; line-height: 1.24; }
 @media (max-width: 470px) {
@@ -676,7 +687,7 @@ body:has(.portfolio) { overflow-x: clip; }
   .portfolio .wrap {
     --gutter: max(4vw, env(safe-area-inset-left), env(safe-area-inset-right));
   }
-  .portfolio .intro { padding-block: 26px; }
+  .portfolio .intro { --intro-padding: 26px; padding-block: var(--intro-padding); }
   .intro h1 { margin-top: 14px; }
   .intro .summary { margin-top: 12px; }
   .intro .actions { margin-top: 16px; }

@@ -14,7 +14,6 @@
 [data-motion="on"] .socials { animation: rise-in .72s .24s var(--lift) backwards; }
 [data-motion="on"] .intro .actions { animation-delay: .32s; }
 [data-motion="on"] .socials { animation-delay: .4s; }
-[data-motion="on"] .drawing { animation: draw-in .9s var(--glide) backwards; }
 [data-motion="on"] .available::before { animation: online 2.6s ease-out infinite; }
 [data-motion="on"] .intro .primary svg { animation: arrow-cue 3.6s 1s ease-in-out infinite; }
 [data-motion="on"] .site-bar .brand:hover::after { animation: dot-land .55s var(--glide); }
@@ -35,9 +34,18 @@
   66.667%, 93.667% { transform: translateY(-50%); animation-timing-function: cubic-bezier(.76,0,.18,1); }
   100% { transform: translateY(-75%); }
 }
-@keyframes draw-in {
-  from { clip-path: inset(0 0 100% 0); }
-  to { clip-path: inset(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .watch-glint {
+    animation: watch-reflection 7s ease-in-out infinite paused;
+  }
+  .hero-portrait.in-view[data-paused="false"] .watch-glint {
+    animation-play-state: running;
+  }
+}
+@keyframes watch-reflection {
+  22% { opacity: 0; transform: translateX(-3px) scale(.25); }
+  28% { opacity: .95; transform: translateX(4px) scale(1); }
+  37% { opacity: 0; transform: translateX(25px) scale(.25); }
 }
 @keyframes online {
   0%, 28% { box-shadow: 0 0 0 4px #13bf771c, 0 0 0 1px #13bf7755; }

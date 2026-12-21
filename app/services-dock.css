@@ -278,11 +278,16 @@
   .svc-dock-arrow { width: 15px; height: 15px; }
 }
 
-@media (max-width: 390px) {
+/* Keep the floating button clear of the stacked portrait and actions. */
+@media (max-width: 720px) {
   .svc-dock {
-    right: max(12px, env(safe-area-inset-right));
-    bottom: max(14px, env(safe-area-inset-bottom));
+    inset: calc(var(--bar) / 2) auto auto 50%;
+    transform: translate(-50%, -50%);
+    z-index: 41;
   }
+}
+
+@media (max-width: 390px) {
   .svc-dock-pill {
     gap: 7px;
     padding: 6px 12px 6px 9px;
