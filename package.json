@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:character": "node --test scripts/tests/character.test.mjs",
+    "test:character:browser": "node scripts/tests/character-browser.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.383.0",
