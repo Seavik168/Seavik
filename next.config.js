@@ -11,9 +11,19 @@ module.exports = (phase) => ({
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   async redirects() {
-    return ["/profile", "/overview", "/animated", "/portfolio-home/index.html"].map(source => ({
-      source, destination: "/", permanent: true,
-    }));
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "seavik-gamma.vercel.app" }],
+        destination: "https://www.seavik.site/:path*",
+        permanent: true,
+      },
+      ...["/profile", "/overview", "/animated", "/portfolio-home/index.html"].map((source) => ({
+        source,
+        destination: "/",
+        permanent: true,
+      })),
+    ];
   },
   async headers() {
     return [
