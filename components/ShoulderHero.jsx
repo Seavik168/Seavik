@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { playPreviewSound, playTickClick } from "../lib/sound";
+import { playSwingSound, playTickClick } from "../lib/sound";
 
 const frame = { x: 771, y: -55, width: 483, height: 883 };
 const style = {
@@ -164,7 +164,7 @@ export default function ShoulderHero({ paused }) {
     on(hit, "click", () => {
       if (!stage || reduced.matches || lost || hit.disabled) return;
       const step = stage.controller.interact();
-      if (step === 2) playPreviewSound();
+      if (step === 2) playSwingSound();
       else if (step >= 0) playTickClick();
     });
 
@@ -194,8 +194,8 @@ export default function ShoulderHero({ paused }) {
         type="button"
         className="shoulder-replay"
         disabled={paused}
-        aria-label="Interact with Spider-Man on the shoulder. Wave, thwip salute, then swing again."
-        title="Click to wave, thwip, or replay the swing"
+        aria-label="Interact with Spider-Man on the shoulder. Wave, thwip salute, or web-shooter zip over and back."
+        title="Click to wave, thwip, or web-shooter zip"
       />
     </>
   );

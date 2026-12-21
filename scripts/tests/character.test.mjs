@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { AnimationMixer, Vector3 } from "three";
 import { loadCharacter } from "./loadCharacter.mjs";
 import { AnimationController, settled } from "../../lib/character/AnimationController.js";
-import { contact, duration, slope, seat } from "../../lib/character/SwingPhysics.js";
+import { contact, duration, launch, seat, slope, turnPause } from "../../lib/character/SwingPhysics.js";
 import { shoulder } from "../../lib/character/Framing.js";
 
 const expected = `NeutralIdle Breathing SeatedIdle SeatedWeightShift LookLeft LookRight LookUp LookDown
@@ -127,9 +127,12 @@ for (const file of ["character.glb", "character-mobile.glb"]) {
         assert.ok(other.sub(grip).cross(axis).length() < 0.017, "upper fist missed web");
         assert.ok(rig.position("Head").y < rig.position("Pelvis").y - 0.53);
       }
-      if (!actor.intro && actor.time >= 0 && actor.time <= duration) {
-        near(actor.path.end.distanceTo(actor.path.pivot), 2.08);
+      if (!actor.intro && actor.time >= -launch + 0.05 && actor.time < 0) {
         near(rig.grip(point).distanceTo(actor.path.end), 0);
+      }
+      if (!actor.intro && actor.time >= turnPause && actor.time < duration) {
+        near(rig.grip(point).distanceTo(actor.path.end), 0);
+        assert.ok(rig.position("Head").y < rig.position("Pelvis").y - 0.53);
       }
       if (actor.time >= settled) {
         const hip = rig.position("Pelvis");
@@ -144,7 +147,7 @@ for (const file of ["character.glb", "character-mobile.glb"]) {
       "WEB_HANG",
       "FLIP",
       "SWING",
-      "PREPARE_LANDING",
+      "WEB_RETURN",
       "LAND",
       "RECOVER",
       "SIT",
