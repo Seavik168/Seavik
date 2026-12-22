@@ -10,19 +10,23 @@ export default function usePortfolioMotion(container) {
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // While the hero waits for input on a software renderer, avoid running
+    // full-window canvas and SVG loops behind the static poster.
+    const hero = container.current?.querySelector(".silk-hero");
     function sync() {
-      setEnabled(!reduced.matches);
+      setEnabled(!reduced.matches && hero?.dataset.state !== "STATIC");
     }
+    const observer = hero && new MutationObserver(sync);
+    observer?.observe(hero, { attributes: true, attributeFilter: ["data-state"] });
     sync();
-    if (typeof reduced.addEventListener === "function") {
-      reduced.addEventListener("change", sync);
-      return () => reduced.removeEventListener("change", sync);
-    }
-    if (typeof reduced.addListener === "function") {
-      reduced.addListener(sync);
-      return () => reduced.removeListener(sync);
-    }
-  }, []);
+    if (reduced.addEventListener) reduced.addEventListener("change", sync);
+    else reduced.addListener?.(sync);
+    return () => {
+      observer?.disconnect();
+      if (reduced.removeEventListener) reduced.removeEventListener("change", sync);
+      else reduced.removeListener?.(sync);
+    };
+  }, [container]);
 
   useEffect(() => {
     const root = container.current;
