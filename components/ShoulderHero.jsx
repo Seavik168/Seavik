@@ -10,6 +10,27 @@ const style = {
   height: `${(100 * frame.height) / 1254}%`,
 };
 
+// Reuse this context when Three starts. Software rendering can make a
+// non-interactive page load spend seconds compiling shaders and drawing frames.
+function canAutoplay(canvas) {
+  try {
+    const gl = canvas.getContext("webgl2", {
+      alpha: true,
+      antialias: true,
+      powerPreference: "high-performance",
+      failIfMajorPerformanceCaveat: true,
+    });
+    if (!gl) return false;
+    // Some browsers allow a software context even with the caveat flag.
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    return !info || !/swiftshader|llvmpipe|softpipe|software rasterizer|basic render driver/i.test(
+      gl.getParameter(info.UNMASKED_RENDERER_WEBGL),
+    );
+  } catch {
+    return false;
+  }
+}
+
 export default function ShoulderHero({ paused }) {
   const canvas = useRef(null);
   const button = useRef(null);
@@ -20,6 +41,7 @@ export default function ShoulderHero({ paused }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const abort = new AbortController();
     const { signal } = abort;
+    let autoplay;
     let stage,
       loading = false,
       visible = false,
@@ -95,11 +117,13 @@ export default function ShoulderHero({ paused }) {
       last = null;
       if (lost || signal.aborted || document.hidden || !visible) return;
       if (!stage) {
-        if (reduced.matches && !loading) {
+        if (loading) return;
+        if (!reduced.matches && autoplay === undefined) autoplay = canAutoplay(node);
+        if (reduced.matches || !autoplay) {
           node.dataset.state = "STATIC";
           return;
         }
-        if (!loading) start();
+        start();
         return;
       }
       if (reduced.matches || portrait.dataset.paused === "true") {
@@ -125,6 +149,15 @@ export default function ShoulderHero({ paused }) {
 
     function on(target, event, callback) {
       target.addEventListener(event, callback, { signal });
+    }
+    // Keep the poster on slower devices until the visitor interacts.
+    function enableOnInput() {
+      if (autoplay === true) return;
+      autoplay = true;
+      sync();
+    }
+    for (const type of ["pointermove", "pointerdown", "keydown"]) {
+      window.addEventListener(type, enableOnInput, { once: true, passive: true, signal });
     }
     on(reduced, "change", sync);
     on(document, "visibilitychange", sync);

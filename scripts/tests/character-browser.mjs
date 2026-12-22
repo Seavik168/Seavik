@@ -57,6 +57,14 @@ async function verify(mobile) {
     return Math.round((await cdp.send("Runtime.getHeapUsage")).usedSize / 1024);
   }
   await page.goto(url, { waitUntil: "domcontentloaded" });
+  // Software WebGL may start on the poster. Exercise its interaction path.
+  await page.locator(".silk-hero[data-state]").waitFor({ state: "attached" });
+  if ((await canvas.getAttribute("data-state")) === "STATIC") {
+    await page.locator(".shoulder-poster").waitFor({ state: "visible" });
+    assert.deepEqual(loaded, []);
+    if (mobile) await page.touchscreen.tap(8, 8);
+    else await page.mouse.move(8, 8);
+  }
   await state("WEB_HANG");
   await delay(550);
   await shot("hanging");
@@ -177,6 +185,8 @@ try {
   });
   await page.goto(url);
   await page.waitForSelector('.silk-hero[data-state="STATIC"]', { state: "attached" });
+  assert.equal(requests, 0);
+  await page.mouse.move(8, 8);
   assert.equal(requests, 0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.waitForSelector('.silk-hero[data-state="FALLBACK"]', { state: "attached" });
