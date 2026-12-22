@@ -13,6 +13,7 @@ export async function GET(request) {
   return NextResponse.json(data, {
     status: data.contributions.length > 0 ? 200 : 503,
     headers: {
+      "X-Robots-Tag": "noindex",
       "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
     },
   });

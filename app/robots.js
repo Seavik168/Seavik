@@ -5,7 +5,8 @@ export default function robots() {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        // Permit only the default public calendar used to render the homepage.
+        allow: ["/", "/api/github-contributions?year=last$"],
         disallow: ["/api/"],
       },
     ],

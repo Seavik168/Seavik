@@ -93,6 +93,23 @@ export default function Activity() {
   const [refresh, setRefresh] = useState(0);
   const calendar = useMemo(() => buildContributionCalendar(data?.contributions), [data]);
 
+  const panel = useRef(null);
+  const [nearby, setNearby] = useState(false);
+  // Defer the optional API request and 365 calendar cells until near the viewport.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") {
+      setNearby(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setNearby(true);
+    }, { rootMargin: "600px 0px" });
+    observer.observe(panel.current);
+    return () => observer.disconnect();
+  }, []);
+
   const scroller = useRef(null);
   // Show recent contributions first on narrow screens.
   useEffect(() => {
@@ -112,6 +129,7 @@ export default function Activity() {
   }
 
   useEffect(() => {
+    if (!nearby && !refresh && year === "last") return;
     const controller = new AbortController();
     setData(null);
     setFailed(false);
@@ -132,10 +150,10 @@ export default function Activity() {
     }
     load();
     return () => controller.abort();
-  }, [year, refresh]);
+  }, [nearby, year, refresh]);
 
   return (
-    <div className="activity glass-panel">
+    <div className="activity glass-panel" ref={panel}>
       <div className="activity-tools">
         <a href="https://github.com/Seavik168" target="_blank" rel="noreferrer" className="activity-brand" onClick={() => playSoftClick()}>
           <span className="activity-live" aria-hidden="true" />
