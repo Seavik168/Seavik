@@ -179,7 +179,7 @@
   opacity: var(--unfold);
   transform: translate(calc((var(--unfold) - 1) * 25%), calc((1 - var(--unfold)) * 25%));
 }
-#folder-contents { padding-top: 32px; scroll-margin-top: var(--bar); }
+#folder-contents { padding-top: 32px; scroll-margin-top: var(--section-offset); }
 #folder-contents:focus { outline: none; }
 .folder-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
 .folder-heading h3 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; }
@@ -204,6 +204,7 @@
     justify-self: center;
     width: 68%;
   }
+  .work-folder::before { inset-inline: -20%; }
   .folder-circuit { display: none; }
   .compact-circuit { display: block; }
   .folder-label strong { font-size: max(17px, 10cqw); }

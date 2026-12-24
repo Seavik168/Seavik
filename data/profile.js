@@ -231,7 +231,7 @@ export const EDUCATION = [
     fieldOfStudy: "Software Development & Artificial Intelligence",
     period: { start: "Oct 2024", end: "Dec 2028 (expected)" },
     description:
-      "I study software engineering, artificial intelligence, algorithms, and databases. I completed my foundation year (2023–2024) with distinguished academic standing and lead student teams in research and competitions.",
+      "I study software engineering, artificial intelligence, algorithms, and databases. I completed my foundation year (2024–2025) with distinguished academic standing and lead student teams in research and competitions.",
     certificate: { name: "Foundation Year Certificate (PDF)", link: "/certificates/2.pdf" },
     images: [
       "/images/experience/Chill/1.jpeg",

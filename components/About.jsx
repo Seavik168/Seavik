@@ -9,7 +9,6 @@ import { useTheme } from "./ThemeProvider";
 import Activity from "./Activity";
 import CodeWorkbench from "./CodeWorkbench";
 import Organizations from "./Organizations";
-import { IdentityClaudeStage, IdentitySkyPixels } from "./ClaudePixelIcons";
 import ClaudeHeadingCombo from "./ClaudeHeadingCombo";
 import profileMonoLightImg from "../public/images/about/profile-mono-light.jpg";
 import profileMonoDarkImg from "../public/images/about/profile-mono-dark.jpg";
@@ -82,8 +81,6 @@ function Identity({ motionEnabled }) {
 
   return (
     <aside className="identity-card glass-panel" aria-label="Mao Seavik profile card">
-      <IdentitySkyPixels />
-
       <div className="identity-meta">
         <span className="identity-status">Available for work</span>
         <span className="identity-zone">UTC+7</span>
@@ -139,10 +136,6 @@ function Identity({ motionEnabled }) {
       <span className="identity-location">
         <MapPin size={14} aria-hidden="true" /> Phnom Penh, Cambodia
       </span>
-
-      <div className="identity-skyline">
-        <IdentityClaudeStage />
-      </div>
     </aside>
   );
 }

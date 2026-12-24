@@ -16,7 +16,8 @@ A fast, open-source **Software Engineer portfolio template** built with Next.js 
 
 ## Features
 
-- **Procedural Clawd SVG Animations** — Zero-dependency 60fps hero wordmark runner (`lib/clawdRunner.js`), navigation silk swing (`lib/clawdSwing.js`), and interactive 2D pixel engineering scenes with automatic `prefers-reduced-motion` and off-screen pausing.
+- **Bottom navigation** — Four primary actions stay visible alongside More, which opens additional links and sound and theme controls.
+- **Procedural Clawd SVG Animations** — A hero wordmark runner (`lib/clawdRunner.js`) and interactive 2D pixel engineering scenes with automatic `prefers-reduced-motion` and off-screen pausing.
 - **Live GitHub Contributions Graph** — Server-side `/api/github-contributions` route supporting real-time GitHub GraphQL (`GITHUB_TOKEN`) with automatic public HTML & JSON fallbacks.
 - **Interactive Coding Workbench & Project Showcase** — Live tabbed code preview (`components/CodeWorkbench.jsx`), interactive project folders (`/`), and a dedicated **Products & AI Services** page (`/services`).
 - **Tactile Web Audio UI Sounds** — Crisp procedural clicks, toggles, signature audio, and mute control (`lib/sound.js`) with zero external audio files.
@@ -77,7 +78,8 @@ npm start
 | GitHub activity default username | `lib/github.js` (or `GITHUB_USERNAME` env var) |
 | Contact form endpoint | `components/ContactForm.jsx` |
 | Résumé / CV PDF | `public/resume/Mao Seavik_Resume.pdf` |
-| Clawd SVG runner & silk swing | `lib/clawdRunner.js`, `lib/clawdSwing.js`, `components/HeroNameMascot.jsx` |
+| Navigation links and controls | `components/SiteMenu.jsx`, `app/portfolio.css` |
+| Clawd SVG runner | `lib/clawdRunner.js`, `components/HeroNameMascot.jsx` |
 
 ---
 
