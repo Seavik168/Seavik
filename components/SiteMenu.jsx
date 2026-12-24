@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   BriefcaseBusiness,
@@ -60,7 +60,6 @@ export default function SiteMenu({ onBook }) {
   const defaultId = isServices ? "catalog" : "top";
   const [active, setActive] = useState(defaultId);
   const [soundOn, setSoundOn] = useState(true);
-  const lockUntilRef = useRef(0);
 
   useEffect(() => {
     setSoundOn(isSoundEnabled());
@@ -79,7 +78,6 @@ export default function SiteMenu({ onBook }) {
       .reverse();
 
     function updateActive() {
-      if (performance.now() < lockUntilRef.current) return;
       const y = window.scrollY;
       if (y < 64) {
         setActive(defaultId);
@@ -94,29 +92,14 @@ export default function SiteMenu({ onBook }) {
       setActive(current ? aliasMap.get(current.id) || defaultId : defaultId);
     }
 
-    function releaseLock() {
-      lockUntilRef.current = 0;
-    }
-
     updateActive();
     window.addEventListener("scroll", updateActive, { passive: true });
     window.addEventListener("resize", updateActive);
-    window.addEventListener("wheel", releaseLock, { passive: true });
-    window.addEventListener("touchstart", releaseLock, { passive: true });
     return () => {
       window.removeEventListener("scroll", updateActive);
       window.removeEventListener("resize", updateActive);
-      window.removeEventListener("wheel", releaseLock);
-      window.removeEventListener("touchstart", releaseLock);
     };
   }, [defaultId, tabs]);
-
-  function selectTab(id) {
-    setActive(id);
-    lockUntilRef.current = performance.now() + 700;
-    if (id === "top") playHomeSound();
-    else playSoftClick();
-  }
 
   function toggleSound() {
     const next = !soundOn;
@@ -187,7 +170,9 @@ export default function SiteMenu({ onBook }) {
                   className="app-dock-tab"
                   aria-current={isCurrent ? "location" : undefined}
                   data-active={isCurrent ? "true" : "false"}
-                  onClick={() => selectTab(tab.id)}
+                  onClick={() =>
+                    tab.id === "top" ? playHomeSound() : playSoftClick()
+                  }
                 >
                   <Icon
                     size={19}
