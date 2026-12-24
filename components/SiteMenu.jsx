@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   BriefcaseBusiness,
@@ -15,7 +15,6 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import mark from "../lib/seavik-mark.json";
 import ThemeToggle from "./ThemeToggle";
 import { SERVICES } from "../data/services";
 import {
@@ -55,21 +54,13 @@ const servicesSummary = SERVICES.map(
   (s) => `${s.shortName || s.name} · From $${s.startingPrice}`
 ).join(" · ");
 
-function BrandMark() {
-  return (
-    <svg viewBox={mark.viewBox} fill="currentColor" aria-hidden="true">
-      <path d={mark.s} />
-      <path d={mark.k} />
-    </svg>
-  );
-}
-
 export default function SiteMenu({ onBook }) {
   const isServices = Boolean(onBook);
   const tabs = isServices ? serviceTabs : portfolioTabs;
   const defaultId = isServices ? "catalog" : "top";
   const [active, setActive] = useState(defaultId);
   const [soundOn, setSoundOn] = useState(true);
+  const lockUntilRef = useRef(0);
 
   useEffect(() => {
     setSoundOn(isSoundEnabled());
@@ -88,6 +79,7 @@ export default function SiteMenu({ onBook }) {
       .reverse();
 
     function updateActive() {
+      if (performance.now() < lockUntilRef.current) return;
       const y = window.scrollY;
       if (y < 64) {
         setActive(defaultId);
@@ -102,14 +94,29 @@ export default function SiteMenu({ onBook }) {
       setActive(current ? aliasMap.get(current.id) || defaultId : defaultId);
     }
 
+    function releaseLock() {
+      lockUntilRef.current = 0;
+    }
+
     updateActive();
     window.addEventListener("scroll", updateActive, { passive: true });
     window.addEventListener("resize", updateActive);
+    window.addEventListener("wheel", releaseLock, { passive: true });
+    window.addEventListener("touchstart", releaseLock, { passive: true });
     return () => {
       window.removeEventListener("scroll", updateActive);
       window.removeEventListener("resize", updateActive);
+      window.removeEventListener("wheel", releaseLock);
+      window.removeEventListener("touchstart", releaseLock);
     };
   }, [defaultId, tabs]);
+
+  function selectTab(id) {
+    setActive(id);
+    lockUntilRef.current = performance.now() + 700;
+    if (id === "top") playHomeSound();
+    else playSoftClick();
+  }
 
   function toggleSound() {
     const next = !soundOn;
@@ -125,48 +132,24 @@ export default function SiteMenu({ onBook }) {
 
   return (
     <>
-      {/* Minimal airy top bar: SK. mark + 1-click Sound & Theme controls */}
-      <div className="app-topbar">
-        <div className="wrap app-topbar-inner">
-          {isServices ? (
-            <Link
-              href="/"
-              className="brand app-brand"
-              aria-label="Mao Seavik — Back to portfolio"
-              onClick={() => playHomeSound()}
-            >
-              <BrandMark />
-            </Link>
+      {/* Compact 1-click Sound & Theme floating capsule */}
+      <div className="app-utilities glass-overlay" role="group" aria-label="Preferences">
+        <button
+          type="button"
+          className="app-util-btn"
+          onClick={toggleSound}
+          title={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
+          aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
+          aria-pressed={soundOn}
+        >
+          {soundOn ? (
+            <Volume2 size={16} strokeWidth={1.9} aria-hidden="true" />
           ) : (
-            <a
-              href="#top"
-              className="brand app-brand"
-              aria-label="Mao Seavik — Home"
-              onClick={() => playHomeSound()}
-            >
-              <BrandMark />
-            </a>
+            <VolumeX size={16} strokeWidth={1.9} aria-hidden="true" />
           )}
-
-          <div className="app-utilities glass-overlay" role="group" aria-label="Preferences">
-            <button
-              type="button"
-              className="app-util-btn"
-              onClick={toggleSound}
-              title={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-              aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-              aria-pressed={soundOn}
-            >
-              {soundOn ? (
-                <Volume2 size={16} strokeWidth={1.9} aria-hidden="true" />
-              ) : (
-                <VolumeX size={16} strokeWidth={1.9} aria-hidden="true" />
-              )}
-            </button>
-            <span className="app-util-sep" aria-hidden="true" />
-            <ThemeToggle className="app-util-btn app-util-theme" />
-          </div>
-        </div>
+        </button>
+        <span className="app-util-sep" aria-hidden="true" />
+        <ThemeToggle className="app-util-btn app-util-theme" />
       </div>
 
       {/* Native mobile-app floating bottom dock + standalone primary action pill */}
@@ -204,9 +187,7 @@ export default function SiteMenu({ onBook }) {
                   className="app-dock-tab"
                   aria-current={isCurrent ? "location" : undefined}
                   data-active={isCurrent ? "true" : "false"}
-                  onClick={() =>
-                    tab.id === "top" ? playHomeSound() : playSoftClick()
-                  }
+                  onClick={() => selectTab(tab.id)}
                 >
                   <Icon
                     size={19}

@@ -15,6 +15,8 @@
 
 /* Shared Studio Buttons */
 .svc-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -28,11 +30,11 @@
   cursor: pointer;
   text-decoration: none;
   border: 1px solid transparent;
-  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .svc-btn:active {
-  transform: scale(0.97);
+  transform: scale(0.965);
 }
 
 .svc-btn.primary {
@@ -42,8 +44,9 @@
 
 .svc-btn.primary:hover {
   color: #ffffff;
-  filter: brightness(1.08);
+  filter: brightness(1.06);
   transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px rgba(32, 79, 245, 0.45);
 }
 
 .svc-btn.ink {
@@ -64,7 +67,7 @@
 }
 
 .svc-btn.secondary:hover {
-  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 26%, transparent);
   color: var(--ink);
   transform: translateY(-1px);
 }
@@ -72,7 +75,7 @@
 /* Main Workspace */
 .svc-main {
   flex: 1;
-  padding-block: clamp(18px, 2.5vw, 36px) clamp(60px, 6vw, 92px);
+  padding-block: max(clamp(56px, 5vw, 72px), calc(54px + env(safe-area-inset-top))) clamp(60px, 6vw, 92px);
 }
 
 /* Asymmetric 2-Column Executive Hero */
@@ -355,8 +358,7 @@
 }
 
 .svc-card:hover {
-  border-color: color-mix(in srgb, var(--ink) 24%, var(--edge));
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--ink) 22%, var(--edge));
 }
 
 .svc-card.is-featured {
@@ -589,6 +591,8 @@
 }
 
 .svc-addon-chip {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -602,7 +606,11 @@
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  transition: border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svc-addon-chip:active {
+  transform: scale(0.98);
 }
 
 .svc-addon-chip:hover {
@@ -626,12 +634,14 @@
   display: grid;
   place-items: center;
   flex: none;
+  transition: background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .svc-addon-chip.is-selected .svc-chip-icon {
   border-color: var(--blue);
   background: var(--blue);
   color: #ffffff;
+  transform: scale(1.04);
 }
 
 .svc-chip-label {
@@ -1351,6 +1361,8 @@
 }
 
 .order-pill {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1364,7 +1376,11 @@
   font-weight: 550;
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  transition: border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.order-pill:active {
+  transform: scale(0.975);
 }
 
 .order-pill:hover {
@@ -1383,6 +1399,8 @@
 }
 
 .order-addon {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 10px;

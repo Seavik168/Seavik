@@ -2,6 +2,7 @@ import "./globals.css";
 import "./glass.css";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "../components/ThemeProvider";
+import SmoothClickEffect from "../components/SmoothClickEffect";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -173,6 +174,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className="font-sans antialiased">
         <ThemeProvider>
+          <SmoothClickEffect />
           {children}
         </ThemeProvider>
       </body>

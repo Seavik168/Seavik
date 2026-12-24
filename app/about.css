@@ -977,7 +977,7 @@
 [data-motion="on"] .activity.arrive .calendar > div { animation: week-in 0.45s calc(var(--week) * 14ms) var(--glide) backwards; }
 [data-motion="on"] .activity .loading-calendar { animation: chart-loading 1.6s linear infinite; }
 [data-motion="on"] .activity-tools [aria-busy="true"] svg { animation: chart-refresh 1s linear infinite; }
-[data-motion="on"] .calendar button:hover { transform: scale(1.12); z-index: 1; }
+[data-motion="on"] .calendar button:hover { transform: scale(1.06); z-index: 1; }
 [data-motion="on"] .bio.arrive:not(.in-view) .identity-card svg * { animation-play-state: paused; }
 
 @keyframes skyline-in { from { clip-path: inset(0 0 100% round 22px); } to { clip-path: inset(0 round 22px); } }

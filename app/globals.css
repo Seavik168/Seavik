@@ -142,45 +142,56 @@ body {
   animation: cd-popover-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Sun <-> Crescent Moon Eclipse Theme Toggle Animations */
+/* Silky liquid-glass click press wave (clean, soft, zero neon flash) */
+@keyframes smooth-click-wave {
+  0% {
+    opacity: 0.42;
+    transform: scale(0.08);
+  }
+  55% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.smooth-click-wave {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle, rgba(32, 79, 245, 0.22) 0%, rgba(32, 79, 245, 0.08) 55%, transparent 72%);
+  animation: smooth-click-wave 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dark .smooth-click-wave {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 55%, transparent 72%);
+}
+
+.contact-profiles a,
+.contact-address button {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Smooth, graceful Sun <-> Moon theme icon morph (zero overshoot bounce) */
 @keyframes cd-theme-sun-enter {
   0% {
-    opacity: 0.45;
-    transform: rotate(-75deg) scale(0.62);
-  }
-  65% {
-    opacity: 1;
-    transform: rotate(10deg) scale(1.08);
+    opacity: 0;
+    transform: rotate(-42deg) scale(0.76);
   }
   100% {
     opacity: 1;
     transform: rotate(0deg) scale(1);
-  }
-}
-
-@keyframes cd-theme-rays-bloom {
-  0% {
-    opacity: 0;
-    transform: scale(0.45) rotate(-35deg);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.12) rotate(6deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
   }
 }
 
 @keyframes cd-theme-moon-enter {
   0% {
-    opacity: 0.45;
-    transform: rotate(50deg) scale(0.68);
-  }
-  65% {
-    opacity: 1;
-    transform: rotate(-8deg) scale(1.07);
+    opacity: 0;
+    transform: rotate(42deg) scale(0.76);
   }
   100% {
     opacity: 1;
@@ -188,77 +199,15 @@ body {
   }
 }
 
-@keyframes cd-theme-star-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0) rotate(-45deg);
-  }
-  65% {
-    opacity: 1;
-    transform: scale(1.25) rotate(8deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-@keyframes cd-theme-star-twinkle {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.42;
-    transform: scale(0.72);
-  }
-}
-
-@keyframes cd-theme-ripple {
-  0% {
-    opacity: 0.55;
-    transform: scale(0.5);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.65);
-  }
-}
-
 .animate-theme-sun-enter {
-  animation: cd-theme-sun-enter 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-.animate-theme-rays-bloom {
-  animation: cd-theme-rays-bloom 540ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: cd-theme-sun-enter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-theme-moon-enter {
-  animation: cd-theme-moon-enter 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: cd-theme-moon-enter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-theme-star-pop-1 {
-  animation: cd-theme-star-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 110ms both;
-}
-
-.animate-theme-star-pop-2 {
-  animation: cd-theme-star-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 190ms both;
-}
-
-.animate-theme-ripple {
-  animation: cd-theme-ripple 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.group\/theme:hover .theme-star-twinkle-1 {
-  animation: cd-theme-star-twinkle 1.4s ease-in-out infinite;
-}
-
-.group\/theme:hover .theme-star-twinkle-2 {
-  animation: cd-theme-star-twinkle 1.4s ease-in-out 0.35s infinite;
-}
-
-/* Circular Theme View Transition Wipe */
+/* Silky Smooth Circular Theme Transition Sweep */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -283,7 +232,7 @@ body {
 }
 
 .vt-wipe-active::view-transition-new(root) {
-  animation: vt-circle-wipe 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: vt-circle-wipe 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .vt-disable-anim,
