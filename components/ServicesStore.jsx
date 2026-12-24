@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -19,12 +19,10 @@ import {
   Plus,
   Send,
   SlidersHorizontal,
-  Volume2,
-  VolumeX,
   X,
 } from "lucide-react";
 import mark from "../lib/seavik-mark.json";
-import ThemeToggle from "./ThemeToggle";
+import SiteMenu from "./SiteMenu";
 import EngineeringBackdrop from "./EngineeringBackdrop";
 import ClaudeHeadingCombo from "./ClaudeHeadingCombo";
 import { Riverside } from "./ContactArt";
@@ -39,7 +37,6 @@ import {
   SERVICES,
 } from "../data/services";
 import {
-  isSoundEnabled,
   playCollapseSound,
   playConfirmation,
   playExpandSound,
@@ -47,7 +44,6 @@ import {
   playPreviewSound,
   playSoftClick,
   playTickClick,
-  setSoundEnabled,
 } from "../lib/sound";
 
 const FORM_URL =
@@ -614,21 +610,9 @@ export default function ServicesStore() {
   const motion = usePortfolioMotion(containerRef);
   const [activeOrder, setActiveOrder] = useState(null);
   const [cardAddons, setCardAddons] = useState({});
-  const [soundOn, setSoundOn] = useState(true);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const motionActive = motion.enabled;
-
-  useEffect(() => {
-    setSoundOn(isSoundEnabled());
-  }, []);
-
-  function toggleSound() {
-    const next = !soundOn;
-    setSoundEnabled(next);
-    setSoundOn(next);
-    if (next) playSoftClick();
-  }
 
   function toggleCardAddon(serviceId, addonId) {
     playTickClick();
@@ -669,57 +653,7 @@ export default function ServicesStore() {
         Skip to services
       </a>
 
-      {/* Minimal Executive Utility Bar — pixel-matched to Portfolio .site-bar */}
-      <header className="svc-bar">
-        <div className="wrap svc-bar-inner">
-          <div className="svc-bar-left">
-            <Link
-              href="/"
-              className="brand"
-              aria-label="Mao Seavik, back to portfolio home"
-              onClick={() => playHomeSound()}
-            >
-              <Monogram />
-            </Link>
-            <span className="svc-bar-sep" aria-hidden="true" />
-            <Link
-              href="/"
-              className="svc-back-link"
-              aria-label="Back to portfolio"
-              onClick={() => playSoftClick()}
-            >
-              <ArrowLeft size={15} aria-hidden="true" />
-              <span className="svc-back-full" aria-hidden="true">Back to portfolio</span>
-              <span className="svc-back-short" aria-hidden="true">Back</span>
-            </Link>
-          </div>
-
-          <div className="svc-bar-actions">
-            <button
-              type="button"
-              className="icon-control"
-              onClick={toggleSound}
-              data-muted={!soundOn}
-              title={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-              aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-              aria-pressed={soundOn}
-            >
-              {soundOn ? <Volume2 size={17} /> : <VolumeX size={17} />}
-            </button>
-            <ThemeToggle className="icon-control" />
-            <button
-              type="button"
-              className="action ink svc-bar-cta"
-              aria-label="Book a project"
-              onClick={() => openOrder("website-ai")}
-            >
-              <span className="svc-cta-full" aria-hidden="true">Book a project</span>
-              <span className="svc-cta-short" aria-hidden="true">Order</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </header>
+      <SiteMenu onBook={() => openOrder("website-ai")} />
 
       <main className="wrap svc-main">
         {/* Asymmetric Two-Column Executive Hero */}
@@ -938,7 +872,7 @@ export default function ServicesStore() {
         </section>
 
         {/* Side-by-Side Comparison Matrix */}
-        <section className="svc-section" aria-labelledby="compare-title">
+        <section id="compare" className="svc-section" aria-labelledby="compare-title">
           <div className="svc-section-head">
             <span className="svc-kicker">02 / SPECIFICATION</span>
             <h2 id="compare-title">Compare packages</h2>
@@ -980,7 +914,7 @@ export default function ServicesStore() {
         </section>
 
         {/* Engineering Delivery Process */}
-        <section className="svc-section" aria-labelledby="process-title">
+        <section id="process" className="svc-section" aria-labelledby="process-title">
           <div className="svc-section-head">
             <span className="svc-kicker">03 / WORKFLOW</span>
             <h2 id="process-title">How we build together</h2>
@@ -998,7 +932,7 @@ export default function ServicesStore() {
         </section>
 
         {/* FAQ */}
-        <section className="svc-section" aria-labelledby="faq-title">
+        <section id="faq" className="svc-section" aria-labelledby="faq-title">
           <div className="svc-section-head">
             <span className="svc-kicker">04 / FAQ</span>
             <h2 id="faq-title">Frequently asked questions</h2>

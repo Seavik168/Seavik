@@ -1,4 +1,4 @@
-.portfolio .organizations { scroll-margin-top: calc(var(--bar) + 32px); }
+.portfolio .organizations { scroll-margin-top: calc(var(--section-offset) + 32px); }
 .organizations { margin-top: 44px; }
 .org-heading, .org-controls { display: flex; align-items: center; gap: 18px; }
 .org-heading { justify-content: space-between; margin-bottom: 20px; }

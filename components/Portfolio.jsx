@@ -2,22 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowDown, ArrowUp, ArrowUpRight, Award, BriefcaseBusiness, Check, ChevronDown,
-  Clock3, CodeXml, Copy, Download, FolderOpen, Github, GraduationCap, Home,
-  Linkedin, Mail, MapPin, UserRound, Volume2, VolumeX,
+  ArrowDown, ArrowUp, ArrowUpRight, Check, ChevronDown, Clock3, Copy,
+  Download, Github, Linkedin, Mail, MapPin,
 } from "lucide-react";
-import { mountClawdSwing } from "../lib/clawdSwing";
 import mark from "../lib/seavik-mark.json";
-import ThemeToggle from "./ThemeToggle";
+import SiteMenu from "./SiteMenu";
 import {
-  isSoundEnabled,
   playCollapseSound,
   playExpandSound,
   playHomeSound,
   playPreviewSound,
   playSoftClick,
   playTickClick,
-  setSoundEnabled,
 } from "../lib/sound";
 import { EDUCATION, EXPERIENCE, STACK_CATEGORIES, WHAT_I_CAN_DO } from "../data/profile";
 import CertificateGrid from "./CertificateGrid";
@@ -28,181 +24,20 @@ import HeroPortrait from "./HeroPortrait";
 import HeroNameMascot from "./HeroNameMascot";
 import usePortfolioMotion from "./usePortfolioMotion";
 import ContactForm from "./ContactForm";
-import { AirMail, Riverside } from "./ContactArt";
-import ClaudeHeadingCombo from "./ClaudeHeadingCombo";
+import { Riverside } from "./ContactArt";
 import EngineeringBackdrop from "./EngineeringBackdrop";
-import ServicesFloatingDock from "./ServicesFloatingDock";
 
 const resume = "/resume/Mao%20Seavik_Resume.pdf";
 const email = "MaoSeavik@gmail.com";
 const github = "https://github.com/Seavik168";
 const linkedin = "https://www.linkedin.com/in/mao-seavik";
 const huggingFace = "https://huggingface.co/Maoseavik";
-const sections = [
-  ["hero", "Home", Home],
-  ["work", "Projects", FolderOpen],
-  ["about", "About", UserRound],
-  ["trainings", "Experience", BriefcaseBusiness],
-  ["what-i-can-do", "Skills", CodeXml],
-  ["education", "Education", GraduationCap],
-  ["awards", "Certificates", Award],
-];
 
 function Monogram() {
   return (
     <svg viewBox={mark.viewBox} fill="currentColor" aria-hidden="true">
       <path d={mark.s} /><path d={mark.k} />
     </svg>
-  );
-}
-
-function Navigation({ playing }) {
-  const [active, setActive] = useState("hero");
-  const [open, setOpen] = useState(false);
-  const menuButton = useRef(null);
-  const [soundOn, setSoundOn] = useState(true);
-  const silk = useRef(null);
-  const swing = useRef(null);
-  const header = useRef(null);
-  const activeIndex = sections.findIndex(([id]) => id === active);
-
-  useEffect(() => {
-    setSoundOn(isSoundEnabled());
-  }, []);
-
-  function toggleSound() {
-    const next = !soundOn;
-    setSoundEnabled(next);
-    setSoundOn(next);
-    if (next) playSoftClick();
-  }
-
-  useEffect(() => {
-    swing.current = mountClawdSwing(header.current, silk.current);
-    const targets = [...sections.map(([id]) => id), "contact"].map(id => document.getElementById(id)).filter(Boolean);
-    let revealTimer;
-    function update() {
-      const barHeight = header.current.offsetHeight;
-      let current = "hero";
-      let atHeading = false;
-      for (const section of targets) {
-        const offset = section.getBoundingClientRect().top - barHeight;
-        if (offset > 50) break;
-        current = section.id;
-        atHeading = Math.abs(offset) <= 18;
-      }
-      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      setActive(atEnd ? "contact" : current);
-      // Passing a heading during a scroll shouldn't make Clawd peek out.
-      clearTimeout(revealTimer);
-      if (atHeading) {
-        revealTimer = setTimeout(() => swing.current.setAtHeading(true), 100);
-      } else {
-        swing.current.setAtHeading(false);
-      }
-    }
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      clearTimeout(revealTimer);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      swing.current.destroy();
-    };
-  }, []);
-
-  useEffect(() => {
-    swing.current.setPlaying(playing);
-  }, [playing]);
-
-  useEffect(() => {
-    swing.current.setMenuOpen(open);
-    if (!open) return;
-
-    const compact = window.matchMedia("(max-width: 900px)");
-    function closeOutside(event) {
-      if (!header.current.contains(event.target)) setOpen(false);
-    }
-    function closeOnEscape(event) {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      menuButton.current.focus({ preventScroll: true });
-    }
-    function resetMenu() {
-      setOpen(false);
-    }
-    document.addEventListener("pointerdown", closeOutside);
-    document.addEventListener("focusin", closeOutside);
-    document.addEventListener("keydown", closeOnEscape);
-    compact.addEventListener("change", resetMenu);
-    return () => {
-      document.removeEventListener("pointerdown", closeOutside);
-      document.removeEventListener("focusin", closeOutside);
-      document.removeEventListener("keydown", closeOnEscape);
-      compact.removeEventListener("change", resetMenu);
-    };
-  }, [open]);
-
-  function followLink() {
-    playSoftClick();
-    setOpen(false);
-  }
-
-  return (
-    <header className="site-bar" ref={header}>
-      <svg ref={silk} className="clawd-silk" aria-hidden="true" />
-      <div className="wrap bar-inner">
-        <a href="#top" className="brand" aria-label="Mao Seavik, home" onClick={() => {
-          playHomeSound();
-          setOpen(false);
-        }}>
-          <Monogram />
-        </a>
-        <button type="button" className="menu-toggle" ref={menuButton}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open} aria-controls="site-menu"
-          onClick={() => {
-            if (open) playCollapseSound();
-            else playExpandSound();
-            setOpen(!open);
-          }}>
-          <span aria-hidden="true" />
-        </button>
-        <div className="bar-panel" id="site-menu" data-open={open}>
-          <span className="menu-title">Navigation</span>
-          <nav id="site-links" aria-label="Main"
-            style={{ "--active-index": activeIndex < 0 ? sections.length - 1 : activeIndex }}>
-            {sections.map(([id, label, Icon]) => (
-              <a key={id} href={id === "hero" ? "#top" : "#" + id}
-                aria-label={label} aria-current={id === active ? "location" : undefined}
-                onClick={followLink}>
-                <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-                <span>{label}</span>
-              </a>
-            ))}
-          </nav>
-          <div className="bar-actions">
-            <button
-              type="button"
-              className="icon-control"
-              onClick={toggleSound}
-              data-muted={!soundOn}
-              title={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-              aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-              aria-pressed={soundOn}
-            >
-              {soundOn ? <Volume2 size={17} /> : <VolumeX size={17} />}
-            </button>
-            <ThemeToggle className="icon-control" />
-            <a className="action ink" href="#contact" aria-label="Get in touch"
-              aria-current={active === "contact" ? "location" : undefined} onClick={followLink}>
-              <span>Get in touch</span> <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </header>
   );
 }
 
@@ -369,7 +204,7 @@ function Certificates({ preview }) {
   );
 }
 
-function Contact({ motionEnabled }) {
+function Contact() {
   const [copyStatus, setCopyStatus] = useState("");
   const timer = useRef(null);
 
@@ -390,17 +225,11 @@ function Contact({ motionEnabled }) {
   return (
     <section id="contact" className="block-section contact" aria-labelledby="contact-title">
       <div className="contact-intro">
-        <AirMail />
         <div className="contact-eyebrow">
           <span className="contact-dot" aria-hidden="true" />
           <span>Open to software engineering roles</span>
         </div>
-        <ClaudeHeadingCombo
-          id="contact-title"
-          text="Get in touch."
-          variant="courier"
-          enabled={motionEnabled}
-        />
+        <h2 id="contact-title">Get in touch<span aria-hidden="true">.</span></h2>
         <p>Available for full-stack development, backend APIs, and applied AI collaborations. Send a note or reach out directly.</p>
         <div className="contact-address glass-panel">
           <a href={"mailto:" + email} onClick={() => playTickClick()}><Mail size={19} /> {email}</a>
@@ -452,7 +281,7 @@ export default function Portfolio() {
     <div className="portfolio" id="top" ref={container} data-motion={motion.enabled ? "on" : "off"}>
       <EngineeringBackdrop motionEnabled={motion.enabled} />
       <a href="#work" className="skip-link">Skip to projects</a>
-      <Navigation playing={motion.enabled && !paused && !media} />
+      <SiteMenu />
       <main className="wrap">
         <Hero enabled={motion.enabled} suspended={!!media} paused={paused} onToggle={() => setPaused(value => !value)} />
         <SelectedProjects preview={setMedia} motionEnabled={motion.enabled} />
@@ -461,10 +290,9 @@ export default function Portfolio() {
         <Skills />
         <Timeline education preview={setMedia} />
         <Certificates preview={setMedia} />
-        <Contact motionEnabled={motion.enabled} />
+        <Contact />
       </main>
       <Footer />
-      <ServicesFloatingDock />
       {media && <MediaModal isOpen media={media} onClose={() => setMedia(null)} />}
     </div>
   );

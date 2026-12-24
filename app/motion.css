@@ -16,7 +16,6 @@
 [data-motion="on"] .socials { animation-delay: .4s; }
 [data-motion="on"] .available::before { animation: online 2.6s ease-out infinite; }
 [data-motion="on"] .intro .primary svg { animation: arrow-cue 3.6s 1s ease-in-out infinite; }
-[data-motion="on"] .site-bar .brand:hover::after { animation: dot-land .55s var(--glide); }
 
 @keyframes word-in {
   from { transform: translateY(110%); opacity: 0; }
@@ -70,7 +69,6 @@
   [data-motion="on"] .stack a img { transition: transform .4s var(--lift); }
   [data-motion="on"] .stack a:hover img { transform: translateY(-3px) rotate(-10deg) scale(1.14); }
 }
-html:has(.portfolio[data-motion="off"]) { scroll-behavior: auto; }
 .portfolio[data-motion="off"] *,
 .portfolio[data-motion="off"] *::before,
 .portfolio[data-motion="off"] *::after { animation: none !important; transition: none !important; }

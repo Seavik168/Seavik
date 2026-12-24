@@ -13,116 +13,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Minimal Executive Utility Top Bar — exact height, glass & control dimensions as .site-bar */
-.svc-bar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: color-mix(in srgb, var(--glass-solid) 71%, transparent);
-  border-bottom: 1px solid var(--edge);
-  box-shadow: inset 0 -1px var(--glass-light), 0 4px 24px #11245508;
-  -webkit-backdrop-filter: blur(26px) saturate(155%);
-  backdrop-filter: blur(26px) saturate(155%);
-}
-
-.svc-bar-inner {
-  height: var(--bar);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.svc-bar-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.svc-bar-sep {
-  width: 1px;
-  height: 20px;
-  background: var(--edge);
-}
-
-.svc-back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 550;
-  color: var(--copy);
-  text-decoration: none;
-  transition: color 0.16s ease, background-color 0.16s ease;
-}
-
-.svc-back-link:hover {
-  color: var(--ink);
-  background: var(--soft);
-}
-
-.svc-back-short,
-.svc-cta-short {
-  display: none;
-}
-
-.svc-bar-actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-}
-
-.svc-bar .icon-control {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  color: var(--copy);
-  background: transparent;
-  cursor: pointer;
-  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.svc-bar .icon-control:hover {
-  color: var(--ink);
-  background: var(--soft);
-  border-color: var(--edge);
-}
-
-.svc-bar .icon-control:active {
-  transform: scale(0.92);
-}
-
-.svc-bar .icon-control[data-muted="true"] {
-  opacity: 0.56;
-}
-
-.svc-bar .action.ink.svc-bar-cta {
-  margin-left: 6px;
-  cursor: pointer;
-  border: 0;
-}
-
-.svc-bar .action.ink.svc-bar-cta:hover {
-  color: var(--background);
-}
-
-.svc-bar .action.ink.svc-bar-cta svg {
-  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.45);
-}
-
-.svc-bar .action.ink.svc-bar-cta:is(:hover, :focus-visible) svg {
-  transform: translate(2px, -2px);
-}
-
 /* Shared Studio Buttons */
 .svc-btn {
   display: inline-flex;
@@ -182,7 +72,7 @@
 /* Main Workspace */
 .svc-main {
   flex: 1;
-  padding-block: clamp(44px, 5vw, 72px) clamp(60px, 6vw, 92px);
+  padding-block: clamp(18px, 2.5vw, 36px) clamp(60px, 6vw, 92px);
 }
 
 /* Asymmetric 2-Column Executive Hero */
@@ -1335,7 +1225,7 @@
 }
 
 .svc-footer-inner {
-  padding-block: 22px calc(24px + env(safe-area-inset-bottom));
+  padding-block: 22px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1910,7 +1800,7 @@
 /* Responsive Breakpoints — Executive Scaling Across Tablet, Mobile & Compact Phones */
 @media (max-width: 960px) {
   .svc-main {
-    padding-block: clamp(32px, 4.5vw, 52px) clamp(48px, 6vw, 72px);
+    padding-bottom: clamp(48px, 6vw, 72px);
   }
   .svc-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -1926,18 +1816,6 @@
 }
 
 @media (max-width: 780px) {
-  .svc-cta-full {
-    display: none;
-  }
-  .svc-cta-short {
-    display: inline;
-  }
-  .svc-bar .action.ink.svc-bar-cta {
-    min-height: 38px;
-    padding-inline: 13px;
-    gap: 6px;
-    font-size: 13px;
-  }
   .svc-addon-chip {
     min-height: 44px;
     padding: 10px 12px;
@@ -1968,24 +1846,7 @@
 
 @media (max-width: 580px) {
   .svc-main {
-    padding-block: 26px 44px;
-  }
-  .svc-bar-inner {
-    gap: 8px;
-  }
-  .svc-bar-left {
-    gap: 10px;
-  }
-  .svc-back-full {
-    display: none;
-  }
-  .svc-back-short {
-    display: inline;
-  }
-  .svc-back-link {
-    padding: 0 9px;
-    gap: 5px;
-    font-size: 13px;
+    padding-bottom: 44px;
   }
   .svc-eyebrow {
     padding: 5px 11px;
@@ -2159,7 +2020,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
-    padding-block: 20px calc(22px + env(safe-area-inset-bottom));
+    padding-block: 20px 22px;
   }
   .svc-footer-links {
     flex-wrap: wrap;
@@ -2226,15 +2087,6 @@
 }
 
 @media (max-width: 390px) {
-  .svc-bar-sep,
-  .svc-back-short {
-    display: none;
-  }
-  .svc-back-link {
-    width: 36px;
-    padding: 0;
-    justify-content: center;
-  }
   .svc-hero-actions {
     flex-direction: column;
   }

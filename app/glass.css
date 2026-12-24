@@ -49,7 +49,7 @@
   backdrop-filter: var(--glass-filter);
 }
 
-.portfolio .site-bar, .studio-archive > header {
+.studio-archive > header {
   background: color-mix(in srgb, var(--glass-solid) 71%, transparent);
   border-bottom: 1px solid var(--glass-edge);
   box-shadow: inset 0 -1px var(--glass-light), 0 4px 24px #11245508;
@@ -59,7 +59,7 @@
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root, .dark { --glass-tint: var(--glass-solid); }
-  .portfolio .site-bar, .studio-archive > header { background: var(--glass-solid); }
+  .studio-archive > header { background: var(--glass-solid); }
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -68,7 +68,7 @@
     --glass-solid: var(--background);
     --glass-filter: none;
   }
-  .portfolio .site-bar, .studio-archive > header {
+  .studio-archive > header {
     background: var(--background);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

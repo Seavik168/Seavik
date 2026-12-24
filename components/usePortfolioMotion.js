@@ -28,9 +28,9 @@ export default function usePortfolioMotion(container) {
     const root = container.current;
     if (!enabled || !root) return;
 
-    const loopSelector = ".hero-portrait, .bio, .contact-intro, .riverside, .organizations, .work-folders";
+    const loopSelector = ".hero-portrait, .bio, .riverside, .organizations, .work-folders";
     const allSelector =
-      `${loopSelector}, .block-section .section-title, .code-workbench, .activity, .timeline-row, .stack > div, .certificate, .message-form, .footer-inner`;
+      `${loopSelector}, .block-section .section-title, .code-workbench, .activity, .timeline-row, .stack > div, .certificate, .contact-intro, .message-form, .footer-inner`;
 
     const elements = Array.from(root.querySelectorAll(allSelector));
 

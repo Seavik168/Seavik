@@ -4,7 +4,7 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { useTheme } from "./ThemeProvider";
 import { playSoftClick } from "../lib/sound";
 
-export default function ThemeToggle({ className = "", style }) {
+export default function ThemeToggle({ className = "", style, showLabel = false }) {
   const { dark, toggleTheme } = useTheme();
   const btnRef = useRef(null);
   const rawId = useId();
@@ -44,7 +44,8 @@ export default function ThemeToggle({ className = "", style }) {
       ref={btnRef}
       type="button"
       onClick={triggerToggle}
-      aria-label="Toggle mode (D)"
+      aria-label={showLabel ? undefined : "Toggle mode (D)"}
+      aria-keyshortcuts="D"
       title={dark ? "Switch to Light Mode (D)" : "Switch to Dark Mode (D)"}
       style={style}
       className={`group/theme relative inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg text-zinc-700 transition-all duration-200 hover:bg-amber-500/10 hover:text-amber-600 active:scale-90 focus:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 sm:h-7 sm:w-7 dark:text-zinc-300 dark:hover:bg-indigo-400/15 dark:hover:text-indigo-200 ${className}`}
@@ -154,6 +155,7 @@ export default function ThemeToggle({ className = "", style }) {
           />
         </svg>
       </span>
+      {showLabel && (dark ? "Dark mode" : "Light mode")}
     </button>
   );
 }

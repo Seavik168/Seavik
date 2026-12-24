@@ -6,7 +6,7 @@
   align-items: center;
 }
 
-/* Signed profile card — pure black Software Engineer glass + Claude AI studio floor */
+/* Signed profile card */
 .identity-card {
   --stone: #f1f1f4;
   position: relative;
@@ -18,7 +18,7 @@
   background-image:
     radial-gradient(ellipse at 50% 18%, rgba(217, 119, 87, 0.08), transparent 54%),
     linear-gradient(transparent 68%, var(--stone)), var(--glass-sheen);
-  padding: 16px 16px 0;
+  padding: 16px 16px 28px;
 }
 
 .dark .identity-card {
@@ -60,11 +60,6 @@
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--copy);
-}
-
-.identity-skyline {
-  width: calc(100% + 32px);
-  margin: 14px -16px 0;
 }
 
 /* Portrait */
@@ -850,7 +845,7 @@
   .bio-copy p { font-size: 15px; margin-top: 12px; line-height: 1.58; }
   .bio-pillars { margin-block: 18px; gap: 10px; padding-block: 14px; }
   .bio-pillars strong { font-size: 13px; }
-  .identity-card { padding: 12px 10px 0; }
+  .identity-card { padding: 12px 10px 22px; }
   .identity-meta { font-size: 11px; padding-inline: 2px; }
   .portrait-frame { width: 114px; }
 }
@@ -950,7 +945,7 @@
   .activity { padding: 14px; }
 }
 
-/* Motion choreography — portrait & text arrive once, Claude AI pixel stage loops smoothly in view */
+/* Portrait, biography and signature */
 [data-motion="on"] .bio.arrive .identity-card { animation: skyline-in 0.82s var(--glide) backwards; }
 [data-motion="on"] .bio.arrive .portrait-frame { animation: portrait-in 0.85s 0.12s var(--lift) backwards; }
 [data-motion="on"] .bio.arrive :is(.identity-name, .identity-role, .identity-location) { animation: rise-in 0.7s 0.24s var(--lift) backwards; }
