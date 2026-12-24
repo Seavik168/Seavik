@@ -10,10 +10,12 @@ export default function ThemeToggle({ className = "", style, showLabel = false }
   const rawId = useId();
   const maskId = `theme-eclipse-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const [morphKey, setMorphKey] = useState(0);
+  const [rippleKey, setRippleKey] = useState(0);
 
   const triggerToggle = (e) => {
     playSoftClick();
     setMorphKey((k) => k + 1);
+    setRippleKey((k) => k + 1);
     toggleTheme(e);
   };
 
@@ -46,9 +48,18 @@ export default function ThemeToggle({ className = "", style, showLabel = false }
       aria-keyshortcuts="D"
       title={dark ? "Switch to Light Mode (D)" : "Switch to Dark Mode (D)"}
       style={style}
-      className={`group/theme relative inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg text-zinc-700 transition-colors duration-200 hover:bg-zinc-900/5 hover:text-zinc-950 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 sm:h-7 sm:w-7 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white ${className}`}
+      className={`group/theme relative inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg text-zinc-700 transition-all duration-200 hover:bg-amber-500/10 hover:text-amber-600 active:scale-90 focus:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 sm:h-7 sm:w-7 dark:text-zinc-300 dark:hover:bg-indigo-400/15 dark:hover:text-indigo-200 ${className}`}
     >
-      {/* Light Mode: Crisp Solar Disk */}
+      {/* Ambient Pulse Ring on Toggle */}
+      {rippleKey > 0 && (
+        <span
+          key={`ripple-${rippleKey}`}
+          aria-hidden="true"
+          className="animate-theme-ripple pointer-events-none absolute inset-1 rounded-full border border-amber-500/50 dark:border-indigo-300/50"
+        />
+      )}
+
+      {/* Light Mode: Radiant Solar Disk + Animated Expanding Rays */}
       <span
         key={morphKey > 0 && !dark ? `sun-${morphKey}` : "sun-static"}
         className={`inline-flex items-center justify-center dark:hidden ${
@@ -56,13 +67,30 @@ export default function ThemeToggle({ className = "", style, showLabel = false }
         }`}
       >
         <svg
-          className="h-[17px] w-[17px] transition-transform duration-200 ease-out group-hover/theme:rotate-12"
+          className="h-[17px] w-[17px] transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/theme:rotate-[22.5deg] group-hover/theme:scale-105"
           viewBox="0 0 24 24"
           fill="none"
           aria-hidden="true"
         >
-          <circle cx="12" cy="12" r="4.5" fill="currentColor" />
-          <g stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+          {/* Crisp Solar Core */}
+          <circle
+            cx="12"
+            cy="12"
+            r="4.5"
+            fill="currentColor"
+            style={{ transformOrigin: "12px 12px" }}
+            className="transition-transform duration-300 group-hover/theme:scale-95"
+          />
+          {/* 8 Geometric Sunbeams */}
+          <g
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            style={{ transformOrigin: "12px 12px" }}
+            className={`transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/theme:scale-110 ${
+              morphKey > 0 && !dark ? "animate-theme-rays-bloom" : ""
+            }`}
+          >
             <line x1="12" y1="2.2" x2="12" y2="4.4" />
             <line x1="12" y1="19.6" x2="12" y2="21.8" />
             <line x1="2.2" y1="12" x2="4.4" y2="12" />
@@ -75,7 +103,7 @@ export default function ThemeToggle({ className = "", style, showLabel = false }
         </svg>
       </span>
 
-      {/* Dark Mode: Crisp Eclipse Crescent Moon */}
+      {/* Dark Mode: Sculpted SVG Eclipse Crescent Moon + Twinkling Micro-Stars */}
       <span
         key={morphKey > 0 && dark ? `moon-${morphKey}` : "moon-static"}
         className={`hidden items-center justify-center dark:inline-flex ${
@@ -83,7 +111,7 @@ export default function ThemeToggle({ className = "", style, showLabel = false }
         }`}
       >
         <svg
-          className="h-[17px] w-[17px] transition-transform duration-200 ease-out group-hover/theme:-rotate-6"
+          className="h-[17px] w-[17px] transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/theme:-rotate-12 group-hover/theme:scale-105"
           viewBox="0 0 24 24"
           fill="none"
           aria-hidden="true"
@@ -94,12 +122,37 @@ export default function ThemeToggle({ className = "", style, showLabel = false }
               <circle cx="16.2" cy="8.1" r="6.1" fill="black" />
             </mask>
           </defs>
-          <circle cx="11.4" cy="12.4" r="7.4" fill="currentColor" mask={`url(#${maskId})`} />
+
+          {/* Eclipse-Masked Crescent Body */}
+          <circle
+            cx="11.4"
+            cy="12.4"
+            r="7.4"
+            fill="currentColor"
+            mask={`url(#${maskId})`}
+          />
+
+          {/* Primary 4-Point Twinkling Sparkle Star */}
           <path
             d="M18.6 3.4L19.15 4.85L20.6 5.4L19.15 5.95L18.6 7.4L18.05 5.95L16.6 5.4L18.05 4.85Z"
             fill="currentColor"
+            style={{ transformOrigin: "18.6px 5.4px" }}
+            className={`theme-star-twinkle-1 ${
+              morphKey > 0 && dark ? "animate-theme-star-pop-1" : ""
+            }`}
           />
-          <circle cx="15.2" cy="3.6" r="0.95" fill="currentColor" />
+
+          {/* Secondary Micro-Star */}
+          <circle
+            cx="15.2"
+            cy="3.6"
+            r="0.95"
+            fill="currentColor"
+            style={{ transformOrigin: "15.2px 3.6px" }}
+            className={`theme-star-twinkle-2 ${
+              morphKey > 0 && dark ? "animate-theme-star-pop-2" : ""
+            }`}
+          />
         </svg>
       </span>
       {showLabel && (dark ? "Dark mode" : "Light mode")}
