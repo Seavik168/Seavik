@@ -13,7 +13,6 @@ import {
   Globe,
   LayoutTemplate,
   Linkedin,
-  LoaderCircle,
   Mail,
   Minus,
   Plus,
@@ -124,6 +123,10 @@ function TelegramIcon({ size = 18 }) {
 
 function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
   const dialogRef = useRef(null);
+  const bodyRef = useRef(null);
+  const nameInputRef = useRef(null);
+  const emailInputRef = useRef(null);
+  const detailsInputRef = useRef(null);
   const [serviceId, setServiceId] = useState(initialServiceId || SERVICES[0].id);
   const [selectedAddons, setSelectedAddons] = useState(initialAddons);
   const [name, setName] = useState("");
@@ -131,7 +134,6 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
   const [timeline, setTimeline] = useState("");
   const [details, setDetails] = useState("");
   const [status, setStatus] = useState("idle");
-  const [webhookLogged, setWebhookLogged] = useState(false);
   const [activeChannel, setActiveChannel] = useState(null);
   const [copiedMessage, setCopiedMessage] = useState(false);
 
@@ -196,7 +198,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
     playTickClick();
     setServiceId(nextId);
     setSelectedAddons([]);
-    if (status === "submitted" || status === "error") setStatus("idle");
+    if (status !== "idle") setStatus("idle");
   }
 
   function toggleAddon(id) {
@@ -235,35 +237,46 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
     copyOrderText();
   }
 
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault();
-    if (status === "pending") return;
     playSoftClick();
 
-    if (!name.trim() || !email.trim() || !details.trim()) {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedDetails = details.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedDetails) {
       setStatus("empty");
+      if (!trimmedName) nameInputRef.current?.focus();
+      else if (!trimmedEmail) emailInputRef.current?.focus();
+      else detailsInputRef.current?.focus();
       return;
     }
 
-    setStatus("pending");
-    setActiveChannel(null);
-    try {
-      await fetch(FORM_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          message: `[PRODUCT ORDER INQUIRY]\n${fullOrderMessage}`,
-        }),
-      });
-      setWebhookLogged(true);
-    } catch {
-      setWebhookLogged(false);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setStatus("invalid_email");
+      emailInputRef.current?.focus();
+      return;
     }
 
+    setActiveChannel(null);
     setStatus("submitted");
     playConfirmation();
+    bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Log inquiry in the background so platform selection opens immediately
+    fetch(FORM_URL, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      body: JSON.stringify({
+        name: trimmedName,
+        email: trimmedEmail,
+        message: `[PRODUCT ORDER INQUIRY]\n${fullOrderMessage}`,
+      }),
+    }).catch(() => {
+      // Background logging is best-effort; direct platform buttons always work
+    });
   }
 
   return (
@@ -285,7 +298,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
             <span className="order-kicker">
               {status === "submitted"
                 ? "Step 2 of 2 · Choose Platform"
-                : "Project Configurator & Quote"}
+                : "Step 1 of 2 · Configure & Order"}
             </span>
             <h2 id="order-modal-title">{service.name}</h2>
           </div>
@@ -299,7 +312,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
           </button>
         </div>
 
-        <div className="order-body">
+        <div ref={bodyRef} className="order-body">
           {status === "submitted" ? (
             <div className="order-dispatch" role="status">
               <div className="order-dispatch-head">
@@ -309,10 +322,10 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                 <div>
                   <h3>Choose where to send your order</h3>
                   <p>
-                    {webhookLogged ? "Inquiry saved. " : ""}
-                    Tap a platform below — your selected package (
+                    Your order for{" "}
+                    <strong>{service.name}</strong> (
                     <strong className="tabular-nums">${estimatedTotal} USD</strong>
-                    ) and details are ready automatically.
+                    ) is ready. Select a platform below to go directly with your details pre-filled.
                   </p>
                 </div>
               </div>
@@ -330,9 +343,12 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                   </span>
                   <span className="order-channel-copy">
                     <strong>Telegram</strong>
-                    <small>@{TELEGRAM_HANDLE} · Auto-fills chat box</small>
+                    <small>@{TELEGRAM_HANDLE} · Opens chat with order pre-filled</small>
                   </span>
-                  <ArrowUpRight size={17} className="order-channel-arrow" aria-hidden="true" />
+                  <span className="order-channel-cta" aria-hidden="true">
+                    <span>Open</span>
+                    <ArrowUpRight size={15} />
+                  </span>
                 </a>
 
                 <a
@@ -345,9 +361,12 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                   </span>
                   <span className="order-channel-copy">
                     <strong>Email</strong>
-                    <small>{EMAIL} · Auto-fills subject &amp; message</small>
+                    <small>{EMAIL} · Opens email with order pre-filled</small>
                   </span>
-                  <ArrowUpRight size={17} className="order-channel-arrow" aria-hidden="true" />
+                  <span className="order-channel-cta" aria-hidden="true">
+                    <span>Open</span>
+                    <ArrowUpRight size={15} />
+                  </span>
                 </a>
 
                 <a
@@ -362,9 +381,12 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                   </span>
                   <span className="order-channel-copy">
                     <strong>LinkedIn</strong>
-                    <small>in/mao-seavik · Copies text &amp; opens chat</small>
+                    <small>in/mao-seavik · Copies order &amp; opens LinkedIn</small>
                   </span>
-                  <ArrowUpRight size={17} className="order-channel-arrow" aria-hidden="true" />
+                  <span className="order-channel-cta" aria-hidden="true">
+                    <span>Open</span>
+                    <ArrowUpRight size={15} />
+                  </span>
                 </a>
               </div>
 
@@ -418,6 +440,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                   onClick={() => {
                     playSoftClick();
                     setStatus("idle");
+                    bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
                   }}
                 >
                   <ArrowLeft size={15} aria-hidden="true" /> Edit order
@@ -489,11 +512,13 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                 <label className="order-input-wrap">
                   <span>Your name</span>
                   <input
+                    ref={nameInputRef}
                     type="text"
                     name="name"
                     autoComplete="name"
                     placeholder="e.g. Sokha Dara"
                     value={name}
+                    aria-invalid={status === "empty" && !name.trim() ? "true" : undefined}
                     onChange={(e) => {
                       setName(e.target.value);
                       if (status === "empty") setStatus("idle");
@@ -504,14 +529,20 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                 <label className="order-input-wrap">
                   <span>Email address</span>
                   <input
+                    ref={emailInputRef}
                     type="email"
                     name="email"
                     autoComplete="email"
                     placeholder="you@company.com"
                     value={email}
+                    aria-invalid={
+                      (status === "empty" && !email.trim()) || status === "invalid_email"
+                        ? "true"
+                        : undefined
+                    }
                     onChange={(e) => {
                       setEmail(e.target.value);
-                      if (status === "empty") setStatus("idle");
+                      if (status === "empty" || status === "invalid_email") setStatus("idle");
                     }}
                     required
                   />
@@ -532,10 +563,12 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
               <label className="order-input-wrap">
                 <span>Project details</span>
                 <textarea
+                  ref={detailsInputRef}
                   name="details"
                   rows={4}
                   placeholder={`Tell me about your ${(service?.name || "project").toLowerCase()} goals, features, or reference links...`}
                   value={details}
+                  aria-invalid={status === "empty" && !details.trim() ? "true" : undefined}
                   onChange={(e) => {
                     setDetails(e.target.value);
                     if (status === "empty") setStatus("idle");
@@ -546,12 +579,12 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
 
               {status === "empty" && (
                 <p className="order-error" role="alert">
-                  Please enter your name, email address, and brief project details.
+                  Please fill in your name, email address, and project details before continuing.
                 </p>
               )}
-              {status === "error" && (
+              {status === "invalid_email" && (
                 <p className="order-error" role="alert">
-                  Could not send automatically. Please use the direct Email button below.
+                  Please enter a valid email address.
                 </p>
               )}
 
@@ -559,43 +592,9 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                 <button
                   type="submit"
                   className="svc-btn primary order-submit"
-                  disabled={status === "pending"}
                 >
-                  {status === "pending" ? (
-                    <>
-                      <LoaderCircle size={17} className="spin" aria-hidden="true" /> Sending inquiry…
-                    </>
-                  ) : (
-                    <>
-                      <Send size={16} aria-hidden="true" /> Send order inquiry
-                    </>
-                  )}
+                  <Send size={16} aria-hidden="true" /> Send order inquiry
                 </button>
-              </div>
-
-              <div className="order-alt">
-                <span>Or jump directly to:</span>
-                <div className="order-alt-links">
-                  <a
-                    href={telegramHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => handlePlatformClick("telegram")}
-                  >
-                    <TelegramIcon size={14} /> Telegram
-                  </a>
-                  <a href={mailtoHref} onClick={() => handlePlatformClick("email")}>
-                    <Mail size={14} aria-hidden="true" /> Email
-                  </a>
-                  <a
-                    href={LINKEDIN}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => handlePlatformClick("linkedin")}
-                  >
-                    <Linkedin size={14} aria-hidden="true" /> LinkedIn
-                  </a>
-                </div>
               </div>
             </form>
           )}

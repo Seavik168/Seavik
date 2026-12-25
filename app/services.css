@@ -1503,6 +1503,14 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 16%, transparent);
 }
 
+.order-input-wrap :is(input, textarea)[aria-invalid="true"] {
+  border-color: #be3034;
+}
+
+.dark .order-input-wrap :is(input, textarea)[aria-invalid="true"] {
+  border-color: #ff7b7f;
+}
+
 .order-error {
   margin: 0;
   font-size: 13px;
@@ -1517,41 +1525,28 @@
   width: 100%;
 }
 
-.order-alt {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--edge);
-  font-size: 12.5px;
-  color: var(--copy);
-}
-
-.order-alt-links {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.order-alt-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-weight: 600;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.order-alt-links a:hover {
-  color: var(--blue);
-}
-
 /* Step 2: Platform Chooser (Telegram, Email, LinkedIn) */
 .order-dispatch {
   display: grid;
   gap: 16px;
+  animation: order-step-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes order-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-dispatch {
+    animation: none;
+  }
 }
 
 .order-dispatch-head {
@@ -1690,15 +1685,49 @@
   text-overflow: ellipsis;
 }
 
-.order-channel-arrow {
+.order-channel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   flex: none;
-  color: var(--copy);
-  transition: transform 0.16s ease, color 0.16s ease;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: var(--background);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
-.order-channel:hover .order-channel-arrow {
-  color: var(--ink);
-  transform: translate(2px, -2px);
+.order-channel-cta svg {
+  transition: transform 0.16s ease;
+}
+
+.order-channel:hover .order-channel-cta svg {
+  transform: translate(1.5px, -1.5px);
+}
+
+.order-channel.is-telegram:hover .order-channel-cta,
+.order-channel.is-telegram.is-selected .order-channel-cta {
+  border-color: #26a5e4;
+  background: #26a5e4;
+  color: #ffffff;
+}
+
+.order-channel.is-email:hover .order-channel-cta,
+.order-channel.is-email.is-selected .order-channel-cta {
+  border-color: var(--coral);
+  background: var(--coral);
+  color: #ffffff;
+}
+
+.order-channel.is-linkedin:hover .order-channel-cta,
+.order-channel.is-linkedin.is-selected .order-channel-cta {
+  border-color: #0a66c2;
+  background: #0a66c2;
+  color: #ffffff;
 }
 
 .order-channel-notice {
@@ -1785,16 +1814,6 @@
 
 .order-dispatch-actions .svc-btn {
   min-height: 40px;
-}
-
-.spin {
-  animation: svc-spin 0.9s linear infinite;
-}
-
-@keyframes svc-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 /* Responsive Breakpoints — Executive Scaling Across Tablet, Mobile & Compact Phones */
