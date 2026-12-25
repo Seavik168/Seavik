@@ -1292,19 +1292,90 @@
   border-bottom: 1px solid var(--edge);
 }
 
-.order-kicker {
-  display: block;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11.5px;
-  color: var(--coral);
-  margin-bottom: 4px;
+.order-head-main {
+  min-width: 0;
+}
+
+.order-steps {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.order-step {
+  display: inline-flex;
+  align-items: center;
+}
+
+.order-step-label,
+.order-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--copy);
+}
+
+.order-step-btn {
+  cursor: pointer;
+  transition: color 0.16s ease-out;
+}
+
+.order-step-btn:hover {
+  color: var(--ink);
+}
+
+.order-step-dot {
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: var(--soft);
+  color: var(--copy);
+  font-size: 11px;
+  font-weight: 650;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.order-step.is-active .order-step-label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.order-step.is-active .order-step-dot {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--background);
+}
+
+.order-step.is-done .order-step-dot {
+  border-color: rgba(20, 181, 113, 0.35);
+  background: rgba(20, 181, 113, 0.14);
+  color: #14b571;
+}
+
+.order-step-sep {
+  width: 18px;
+  height: 1px;
+  background: var(--edge);
 }
 
 .order-head h2 {
   font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
   color: var(--ink);
 }
 
@@ -1525,17 +1596,17 @@
   width: 100%;
 }
 
-/* Step 2: Platform Chooser (Telegram, Email, LinkedIn) */
+/* Step 2: Executive Platform Chooser (Telegram, Email, LinkedIn) */
 .order-dispatch {
   display: grid;
-  gap: 16px;
-  animation: order-step-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  gap: 14px;
+  animation: order-step-in 0.18s ease-out both;
 }
 
 @keyframes order-step-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -1549,64 +1620,110 @@
   }
 }
 
-.order-dispatch-head {
+.order-summary-card {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
   gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--edge);
+  background: var(--soft);
 }
 
-.order-success-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: rgba(20, 181, 113, 0.14);
+.order-summary-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.order-summary-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  font-size: 11.5px;
+  font-weight: 600;
   color: #14b571;
-  display: grid;
-  place-items: center;
-  flex: none;
+  margin-bottom: 2px;
 }
 
-.order-dispatch-head h3 {
+.order-summary-info strong {
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.order-summary-info small {
+  font-size: 12.5px;
+  color: var(--copy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.order-summary-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: none;
+  text-align: right;
+}
+
+.order-summary-total strong {
   font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.025em;
+  line-height: 1.1;
   color: var(--ink);
 }
 
-.order-dispatch-head p {
-  margin: 4px 0 0;
+.order-summary-total span {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--copy);
+}
+
+.order-dispatch-intro p {
+  margin: 2px 0 0;
   font-size: 13.5px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--copy);
   text-wrap: pretty;
 }
 
-.order-dispatch-head strong {
-  color: var(--ink);
-}
-
 .order-channels {
   display: grid;
-  gap: 9px;
+  gap: 8px;
 }
 
 .order-channel {
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 13px 15px;
+  padding: 13px 14px;
   border-radius: 14px;
   border: 1px solid var(--edge);
-  background: var(--soft);
+  background: var(--background);
   color: var(--ink);
   text-decoration: none;
-  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  transition: transform 0.16s ease-out, border-color 0.16s ease-out, background-color 0.16s ease-out;
+}
+
+.dark .order-channel {
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .order-channel:hover {
   transform: translateY(-1px);
   border-color: color-mix(in srgb, var(--ink) 26%, var(--edge));
+  background: var(--soft);
   color: var(--ink);
 }
 
@@ -1616,20 +1733,20 @@
 
 .order-channel.is-telegram:hover,
 .order-channel.is-telegram.is-selected {
-  border-color: rgba(38, 165, 228, 0.58);
-  background: rgba(38, 165, 228, 0.08);
+  border-color: rgba(38, 165, 228, 0.55);
+  background: rgba(38, 165, 228, 0.07);
 }
 
 .order-channel.is-email:hover,
 .order-channel.is-email.is-selected {
-  border-color: color-mix(in srgb, var(--coral) 58%, transparent);
-  background: color-mix(in srgb, var(--coral) 9%, transparent);
+  border-color: color-mix(in srgb, var(--coral) 55%, transparent);
+  background: color-mix(in srgb, var(--coral) 7%, transparent);
 }
 
 .order-channel.is-linkedin:hover,
 .order-channel.is-linkedin.is-selected {
-  border-color: rgba(10, 102, 194, 0.58);
-  background: rgba(10, 102, 194, 0.09);
+  border-color: rgba(10, 102, 194, 0.55);
+  background: rgba(10, 102, 194, 0.08);
 }
 
 .order-channel-icon {
@@ -1639,28 +1756,26 @@
   display: grid;
   place-items: center;
   flex: none;
-  border: 1px solid var(--edge);
-  background: var(--background);
 }
 
 .order-channel.is-telegram .order-channel-icon {
   color: #26a5e4;
-  border-color: rgba(38, 165, 228, 0.32);
+  background: rgba(38, 165, 228, 0.12);
 }
 
 .order-channel.is-email .order-channel-icon {
   color: var(--coral);
-  border-color: color-mix(in srgb, var(--coral) 32%, transparent);
+  background: color-mix(in srgb, var(--coral) 13%, transparent);
 }
 
 .order-channel.is-linkedin .order-channel-icon {
   color: #0a66c2;
-  border-color: rgba(10, 102, 194, 0.34);
+  background: rgba(10, 102, 194, 0.12);
 }
 
 .dark .order-channel.is-linkedin .order-channel-icon {
   color: #60a5fa;
-  border-color: rgba(96, 165, 250, 0.32);
+  background: rgba(96, 165, 250, 0.13);
 }
 
 .order-channel-copy {
@@ -1671,10 +1786,34 @@
   flex: 1;
 }
 
+.order-channel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
 .order-channel-copy strong {
   font-size: 14.5px;
   font-weight: 650;
   color: var(--ink);
+  line-height: 1.25;
+}
+
+.order-channel-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(38, 165, 228, 0.14);
+  color: #178bc7;
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.dark .order-channel-tag {
+  color: #5ec2f2;
 }
 
 .order-channel-copy small {
@@ -1690,19 +1829,19 @@
   align-items: center;
   gap: 4px;
   flex: none;
-  height: 30px;
-  padding: 0 10px;
+  height: 32px;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid var(--edge);
-  background: var(--background);
-  font-size: 12px;
+  background: var(--soft);
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--ink);
-  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  transition: transform 0.16s ease-out, border-color 0.16s ease-out, background-color 0.16s ease-out, color 0.16s ease-out;
 }
 
 .order-channel-cta svg {
-  transition: transform 0.16s ease;
+  transition: transform 0.16s ease-out;
 }
 
 .order-channel:hover .order-channel-cta svg {
@@ -1737,10 +1876,10 @@
   gap: 8px;
   padding: 10px 13px;
   border-radius: 11px;
-  border: 1px solid rgba(20, 181, 113, 0.34);
-  background: rgba(20, 181, 113, 0.09);
+  border: 1px solid rgba(20, 181, 113, 0.3);
+  background: rgba(20, 181, 113, 0.08);
   font-size: 12.5px;
-  line-height: 1.48;
+  line-height: 1.45;
   color: var(--ink);
 }
 
@@ -1751,7 +1890,7 @@
 }
 
 .order-msg-box {
-  border-radius: 13px;
+  border-radius: 12px;
   border: 1px solid var(--edge);
   background: var(--soft);
   overflow: hidden;
@@ -1762,29 +1901,56 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 9px 13px;
+  padding: 6px 8px 6px 12px;
+}
+
+.order-msg-box.is-open .order-msg-head {
   border-bottom: 1px solid var(--edge);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+}
+
+.order-msg-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--copy);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: color 0.16s ease-out;
+}
+
+.order-msg-toggle:hover {
+  color: var(--ink);
+}
+
+.order-msg-chevron {
+  transition: transform 0.18s ease-out;
+}
+
+.order-msg-box.is-open .order-msg-chevron {
+  transform: rotate(180deg);
 }
 
 .order-copy-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 26px;
-  padding: 0 9px;
-  border-radius: 7px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
   border: 1px solid var(--edge);
   background: var(--background);
   color: var(--ink);
   font-family: var(--font-sans), sans-serif;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  transition: border-color 0.16s ease-out;
 }
 
 .order-copy-btn:hover {
@@ -1794,7 +1960,7 @@
 .order-msg-preview {
   margin: 0;
   padding: 12px 13px;
-  max-height: 142px;
+  max-height: 150px;
   overflow-y: auto;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11.5px;
@@ -1809,11 +1975,41 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--edge);
 }
 
-.order-dispatch-actions .svc-btn {
-  min-height: 40px;
+.order-foot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--copy);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.16s ease-out, background-color 0.16s ease-out, border-color 0.16s ease-out;
+}
+
+.order-foot-btn:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+
+.order-foot-btn.is-done {
+  border-color: var(--edge);
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.order-foot-btn.is-done:hover {
+  border-color: color-mix(in srgb, var(--ink) 26%, transparent);
 }
 
 /* Responsive Breakpoints — Executive Scaling Across Tablet, Mobile & Compact Phones */
@@ -2090,18 +2286,20 @@
     font-size: 16px;
     padding: 11px 12px;
   }
+  .order-summary-card {
+    padding: 12px 14px;
+  }
   .order-channel {
     padding: 12px 13px;
   }
   .order-channel-copy small {
-    white-space: normal;
+    white-space: nowrap;
   }
   .order-dispatch-actions {
-    flex-direction: column-reverse;
-    align-items: stretch;
+    padding-top: 10px;
   }
-  .order-dispatch-actions .svc-btn {
-    min-height: 44px;
+  .order-foot-btn {
+    min-height: 42px;
   }
 }
 

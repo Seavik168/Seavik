@@ -136,6 +136,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
   const [status, setStatus] = useState("idle");
   const [activeChannel, setActiveChannel] = useState(null);
   const [copiedMessage, setCopiedMessage] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
 
   const service = useMemo(
     () => SERVICES.find((s) => s.id === serviceId) || SERVICES[0],
@@ -151,15 +152,27 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
     };
   }, []);
 
-  const addonTotal = useMemo(
-    () =>
-      service.addons
-        .filter((a) => selectedAddons.includes(a.id))
-        .reduce((sum, a) => sum + a.price, 0),
+  const chosenAddons = useMemo(
+    () => service.addons.filter((a) => selectedAddons.includes(a.id)),
     [service, selectedAddons]
   );
 
+  const addonTotal = useMemo(
+    () => chosenAddons.reduce((sum, a) => sum + a.price, 0),
+    [chosenAddons]
+  );
+
   const estimatedTotal = service.startingPrice + addonTotal;
+
+  const summaryMeta = useMemo(() => {
+    const addonNote =
+      chosenAddons.length === 0
+        ? "Base package"
+        : chosenAddons.length === 1
+          ? `+ ${chosenAddons[0].label}`
+          : `+ ${chosenAddons.length} add-ons`;
+    return `${addonNote} · ${service.timeline}`;
+  }, [chosenAddons, service.timeline]);
 
   const fullOrderMessage = useMemo(() => {
     const chosen = service.addons
@@ -260,6 +273,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
     }
 
     setActiveChannel(null);
+    setShowPreview(false);
     setStatus("submitted");
     playConfirmation();
     bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
@@ -294,13 +308,42 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
     >
       <div className="order-panel">
         <div className="order-head">
-          <div>
-            <span className="order-kicker">
-              {status === "submitted"
-                ? "Step 2 of 2 · Choose Platform"
-                : "Step 1 of 2 · Configure & Order"}
-            </span>
-            <h2 id="order-modal-title">{service.name}</h2>
+          <div className="order-head-main">
+            <ol className="order-steps" aria-label="Order progress">
+              <li className={`order-step${status === "submitted" ? " is-done" : " is-active"}`}>
+                {status === "submitted" ? (
+                  <button
+                    type="button"
+                    className="order-step-btn"
+                    onClick={() => {
+                      playSoftClick();
+                      setStatus("idle");
+                      bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  >
+                    <span className="order-step-dot" aria-hidden="true">
+                      <Check size={11} strokeWidth={2.8} />
+                    </span>
+                    <span>Details</span>
+                  </button>
+                ) : (
+                  <span className="order-step-label">
+                    <span className="order-step-dot tabular-nums" aria-hidden="true">1</span>
+                    <span>Details</span>
+                  </span>
+                )}
+              </li>
+              <li className="order-step-sep" aria-hidden="true" />
+              <li className={`order-step${status === "submitted" ? " is-active" : ""}`}>
+                <span className="order-step-label">
+                  <span className="order-step-dot tabular-nums" aria-hidden="true">2</span>
+                  <span>Send</span>
+                </span>
+              </li>
+            </ol>
+            <h2 id="order-modal-title">
+              {status === "submitted" ? "Choose a platform" : service.name}
+            </h2>
           </div>
           <button
             type="button"
@@ -308,26 +351,32 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
             onClick={closeModal}
             aria-label="Close order dialog"
           >
-            <X size={19} aria-hidden="true" />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         <div ref={bodyRef} className="order-body">
           {status === "submitted" ? (
             <div className="order-dispatch" role="status">
-              <div className="order-dispatch-head">
-                <div className="order-success-icon" aria-hidden="true">
-                  <Check size={20} strokeWidth={2.5} />
+              <div className="order-summary-card">
+                <div className="order-summary-info">
+                  <span className="order-summary-badge">
+                    <Check size={12} strokeWidth={2.6} aria-hidden="true" />
+                    Order ready
+                  </span>
+                  <strong>{service.name}</strong>
+                  <small>{summaryMeta}</small>
                 </div>
-                <div>
-                  <h3>Choose where to send your order</h3>
-                  <p>
-                    Your order for{" "}
-                    <strong>{service.name}</strong> (
-                    <strong className="tabular-nums">${estimatedTotal} USD</strong>
-                    ) is ready. Select a platform below to go directly with your details pre-filled.
-                  </p>
+                <div className="order-summary-total">
+                  <strong className="tabular-nums">${estimatedTotal}</strong>
+                  <span>USD est.</span>
                 </div>
+              </div>
+
+              <div className="order-dispatch-intro">
+                <p>
+                  Select where you want to chat — your package and details are pre-filled automatically.
+                </p>
               </div>
 
               <div className="order-channels" role="group" aria-label="Choose platform to send order">
@@ -342,12 +391,15 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                     <TelegramIcon size={19} />
                   </span>
                   <span className="order-channel-copy">
-                    <strong>Telegram</strong>
-                    <small>@{TELEGRAM_HANDLE} · Opens chat with order pre-filled</small>
+                    <span className="order-channel-title">
+                      <strong>Telegram</strong>
+                      <span className="order-channel-tag">Fastest</span>
+                    </span>
+                    <small>Direct chat · @{TELEGRAM_HANDLE}</small>
                   </span>
                   <span className="order-channel-cta" aria-hidden="true">
-                    <span>Open</span>
-                    <ArrowUpRight size={15} />
+                    <span>Send</span>
+                    <ArrowUpRight size={14} />
                   </span>
                 </a>
 
@@ -360,12 +412,14 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                     <Mail size={18} />
                   </span>
                   <span className="order-channel-copy">
-                    <strong>Email</strong>
-                    <small>{EMAIL} · Opens email with order pre-filled</small>
+                    <span className="order-channel-title">
+                      <strong>Email</strong>
+                    </span>
+                    <small>{EMAIL}</small>
                   </span>
                   <span className="order-channel-cta" aria-hidden="true">
-                    <span>Open</span>
-                    <ArrowUpRight size={15} />
+                    <span>Send</span>
+                    <ArrowUpRight size={14} />
                   </span>
                 </a>
 
@@ -380,12 +434,14 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                     <Linkedin size={18} />
                   </span>
                   <span className="order-channel-copy">
-                    <strong>LinkedIn</strong>
-                    <small>in/mao-seavik · Copies order &amp; opens LinkedIn</small>
+                    <span className="order-channel-title">
+                      <strong>LinkedIn</strong>
+                    </span>
+                    <small>in/mao-seavik · Copies message</small>
                   </span>
                   <span className="order-channel-cta" aria-hidden="true">
-                    <span>Open</span>
-                    <ArrowUpRight size={15} />
+                    <span>Send</span>
+                    <ArrowUpRight size={14} />
                   </span>
                 </a>
               </div>
@@ -395,25 +451,37 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                   <Check size={14} strokeWidth={2.4} aria-hidden="true" />
                   {activeChannel === "telegram" && (
                     <span>
-                      Opened Telegram (@{TELEGRAM_HANDLE}) with your order pre-filled — just press Send.
+                      Opening Telegram (@{TELEGRAM_HANDLE}) with your order pre-filled.
                     </span>
                   )}
                   {activeChannel === "email" && (
                     <span>
-                      Opened your Email app with your order pre-filled to {EMAIL}.
+                      Opening your email app addressed to {EMAIL}.
                     </span>
                   )}
                   {activeChannel === "linkedin" && (
                     <span>
-                      Order text copied to clipboard — press Paste (Ctrl+V / ⌘V) in your LinkedIn chat.
+                      Order copied — press Paste (⌘V / Ctrl+V) in LinkedIn chat.
                     </span>
                   )}
                 </p>
               )}
 
-              <div className="order-msg-box">
+              <div className={`order-msg-box${showPreview ? " is-open" : ""}`}>
                 <div className="order-msg-head">
-                  <span>AUTO-FILLED ORDER MESSAGE</span>
+                  <button
+                    type="button"
+                    className="order-msg-toggle"
+                    aria-expanded={showPreview}
+                    onClick={() => {
+                      if (showPreview) playCollapseSound();
+                      else playExpandSound();
+                      setShowPreview((v) => !v);
+                    }}
+                  >
+                    <span>Message preview</span>
+                    <ChevronDown size={14} className="order-msg-chevron" aria-hidden="true" />
+                  </button>
                   <button
                     type="button"
                     className="order-copy-btn"
@@ -425,32 +493,34 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                       </>
                     ) : (
                       <>
-                        <Copy size={13} aria-hidden="true" /> Copy text
+                        <Copy size={13} aria-hidden="true" /> Copy
                       </>
                     )}
                   </button>
                 </div>
-                <pre className="order-msg-preview">{fullOrderMessage}</pre>
+                {showPreview && (
+                  <pre className="order-msg-preview">{fullOrderMessage}</pre>
+                )}
               </div>
 
               <div className="order-dispatch-actions">
                 <button
                   type="button"
-                  className="svc-btn secondary"
+                  className="order-foot-btn"
                   onClick={() => {
                     playSoftClick();
                     setStatus("idle");
                     bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
                   }}
                 >
-                  <ArrowLeft size={15} aria-hidden="true" /> Edit order
+                  <ArrowLeft size={15} aria-hidden="true" /> Edit details
                 </button>
                 <button
                   type="button"
-                  className="svc-btn ink"
+                  className="order-foot-btn is-done"
                   onClick={closeModal}
                 >
-                  Done
+                  Close
                 </button>
               </div>
             </div>
