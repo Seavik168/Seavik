@@ -37,7 +37,7 @@
   .watch-glint {
     animation: watch-reflection 7s ease-in-out infinite paused;
   }
-  .hero-portrait.in-view[data-paused="false"] .watch-glint {
+  .hero-portrait.in-view[data-paused="false"][data-layer="photo"] .watch-glint {
     animation-play-state: running;
   }
 }

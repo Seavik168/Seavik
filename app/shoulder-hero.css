@@ -3,6 +3,7 @@
   position: absolute;
   top: 0;
   right: 0;
+  z-index: 3;
   pointer-events: none;
   /* Feather only the entrance above the portrait. */
   mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 100%);
@@ -19,6 +20,7 @@
   height: 26%;
   min-width: 44px;
   min-height: 44px;
+  z-index: 4;
   transform: translate(-50%, -50%);
   background: transparent;
   border: 0;

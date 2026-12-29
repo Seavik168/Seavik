@@ -1,53 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  BriefcaseBusiness,
-  CalendarPlus,
-  CircleHelp,
-  FolderOpen,
-  Home,
-  Layers,
-  Mail,
-  Scale,
-  UserRound,
-  Volume2,
-  VolumeX,
-} from "lucide-react";
+import { ArrowUpRight, Menu, Volume2, VolumeX, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { SERVICES } from "../data/services";
 import {
   isSoundEnabled,
+  playCollapseSound,
+  playExpandSound,
   playHomeSound,
   playSoftClick,
   setSoundEnabled,
 } from "../lib/sound";
 
-const portfolioTabs = [
-  { id: "top", label: "Home", href: "#top", Icon: Home },
-  { id: "work", label: "Projects", href: "#work", Icon: FolderOpen },
-  {
-    id: "about",
-    label: "About",
-    href: "#about",
-    Icon: UserRound,
-    aliases: ["trainings", "what-i-can-do", "education", "awards"],
-  },
-  { id: "contact", label: "Contact", href: "#contact", Icon: Mail },
+const portfolioLinks = [
+  { id: "about", label: "About", href: "#about" },
+  { id: "work", label: "Projects", href: "#work" },
+  { id: "trainings", label: "Experience", href: "#trainings" },
+  { id: "what-i-can-do", label: "Skills", href: "#what-i-can-do" },
+  { id: "contact", label: "Contact", href: "#contact" },
 ];
 
-const serviceTabs = [
-  { id: "home", label: "Home", href: "/", Icon: Home, route: true },
-  { id: "catalog", label: "Packages", href: "#catalog", Icon: Layers },
-  {
-    id: "compare",
-    label: "Compare",
-    href: "#compare",
-    Icon: Scale,
-    aliases: ["process"],
-  },
-  { id: "faq", label: "FAQ", href: "#faq", Icon: CircleHelp },
+const serviceLinks = [
+  { id: "home", label: "Portfolio", href: "/", route: true },
+  { id: "catalog", label: "Packages", href: "#catalog" },
+  { id: "compare", label: "Compare", href: "#compare" },
+  { id: "process", label: "Process", href: "#process" },
+  { id: "faq", label: "FAQ", href: "#faq" },
 ];
 
 const servicesSummary = SERVICES.map(
@@ -56,50 +36,75 @@ const servicesSummary = SERVICES.map(
 
 export default function SiteMenu({ onBook }) {
   const isServices = Boolean(onBook);
-  const tabs = isServices ? serviceTabs : portfolioTabs;
-  const defaultId = isServices ? "catalog" : "top";
-  const [active, setActive] = useState(defaultId);
+  const links = isServices ? serviceLinks : portfolioLinks;
+  const headerRef = useRef(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [soundOn, setSoundOn] = useState(true);
 
   useEffect(() => {
     setSoundOn(isSoundEnabled());
   }, []);
 
+  // Exact rinlayheang.me scroll physics:
+  // - scrollY > 40: unified floating pill morphs & splits into 3 liquid-glass pills
+  // - scrollY > 120 & scrolling down: auto-hides smoothly; reveals on scroll up
   useEffect(() => {
-    const aliasMap = new Map();
-    for (const tab of tabs) {
-      if (tab.route) continue;
-      aliasMap.set(tab.id, tab.id);
-      for (const alias of tab.aliases || []) aliasMap.set(alias, tab.id);
-    }
+    let prevY = window.scrollY;
 
-    const sections = [...document.querySelectorAll("main section[id]")]
-      .filter((section) => aliasMap.has(section.id))
-      .reverse();
-
-    function updateActive() {
+    function onScroll() {
       const y = window.scrollY;
-      if (y < 64) {
-        setActive(defaultId);
-        return;
+      setScrolled(y > 40);
+
+      const delta = y - prevY;
+      if (Math.abs(delta) > 4) {
+        if (y > 120 && delta > 0) {
+          setHidden(true);
+          setMenuOpen(false);
+        } else {
+          setHidden(false);
+        }
+        prevY = y;
       }
-      const threshold = Math.min(160, window.innerHeight * 0.28);
-      const atEnd =
-        window.innerHeight + y >= document.documentElement.scrollHeight - 4;
-      const current = atEnd
-        ? sections[0]
-        : sections.find((s) => s.getBoundingClientRect().top <= threshold);
-      setActive(current ? aliasMap.get(current.id) || defaultId : defaultId);
     }
 
-    updateActive();
-    window.addEventListener("scroll", updateActive, { passive: true });
-    window.addEventListener("resize", updateActive);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close mobile fullscreen drawer on Escape, desktop resize, or outside tap
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    function onKeyDown(e) {
+      if (e.key === "Escape") {
+        playCollapseSound();
+        setMenuOpen(false);
+      }
+    }
+    function onPointerDown(e) {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    }
+    function onResize() {
+      if (window.innerWidth > 860) setMenuOpen(false);
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("resize", onResize);
     return () => {
-      window.removeEventListener("scroll", updateActive);
-      window.removeEventListener("resize", updateActive);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("resize", onResize);
     };
-  }, [defaultId, tabs]);
+  }, [menuOpen]);
 
   function toggleSound() {
     const next = !soundOn;
@@ -108,111 +113,193 @@ export default function SiteMenu({ onBook }) {
     if (next) playSoftClick();
   }
 
-  const activeIndex = Math.max(
-    0,
-    tabs.findIndex((tab) => tab.id === active)
-  );
+  function toggleMenu() {
+    setMenuOpen((open) => {
+      if (open) playCollapseSound();
+      else playExpandSound();
+      return !open;
+    });
+  }
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  const navClasses = [
+    "site-nav",
+    scrolled ? "is-scrolled" : "",
+    hidden && !menuOpen ? "is-hidden" : "",
+    menuOpen ? "is-open" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <>
-      {/* Compact 1-click Sound & Theme floating capsule */}
-      <div className="app-utilities glass-overlay" role="group" aria-label="Preferences">
-        <button
-          type="button"
-          className="app-util-btn"
-          onClick={toggleSound}
-          title={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-          aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-          aria-pressed={soundOn}
+    <header ref={headerRef} className={navClasses}>
+      {isServices ? (
+        <Link
+          href="/"
+          className="site-nav-brand"
+          onClick={() => {
+            playHomeSound();
+            closeMenu();
+          }}
         >
-          {soundOn ? (
-            <Volume2 size={16} strokeWidth={1.9} aria-hidden="true" />
-          ) : (
-            <VolumeX size={16} strokeWidth={1.9} aria-hidden="true" />
-          )}
-        </button>
-        <span className="app-util-sep" aria-hidden="true" />
-        <ThemeToggle className="app-util-btn app-util-theme" />
-      </div>
+          Mao Seavik
+        </Link>
+      ) : (
+        <a
+          href="#top"
+          className="site-nav-brand"
+          onClick={() => {
+            playHomeSound();
+            closeMenu();
+          }}
+        >
+          Mao Seavik
+        </a>
+      )}
 
-      {/* Native mobile-app floating bottom dock + standalone primary action pill */}
-      <nav className="app-dock" aria-label="Main navigation">
-        <div className="app-dock-shell glass-overlay">
-          <div
-            className="app-dock-grid"
-            style={{ "--active-tab": activeIndex }}
-          >
-            <span className="app-dock-indicator" aria-hidden="true" />
-
-            {tabs.map((tab) => {
-              const Icon = tab.Icon;
-              const isCurrent = tab.id === active;
-
-              if (tab.route) {
-                return (
-                  <Link
-                    key={tab.id}
-                    href={tab.href}
-                    className="app-dock-tab"
-                    title="Back to portfolio"
-                    onClick={() => playSoftClick()}
-                  >
-                    <Icon size={19} strokeWidth={1.9} aria-hidden="true" />
-                    <span>{tab.label}</span>
-                  </Link>
-                );
-              }
-
-              return (
-                <a
-                  key={tab.id}
-                  href={tab.href}
-                  className="app-dock-tab"
-                  aria-current={isCurrent ? "location" : undefined}
-                  data-active={isCurrent ? "true" : "false"}
-                  onClick={() =>
-                    tab.id === "top" ? playHomeSound() : playSoftClick()
-                  }
+      <nav aria-label="Sections">
+        <ul className="site-nav-links">
+          {links.map((item) => (
+            <li key={item.id}>
+              {item.route ? (
+                <Link
+                  href={item.href}
+                  onClick={() => {
+                    playSoftClick();
+                    closeMenu();
+                  }}
                 >
-                  <Icon
-                    size={19}
-                    strokeWidth={isCurrent ? 2.2 : 1.85}
-                    aria-hidden="true"
-                  />
-                  <span>{tab.label}</span>
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  href={item.href}
+                  onClick={() => {
+                    playSoftClick();
+                    closeMenu();
+                  }}
+                >
+                  {item.label}
                 </a>
-              );
-            })}
-          </div>
+              )}
+            </li>
+          ))}
+
+          {/* Mobile-only prominent golden CTA matching rinlayheang.me */}
+          <li className="site-nav-links-cta">
+            {isServices ? (
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  playSoftClick();
+                  closeMenu();
+                  onBook();
+                }}
+              >
+                <span>Book Project</span>
+                <ArrowUpRight size={20} strokeWidth={2.2} aria-hidden="true" />
+              </button>
+            ) : (
+              <Link
+                href="/services"
+                title={servicesSummary}
+                onClick={() => {
+                  playSoftClick();
+                  closeMenu();
+                }}
+              >
+                <span>Services</span>
+                <ArrowUpRight size={20} strokeWidth={2.2} aria-hidden="true" />
+              </Link>
+            )}
+          </li>
+        </ul>
+
+        {/* Mobile drawer utility controls (Sound + Theme) */}
+        <div className="site-nav-drawer-tools" role="group" aria-label="Preferences">
+          <button
+            type="button"
+            className="site-nav-drawer-tool"
+            onClick={toggleSound}
+            aria-pressed={soundOn}
+          >
+            {soundOn ? (
+              <Volume2 size={16} strokeWidth={1.9} aria-hidden="true" />
+            ) : (
+              <VolumeX size={16} strokeWidth={1.9} aria-hidden="true" />
+            )}
+            <span>{soundOn ? "Sound on" : "Sound muted"}</span>
+          </button>
+          <ThemeToggle
+            shortcut={false}
+            showLabel
+            className="site-nav-drawer-tool site-nav-drawer-theme"
+          />
+        </div>
+      </nav>
+
+      <div className="site-nav-end">
+        <div className="site-nav-tools" role="group" aria-label="Preferences">
+          <button
+            type="button"
+            className="site-nav-icon-btn"
+            onClick={toggleSound}
+            title={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
+            aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
+            aria-pressed={soundOn}
+          >
+            {soundOn ? (
+              <Volume2 size={15} strokeWidth={1.95} aria-hidden="true" />
+            ) : (
+              <VolumeX size={15} strokeWidth={1.95} aria-hidden="true" />
+            )}
+          </button>
+          <ThemeToggle className="site-nav-icon-btn site-nav-theme-btn" />
         </div>
 
-        {/* Standalone floating action pill — easy for customers to spot & tap */}
         {isServices ? (
           <button
             type="button"
-            className="app-dock-standalone is-book"
+            className="site-nav-cta"
             aria-haspopup="dialog"
-            title="Book a project"
             onClick={() => {
               playSoftClick();
               onBook();
             }}
           >
-            <CalendarPlus size={20} strokeWidth={2.05} aria-hidden="true" />
             <span>Book</span>
+            <ArrowUpRight size={14} strokeWidth={2.1} aria-hidden="true" />
           </button>
         ) : (
           <Link
             href="/services"
-            className="app-dock-standalone is-services"
+            className="site-nav-cta"
             title={servicesSummary}
             onClick={() => playSoftClick()}
           >
-            <BriefcaseBusiness size={20} strokeWidth={2} aria-hidden="true" />
             <span>Services</span>
+            <ArrowUpRight size={14} strokeWidth={2.1} aria-hidden="true" />
           </Link>
         )}
-      </nav>
-    </>
+
+        <button
+          type="button"
+          className="site-nav-menu-btn"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          onClick={toggleMenu}
+        >
+          {menuOpen ? (
+            <X size={20} strokeWidth={2.1} aria-hidden="true" />
+          ) : (
+            <Menu size={20} strokeWidth={2.1} aria-hidden="true" />
+          )}
+        </button>
+      </div>
+    </header>
   );
 }

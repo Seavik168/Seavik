@@ -4,7 +4,7 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { useTheme } from "./ThemeProvider";
 import { playSoftClick } from "../lib/sound";
 
-export default function ThemeToggle({ className = "", style, showLabel = false }) {
+export default function ThemeToggle({ className = "", style, showLabel = false, shortcut = true }) {
   const { dark, toggleTheme } = useTheme();
   const btnRef = useRef(null);
   const rawId = useId();
@@ -20,6 +20,7 @@ export default function ThemeToggle({ className = "", style, showLabel = false }
   };
 
   useEffect(() => {
+    if (!shortcut) return;
     const onKeyDown = (e) => {
       if (typeof e.key !== "string") return;
       const active = document.activeElement;
@@ -37,7 +38,7 @@ export default function ThemeToggle({ className = "", style, showLabel = false }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [toggleTheme]);
+  }, [shortcut, toggleTheme]);
 
   return (
     <button
