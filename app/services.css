@@ -72,7 +72,7 @@
 /* Main Workspace */
 .svc-main {
   flex: 1;
-  padding-block: max(clamp(56px, 5vw, 72px), calc(54px + env(safe-area-inset-top))) clamp(60px, 6vw, 92px);
+  padding-block: max(clamp(96px, 8vw, 118px), calc(86px + env(safe-area-inset-top))) clamp(60px, 6vw, 92px);
 }
 
 /* Asymmetric 2-Column Executive Hero */
