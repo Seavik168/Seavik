@@ -750,9 +750,6 @@ html:has(.portfolio[data-motion="off"]) { scroll-behavior: auto; }
 .portfolio .site-nav-icon-btn:active {
   transform: scale(0.92);
 }
-.portfolio .site-nav-music {
-  color: var(--ink);
-}
 .portfolio .site-nav-theme-btn {
   width: 34px !important;
   height: 34px !important;
@@ -856,7 +853,6 @@ html:has(.portfolio[data-motion="off"]) { scroll-behavior: auto; }
   }
 
   .site-nav-tools,
-  .portfolio .site-nav-end .site-nav-music,
   .site-nav-end .site-nav-cta {
     display: none;
   }
@@ -970,19 +966,6 @@ html:has(.portfolio[data-motion="off"]) { scroll-behavior: auto; }
     color: #0b1026;
     background: #ffe066;
   }
-
-  .portfolio .site-nav-links-cta .site-nav-music {
-    flex: none;
-    width: 54px;
-    height: 54px;
-    padding: 0;
-    justify-content: center;
-    color: #eef3f4;
-    background: #ffffff10;
-    border: 1px solid #ffffff38;
-  }
-  .site-nav-music svg { width: 22px; height: 22px; }
-  .portfolio .site-nav-links-cta .site-nav-music:hover { background: #ffffff20; }
 
   /* Bottom Sound & Theme bar inside mobile drawer */
   .site-nav-drawer-tools {

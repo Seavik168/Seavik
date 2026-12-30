@@ -517,11 +517,12 @@
 .key-beam {
   position: absolute;
   inset: 0 0 auto;
+  z-index: 4;
   height: .67cqw;
   opacity: 0;
   background: white;
   box-shadow: 0 0 1cqw white, 0 -3cqw 5cqw 3cqw var(--tint);
-  animation: card-read .43s .29s ease-in-out;
+  animation: card-read .48s .35s ease-in-out;
 }
 @keyframes card-read {
   0% { top: 0; opacity: 0; }
@@ -730,4 +731,390 @@ body:has(.music-picker[open]) { overflow: hidden; }
   .music-picker form { gap: 7px; padding-left: 7px; }
   .music-picker input::placeholder { font-size: 13px; }
   .spotify-listen { font-size: 3cqw; }
+}
+
+/* ============================================================================
+   EMBEDDED MAIN PAGE MUSIC SECTION (under Certificates — borderless & scrolling)
+   ============================================================================ */
+.music-section {
+  --orange: #ff6431;
+  --faint: var(--copy);
+  --shade: #1a24382e;
+  padding-block: clamp(42px, 4.6vw, 60px);
+}
+.dark .music-section {
+  --faint: #a1a1aa;
+  --shade: #000c;
+}
+
+.music-section .find-song {
+  margin-left: 0;
+  height: 36px;
+  padding: 0 14px 0 11px;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 560;
+  border-radius: 999px;
+  background: var(--glass-sheen), var(--card);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  box-shadow: var(--glass-rim);
+  transition: color .18s ease, border-color .18s ease, background-color .18s ease, transform .15s ease;
+}
+.music-section .find-song .spotify-mark {
+  width: 17px;
+  height: 17px;
+}
+.portfolio .music-section .find-song:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--signal, var(--blue)) 55%, var(--edge));
+  background: var(--soft);
+  transform: translateY(-1px);
+}
+
+/* Borderless open stage directly over the portfolio canvas */
+.music-open-stage {
+  position: relative;
+  isolation: isolate;
+  padding-top: 4px;
+  overflow-x: clip;
+  overflow-y: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.music-open-stage::before {
+  content: "";
+  position: absolute;
+  inset: -4% 12% 38%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--signal, #ff4d5a) 13%, transparent),
+    transparent 74%
+  );
+  filter: blur(28px);
+  transition: background .45s ease;
+}
+.dark .music-open-stage::before {
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--signal, #ff4d5a) 16%, transparent),
+    transparent 74%
+  );
+}
+
+.music-deck-unit {
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+  width: min(100%, 420px);
+  margin: 0 auto;
+}
+.music-deck-unit .deck-screen { font-size: 2.18cqw; }
+.music-deck-unit .deck-screen strong { font-size: 4.65cqw; }
+.music-deck-unit .reader-pad span { font-size: 2.25cqw; }
+
+/* 3D Cover-Flow horizontal scrolling rail (no overflow/clip-path here so cards fly unclipped onto SCAN HERE above; .music-open-stage clips horizontal overflow for the whole stage) */
+.music-rail-viewport {
+  --rail-card-w: clamp(136px, 13.8vw, 156px);
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: calc(var(--rail-card-w) * 1.5 + 42px);
+  margin-top: clamp(22px, 2.8vw, 32px);
+  perspective: 1150px;
+  touch-action: pan-y;
+}
+
+.song-rack-carousel {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  transform-style: preserve-3d;
+}
+
+.song-rack-carousel .key-slot {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  margin-left: calc(var(--rail-card-w) / -2);
+  width: var(--rail-card-w);
+  aspect-ratio: 2 / 3;
+  container-type: inline-size;
+  --fan: 0deg;
+  --rise: 0;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+
+.song-rack-carousel .key-slot:nth-child(3n + 1),
+.song-rack-carousel .key-slot:nth-child(3n) {
+  --fan: 0deg;
+  --rise: 0;
+}
+
+.song-rack-carousel .song-key {
+  border-radius: 8.4cqw;
+  perspective: 360cqw;
+  touch-action: pan-y;
+}
+
+.song-rack-carousel .key-body {
+  transform: rotateX(4deg);
+}
+
+.song-rack-carousel .key-body::before {
+  transform: translateZ(-2.6cqw) translateY(1.8cqw);
+  box-shadow: 0 3cqw 5cqw #0004, 0 11cqw 16cqw var(--shade);
+}
+
+.song-rack-carousel .song-key[aria-current] .key-body::before {
+  box-shadow:
+    0 0 0 1.6cqw var(--tint),
+    0 2.5cqw 16cqw color-mix(in srgb, var(--tint) 52%, transparent),
+    0 10cqw 14cqw var(--shade);
+}
+
+.song-rack-carousel .song-key[aria-current] .key-body {
+  transform: translateY(-4cqw);
+}
+
+.song-rack-carousel .song-key[data-pose="scanning"] .key-body {
+  transform: none;
+  transition-duration: .16s;
+}
+
+@media (hover: hover) {
+  .song-rack-carousel .song-key[data-pose="rest"]:hover .key-body {
+    transform: translate3d(0, -6.5cqw, 14cqw) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+    transition-duration: .2s;
+  }
+}
+
+.song-rack-carousel .key-slot[data-focal="true"] .key-print::before {
+  background-position: 62%;
+}
+
+.song-rack-carousel .key-print {
+  box-shadow:
+    inset 0 0 0 .7cqw #fff5,
+    inset 1.2cqw 1.2cqw 1.4cqw #fff4,
+    inset -.6cqw -.8cqw 1.6cqw #0006;
+  text-shadow: 0 .6cqw 3cqw #0b0d1a80;
+}
+
+.song-rack-carousel .key-id,
+.song-rack-carousel .key-hole,
+.song-rack-carousel .key-print > svg {
+  top: 7.5cqw;
+}
+
+.song-rack-carousel .key-id {
+  left: 8.2cqw;
+  font-size: 7.4cqw;
+}
+
+.song-rack-carousel .key-hole {
+  top: 9.8cqw;
+  height: 5cqw;
+  border-radius: 3.6cqw;
+  box-shadow: inset 0 1.3cqw 1cqw #000b, 0 .6cqw .6cqw #fff8, 0 -.5cqw .6cqw #080814af;
+}
+
+.song-rack-carousel .key-print > svg {
+  right: 7.4cqw;
+  width: 11.6cqw;
+}
+
+.song-rack-carousel .key-cover {
+  inset: 23cqw 8cqw auto;
+  border-radius: 5.4cqw;
+  box-shadow: 0 5cqw 9cqw #0008, 0 0 0 .65cqw rgba(255, 255, 255, .2);
+}
+
+.song-rack-carousel .key-info {
+  inset: auto 8cqw 7.4cqw;
+}
+
+.song-rack-carousel .key-info strong {
+  font-size: 9.7cqw;
+  line-height: 1.26;
+}
+
+.song-rack-carousel .key-info > .key-meta {
+  margin-top: 2cqw;
+  gap: 3cqw;
+  font-size: 5.45cqw;
+}
+
+.song-rack-carousel .key-spotify {
+  width: 8.4cqw;
+  height: 8.4cqw;
+}
+
+.song-rack-carousel .key-info i {
+  display: none;
+}
+
+.song-rack-carousel .key-beam {
+  height: 2.6cqw;
+  box-shadow: 0 0 4cqw white, 0 -11cqw 18cqw 11cqw var(--tint);
+}
+
+/* Minimalist unified carousel dock (pager + Find song) */
+.music-rail-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.music-rail-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-rail-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--edge);
+  flex: none;
+}
+
+.portfolio .music-section .rail-nav-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: var(--glass-sheen), var(--card);
+  color: var(--copy);
+  box-shadow: var(--glass-rim);
+  transition: color .18s ease, border-color .18s ease, background-color .18s ease, transform .15s ease;
+}
+.portfolio .music-section .rail-nav-btn:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--signal, var(--blue)) 55%, var(--edge));
+  background: var(--soft);
+  transform: translateY(-1px);
+}
+.portfolio .music-section .rail-nav-btn:active {
+  transform: scale(.94);
+}
+
+.rail-dots {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: var(--glass-sheen), var(--card);
+  box-shadow: var(--glass-rim);
+}
+
+.portfolio .music-section .rail-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--copy) 34%, transparent);
+  transition: width .28s cubic-bezier(.22, 1, .36, 1), background-color .24s ease, box-shadow .24s ease;
+}
+.portfolio .music-section .rail-dot:hover {
+  background: color-mix(in srgb, var(--dot-color) 75%, var(--ink));
+}
+.portfolio .music-section .rail-dot[data-active="true"] {
+  width: 22px;
+  background: var(--dot-color);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--dot-color) 55%, transparent);
+}
+.portfolio .music-section .rail-dot[data-playing="true"] {
+  background: var(--dot-color);
+}
+
+.music-section .guest-summary {
+  margin-top: 18px;
+}
+
+/* Protect hardware deck & collector cards from global .portfolio link/button hover overrides */
+.portfolio .music-section .song-key {
+  color: white;
+  transition: none;
+}
+.portfolio .music-section .song-key[data-pose="rest"] {
+  transition: transform .28s cubic-bezier(.2, .8, .3, 1);
+}
+.portfolio .music-section .song-key:hover {
+  color: white;
+}
+.portfolio .music-section .transport button {
+  color: #323434;
+}
+.portfolio .music-section .transport button:hover {
+  color: #181a1c;
+}
+.portfolio .music-section .transport .deck-play,
+.portfolio .music-section .transport .deck-play:hover {
+  color: #292221;
+}
+.portfolio .music-section .guest-summary a {
+  color: var(--ink);
+}
+.portfolio .music-section .guest-summary button:hover,
+.portfolio .music-section .music-picker button:hover {
+  color: var(--ink);
+}
+.portfolio .music-section .music-picker form button,
+.portfolio .music-section .music-picker form button:hover {
+  color: #081711;
+}
+.portfolio .music-section .picker-results button:hover {
+  color: #0a1512;
+}
+.portfolio .music-section .picker-panel > p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--faint);
+}
+
+@media (max-width: 600px) {
+  .music-section {
+    padding-block: 36px;
+  }
+  .music-deck-unit {
+    width: min(100%, 312px);
+  }
+  .music-rail-viewport {
+    --rail-card-w: 136px;
+    margin-top: 22px;
+    height: calc(var(--rail-card-w) * 1.5 + 34px);
+  }
+  .song-rack-carousel .key-slot {
+    top: 10px;
+  }
+  .music-rail-controls {
+    margin-top: 6px;
+    gap: 10px;
+  }
+  .music-rail-sep {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .music-deck-unit {
+    width: 100%;
+  }
+  .music-rail-viewport {
+    --rail-card-w: 124px;
+  }
 }

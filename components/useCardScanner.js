@@ -11,13 +11,17 @@ function translate(x, y) {
   return `translate3d(${x}px, ${y}px, 0)`;
 }
 
-export default function useCardScanner(onScan) {
+export default function useCardScanner(onScan, options = {}) {
+  const { carousel = false, onSwipeStart, onSwipeMove, onSwipeEnd, onBeforeScan, onScanComplete } = options;
   const deck = useRef(null);
   const reader = useRef(null);
   const cards = useRef([]);
   const drag = useRef(null);
   const flight = useRef(null);
   const ignoreClick = useRef(false);
+  const callbacks = useRef({ onSwipeStart, onSwipeMove, onSwipeEnd, onBeforeScan, onScanComplete });
+  callbacks.current = { onSwipeStart, onSwipeMove, onSwipeEnd, onBeforeScan, onScanComplete };
+
   const [scanning, setScanning] = useState(null);
   const [carried, setCarried] = useState(null);
   const [over, setOver] = useState(false);
@@ -26,9 +30,10 @@ export default function useCardScanner(onScan) {
     const current = drag.current;
     if (!current) return;
     drag.current = null;
-    const { button, pointerId } = current;
+    const { button, pointerId, mode } = current;
     button.style.transform = "";
     if (button.hasPointerCapture(pointerId)) button.releasePointerCapture(pointerId);
+    if (mode === "swipe") callbacks.current.onSwipeEnd?.(0);
     setCarried(null);
     setOver(false);
   }
@@ -50,9 +55,15 @@ export default function useCardScanner(onScan) {
 
   function scan(index) {
     const card = cards.current[index];
+    if (!card || !reader.current) {
+      onScan(index);
+      return;
+    }
     const start = card.style.transform || "none";
     cancelDrag();
     flight.current?.cancel();
+    // Flatten parent carousel slot transform before measuring exact screen coordinates.
+    callbacks.current.onBeforeScan?.(index);
     // Start playback during the gesture, including on mobile Safari.
     onScan(index);
     const from = card.parentElement.getBoundingClientRect();
@@ -63,15 +74,21 @@ export default function useCardScanner(onScan) {
     setScanning(index);
     const animation = card.animate(reduced ? [{ opacity: 0.8 }, { opacity: 1 }] : [
       { transform: start, easing: "cubic-bezier(.23,.85,.32,1)" },
-      { transform: docked, offset: 0.33 },
-      { transform: docked, offset: 0.68, easing: "cubic-bezier(.4,0,.2,1)" },
+      { transform: docked, offset: 0.30 },
+      { transform: docked, offset: 0.72, easing: "cubic-bezier(.4,0,.2,1)" },
       { transform: "none" },
-    ], { duration: reduced ? 180 : 1050 });
+    ], { duration: reduced ? 180 : 1200 });
     flight.current = animation;
     animation.onfinish = () => {
       if (flight.current === animation) {
         flight.current = null;
         setScanning(null);
+        callbacks.current.onScanComplete?.(index);
+      }
+    };
+    animation.oncancel = () => {
+      if (flight.current === animation) {
+        flight.current = null;
       }
     };
   }
@@ -91,7 +108,16 @@ export default function useCardScanner(onScan) {
         const button = event.currentTarget;
         const { clientX, clientY, pointerId } = event;
         ignoreClick.current = false;
-        drag.current = { button, pointerId, clientX, clientY, moved: false };
+        drag.current = {
+          button,
+          pointerId,
+          clientX,
+          clientY,
+          lastX: clientX,
+          lastTime: performance.now(),
+          velocityX: 0,
+          mode: null,
+        };
         button.setPointerCapture(pointerId);
       },
       onPointerMove(event) {
@@ -106,20 +132,47 @@ export default function useCardScanner(onScan) {
         if (!active || event.pointerId !== active.pointerId) return;
         const x = event.clientX - active.clientX;
         const y = event.clientY - active.clientY;
-        if (!active.moved && Math.hypot(x, y) < 6) return;
-        if (!active.moved) {
-          active.moved = true;
+        if (!active.mode && Math.hypot(x, y) < 7) return;
+        if (!active.mode) {
           ignoreClick.current = true;
-          flight.current?.cancel();
-          setScanning(null);
-          setCarried(index);
+          const isHorizontalSwipe = carousel && (Math.abs(x) >= Math.abs(y) * 1.1 || y > 8);
+          if (isHorizontalSwipe) {
+            active.mode = "swipe";
+            callbacks.current.onSwipeStart?.();
+          } else {
+            active.mode = "carry";
+            flight.current?.cancel();
+            setScanning(null);
+            callbacks.current.onBeforeScan?.(index);
+            setCarried(index);
+          }
+        }
+        if (active.mode === "swipe") {
+          const now = performance.now();
+          const dx = event.clientX - active.lastX;
+          const dt = Math.max(8, now - active.lastTime);
+          active.velocityX = active.velocityX * 0.55 + (dx / dt) * 16 * 0.45;
+          active.lastX = event.clientX;
+          active.lastTime = now;
+          callbacks.current.onSwipeMove?.(dx);
+          return;
         }
         active.button.style.transform = translate(x, y);
         setOver(onReader(event));
       },
       onPointerUp(event) {
-        if (event.pointerId !== drag.current?.pointerId) return;
-        if (drag.current.moved && onReader(event)) scan(index);
+        const active = drag.current;
+        if (!active || event.pointerId !== active.pointerId) return;
+        if (active.mode === "swipe") {
+          const vel = active.velocityX;
+          drag.current = null;
+          if (active.button.hasPointerCapture(active.pointerId)) {
+            active.button.releasePointerCapture(active.pointerId);
+          }
+          callbacks.current.onSwipeEnd?.(vel);
+          return;
+        }
+        if (active.mode === "carry" && onReader(event)) scan(index);
         else cancelDrag();
       },
       onLostPointerCapture(event) {

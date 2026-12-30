@@ -17,6 +17,7 @@ import {
 } from "../lib/sound";
 import { EDUCATION, EXPERIENCE, STACK_CATEGORIES, WHAT_I_CAN_DO } from "../data/profile";
 import CertificateGrid from "./CertificateGrid";
+import MusicDeck from "./MusicDeck";
 import SelectedProjects from "./SelectedProjects";
 import MediaModal from "./MediaModal";
 import About from "./About";
@@ -262,7 +263,7 @@ function Footer() {
             <span className="footer-meta">Phnom Penh, Cambodia</span>
           </div>
           <div className="footer-links">
-            <a className="footer-nav" href="/music" onClick={() => playSoftClick()}>Music</a>
+            <a className="footer-nav" href="#music" onClick={() => playSoftClick()}>Music</a>
             <a className="footer-nav" href="/services" onClick={() => playSoftClick()}>Services</a>
             <a className="footer-source" href={github + "/Seavik"} target="_blank" rel="noreferrer" onClick={() => playSoftClick()}>Source code <ArrowUpRight size={15} /></a>
             <a href="#top" className="return-top" onClick={() => playSoftClick()}>Back to top <span><ArrowUp size={17} /></span></a>
@@ -291,6 +292,7 @@ export default function Portfolio() {
         <Skills />
         <Timeline education preview={setMedia} />
         <Certificates preview={setMedia} />
+        <MusicDeck embedded />
         <Contact />
       </main>
       <Footer />
