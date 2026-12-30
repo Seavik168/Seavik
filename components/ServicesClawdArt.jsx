@@ -37,7 +37,7 @@ export function ServicesStudioStage() {
           <i />
           <i />
         </span>
-        <span className="svc-stage-title">seavik-studio · live-pipeline</span>
+        <span className="svc-stage-title">Seavik Studio</span>
         <span className="svc-stage-pill">
           <b /> READY
         </span>
@@ -301,8 +301,8 @@ export function CardBarClawd({ variant = "portfolio" }) {
       onClick={triggerHop}
       aria-label={
         isAi
-          ? "Tiny AI Clawd sitting on Build website + Chatbot AI card — click to hop"
-          : "Tiny Clawd sitting on Building Portfolio card — click to hop"
+          ? "Make the AI assistant jump"
+          : "Make the portfolio assistant jump"
       }
       title="Click Clawd"
     >

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Menu, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUpRight, Menu, Music, Volume2, VolumeX, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { SERVICES } from "../data/services";
 import {
@@ -125,6 +125,21 @@ export default function SiteMenu({ onBook }) {
     setMenuOpen(false);
   }
 
+  const musicLink = !isServices && (
+    <Link
+      href="/music"
+      className="site-nav-icon-btn site-nav-music"
+      aria-label="Music"
+      title="Music deck"
+      onClick={() => {
+        playSoftClick();
+        closeMenu();
+      }}
+    >
+      <Music size={17} strokeWidth={2} aria-hidden="true" />
+    </Link>
+  );
+
   const navClasses = [
     "site-nav",
     scrolled ? "is-scrolled" : "",
@@ -190,6 +205,7 @@ export default function SiteMenu({ onBook }) {
 
           {/* Mobile-only prominent golden CTA matching rinlayheang.me */}
           <li className="site-nav-links-cta">
+            {musicLink}
             {isServices ? (
               <button
                 type="button"
@@ -261,6 +277,7 @@ export default function SiteMenu({ onBook }) {
           <ThemeToggle className="site-nav-icon-btn site-nav-theme-btn" />
         </div>
 
+        {musicLink}
         {isServices ? (
           <button
             type="button"
