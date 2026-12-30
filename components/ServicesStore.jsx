@@ -9,13 +9,14 @@ import {
   Check,
   ChevronDown,
   Clock3,
+  Columns2,
   Copy,
   Globe,
   LayoutTemplate,
   Linkedin,
   Mail,
   Minus,
-  Plus,
+  MessagesSquare,
   Send,
   SlidersHorizontal,
   X,
@@ -55,14 +56,13 @@ const GITHUB = "https://github.com/Seavik168";
 
 const SERVICE_ICONS = {
   portfolio: LayoutTemplate,
-  "web-ai": Globe,
+  "web-ai": MessagesSquare,
 };
 
 const STUDIO_SPECS = [
-  { metric: "24h", label: "Proposal turnaround", detail: "Fixed scope & timeline" },
-  { metric: "100%", label: "Full ownership", detail: "Private GitHub repository" },
-  { metric: "KH + EN", label: "Bilingual AI", detail: "Native Khmer & English" },
-  { metric: "50 / 50", label: "Milestone billing", detail: "KHQR & bank transfer" },
+  { metric: "24h", label: "Proposal time" },
+  { metric: "100%", label: "Code ownership" },
+  { metric: "50/50", label: "Payment split" },
 ];
 
 const COMPARISON_ROWS = [
@@ -77,11 +77,11 @@ const COMPARISON_ROWS = [
     isMono: true,
   },
   {
-    label: "Responsive UI & dark/light mode",
+    label: "Responsive design, light and dark themes",
     values: [true, true],
   },
   {
-    label: "24/7 AI Chatbot (Khmer & English)",
+    label: "Bilingual AI chatbot",
     values: [false, true],
   },
   {
@@ -89,11 +89,11 @@ const COMPARISON_ROWS = [
     values: [false, true],
   },
   {
-    label: "Full GitHub source ownership",
+    label: "Full source code ownership",
     values: [true, true],
   },
   {
-    label: "Production deployment & domain",
+    label: "Deployment and domain setup",
     values: [true, true],
   },
 ];
@@ -121,14 +121,108 @@ function TelegramIcon({ size = 18 }) {
   );
 }
 
-function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
+const NO_ADDONS = [];
+
+function toggleOption(selections, serviceId, optionId) {
+  const selected = selections[serviceId] || NO_ADDONS;
+  return {
+    ...selections,
+    [serviceId]: selected.includes(optionId)
+      ? selected.filter(id => id !== optionId)
+      : [...selected, optionId],
+  };
+}
+
+function estimate(service, selected) {
+  const addons = service.addons.filter(addon => selected.includes(addon.id));
+  const extraCost = addons.reduce((sum, addon) => sum + addon.price, 0);
+  return { addons, extraCost, total: service.startingPrice + extraCost };
+}
+
+function AddonOptions({ service, selected, onToggle }) {
+  return (
+    <div className="svc-options" role="group" aria-label={service.name + " add-ons"}>
+      {service.addons.map(addon => {
+        const checked = selected.includes(addon.id);
+        return (
+          <label key={addon.id} className="svc-option">
+            <input type="checkbox" checked={checked} onChange={() => onToggle(addon.id)} />
+            <span>{addon.label}</span>
+            <span className="tabular-nums">+${addon.price}</span>
+          </label>
+        );
+      })}
+    </div>
+  );
+}
+
+function PackageCard({ service, picked, onToggle, onOrder }) {
+  const Icon = SERVICE_ICONS[service.icon] || Globe;
+  const { extraCost, total } = estimate(service, picked);
+  const sample = service.sampleProject;
+
+  return (
+    <article className={`svc-card glass-panel${service.featured ? " is-featured" : ""}`} aria-labelledby={service.id}>
+      <CardBarClawd variant={service.id === "building-portfolio" ? "portfolio" : "chatbot"} />
+      <div className="svc-card-top">
+        <span className="svc-card-icon" aria-hidden="true">
+          <Icon size={24} strokeWidth={1.8} />
+        </span>
+        <h3 id={service.id}>{service.name}</h3>
+        <span className="svc-card-badge">{service.badge}</span>
+      </div>
+      <div className="svc-price-row">
+        <div className="svc-price" aria-live="polite" aria-atomic="true">
+          {picked.length ? "Estimate" : "From"}
+          <strong className="tabular-nums">${total}</strong>
+          <span>USD</span>
+        </div>
+        <span className="svc-timeline"><Clock3 size={15} aria-hidden="true" /> {service.timeline}</span>
+      </div>
+
+      <p className="svc-tagline">{service.tagline}</p>
+      <ul className="svc-deliverables" aria-label={service.name + " includes"}>
+        {service.deliverables.map(item => (
+          <li key={item}><Check size={16} strokeWidth={2.4} aria-hidden="true" /> {item}</li>
+        ))}
+      </ul>
+      <p className="svc-stack">{service.stack.join(" · ")}</p>
+
+      <details className="svc-extras">
+        <summary onClick={event => {
+          if (event.currentTarget.parentElement.open) playCollapseSound();
+          else playExpandSound();
+        }}>
+          <SlidersHorizontal size={16} aria-hidden="true" /> Optional add-ons
+          {picked.length > 0 && <span className="svc-added">+${extraCost}</span>}
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        <AddonOptions service={service} selected={picked} onToggle={onToggle} />
+      </details>
+      <div className="svc-card-actions">
+        <button type="button" className={`svc-btn ${service.featured ? "primary" : "ink"}`}
+          aria-haspopup="dialog" onClick={onOrder}>
+          Configure &amp; order{picked.length > 0 && ` · $${total}`} <ArrowUpRight size={16} aria-hidden="true" />
+        </button>
+        {sample && (
+          <Link href={sample.href} target={sample.external ? "_blank" : undefined}
+            rel={sample.external ? "noreferrer" : undefined}
+            className="svc-sample-link" onClick={() => playSoftClick()}>
+            {sample.label} <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function OrderModal({ initialServiceId, selections, onToggle, onClose }) {
   const dialogRef = useRef(null);
   const bodyRef = useRef(null);
   const nameInputRef = useRef(null);
   const emailInputRef = useRef(null);
   const detailsInputRef = useRef(null);
   const [serviceId, setServiceId] = useState(initialServiceId || SERVICES[0].id);
-  const [selectedAddons, setSelectedAddons] = useState(initialAddons);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [timeline, setTimeline] = useState("");
@@ -136,6 +230,8 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
   const [status, setStatus] = useState("idle");
   const [activeChannel, setActiveChannel] = useState(null);
   const [copiedMessage, setCopiedMessage] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
+  const [linkedInCopied, setLinkedInCopied] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
 
   const service = useMemo(
@@ -152,33 +248,17 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
     };
   }, []);
 
-  const chosenAddons = useMemo(
-    () => service.addons.filter((a) => selectedAddons.includes(a.id)),
-    [service, selectedAddons]
+  const selectedAddons = selections[serviceId] || NO_ADDONS;
+  const { addons: chosenAddons, total: estimatedTotal } = useMemo(
+    () => estimate(service, selectedAddons), [service, selectedAddons]
   );
-
-  const addonTotal = useMemo(
-    () => chosenAddons.reduce((sum, a) => sum + a.price, 0),
-    [chosenAddons]
-  );
-
-  const estimatedTotal = service.startingPrice + addonTotal;
-
-  const summaryMeta = useMemo(() => {
-    const addonNote =
-      chosenAddons.length === 0
-        ? "Base package"
-        : chosenAddons.length === 1
-          ? `+ ${chosenAddons[0].label}`
-          : `+ ${chosenAddons.length} add-ons`;
-    return `${addonNote} · ${service.timeline}`;
-  }, [chosenAddons, service.timeline]);
+  const addonNote = chosenAddons.length === 0
+    ? "Base package"
+    : chosenAddons.length === 1 ? "1 add-on" : chosenAddons.length + " add-ons";
+  const summaryMeta = `${addonNote} · ${service.timeline}`;
 
   const fullOrderMessage = useMemo(() => {
-    const chosen = service.addons
-      .filter((a) => selectedAddons.includes(a.id))
-      .map((a) => `${a.label} (+$${a.price})`);
-
+    const chosen = chosenAddons.map(a => `${a.label} (+$${a.price})`);
     return [
       "Hi Mao Seavik,",
       "",
@@ -193,7 +273,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
     ]
       .filter((line) => line !== null)
       .join("\n");
-  }, [service, selectedAddons, estimatedTotal, name, email, timeline, details]);
+  }, [service, chosenAddons, estimatedTotal, name, email, timeline, details]);
 
   const telegramHref = useMemo(
     () => `${TELEGRAM_URL}?text=${encodeURIComponent(fullOrderMessage)}`,
@@ -210,15 +290,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
   function handleServiceChange(nextId) {
     playTickClick();
     setServiceId(nextId);
-    setSelectedAddons([]);
     if (status !== "idle") setStatus("idle");
-  }
-
-  function toggleAddon(id) {
-    playTickClick();
-    setSelectedAddons((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
   }
 
   function closeModal() {
@@ -238,16 +310,22 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
   async function handleCopyButton() {
     playSoftClick();
     const ok = await copyOrderText();
+    setCopyFailed(!ok);
+    if (!ok) setShowPreview(true);
     if (ok) {
       setCopiedMessage(true);
       setTimeout(() => setCopiedMessage(false), 2200);
     }
   }
 
-  function handlePlatformClick(channel) {
+  async function handlePlatformClick(channel) {
     playConfirmation();
     setActiveChannel(channel);
-    copyOrderText();
+    if (channel === "linkedin") {
+      const copied = await copyOrderText();
+      setLinkedInCopied(copied);
+      if (!copied) setShowPreview(true);
+    }
   }
 
   function handleSubmit(event) {
@@ -273,10 +351,12 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
     }
 
     setActiveChannel(null);
+    setCopyFailed(false);
+    setCopiedMessage(false);
     setShowPreview(false);
     setStatus("submitted");
     playConfirmation();
-    bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    bodyRef.current?.scrollTo({ top: 0 });
 
     // Log inquiry in the background so platform selection opens immediately
     fetch(FORM_URL, {
@@ -318,7 +398,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                     onClick={() => {
                       playSoftClick();
                       setStatus("idle");
-                      bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+                      bodyRef.current?.scrollTo({ top: 0 });
                     }}
                   >
                     <span className="order-step-dot" aria-hidden="true">
@@ -337,12 +417,12 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
               <li className={`order-step${status === "submitted" ? " is-active" : ""}`}>
                 <span className="order-step-label">
                   <span className="order-step-dot tabular-nums" aria-hidden="true">2</span>
-                  <span>Send</span>
+                  <span>Contact</span>
                 </span>
               </li>
             </ol>
             <h2 id="order-modal-title">
-              {status === "submitted" ? "Choose a platform" : service.name}
+              {status === "submitted" ? "Choose a platform" : "Project inquiry"}
             </h2>
           </div>
           <button
@@ -375,7 +455,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
 
               <div className="order-dispatch-intro">
                 <p>
-                  Select where you want to chat — your package and details are pre-filled automatically.
+                  Open a draft in Telegram or email, or copy your message for LinkedIn.
                 </p>
               </div>
 
@@ -398,7 +478,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                     <small>Direct chat · @{TELEGRAM_HANDLE}</small>
                   </span>
                   <span className="order-channel-cta" aria-hidden="true">
-                    <span>Send</span>
+                    <span>Open</span>
                     <ArrowUpRight size={14} />
                   </span>
                 </a>
@@ -418,7 +498,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                     <small>{EMAIL}</small>
                   </span>
                   <span className="order-channel-cta" aria-hidden="true">
-                    <span>Send</span>
+                    <span>Open</span>
                     <ArrowUpRight size={14} />
                   </span>
                 </a>
@@ -440,7 +520,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                     <small>in/mao-seavik · Copies message</small>
                   </span>
                   <span className="order-channel-cta" aria-hidden="true">
-                    <span>Send</span>
+                    <span>Open</span>
                     <ArrowUpRight size={14} />
                   </span>
                 </a>
@@ -461,7 +541,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                   )}
                   {activeChannel === "linkedin" && (
                     <span>
-                      Order copied — press Paste (⌘V / Ctrl+V) in LinkedIn chat.
+                      {linkedInCopied ? "Message copied. Paste it into LinkedIn chat." : "Copy your message below and paste it into LinkedIn chat."}
                     </span>
                   )}
                 </p>
@@ -498,6 +578,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                     )}
                   </button>
                 </div>
+                {copyFailed && <p role="status" className="order-error">Select the message below to copy it manually.</p>}
                 {showPreview && (
                   <pre className="order-msg-preview">{fullOrderMessage}</pre>
                 )}
@@ -510,7 +591,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                   onClick={() => {
                     playSoftClick();
                     setStatus("idle");
-                    bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+                    bodyRef.current?.scrollTo({ top: 0 });
                   }}
                 >
                   <ArrowLeft size={15} aria-hidden="true" /> Edit details
@@ -525,57 +606,24 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
               </div>
             </div>
           ) : (
-            <form className="order-form" onSubmit={handleSubmit} noValidate>
-              <div className="order-field">
-                <span className="order-label">Select product</span>
-                <div className="order-service-pills" role="radiogroup" aria-label="Choose a service">
-                  {SERVICES.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={item.id === service.id}
-                      className={`order-pill${item.id === service.id ? " is-active" : ""}`}
-                      onClick={() => handleServiceChange(item.id)}
-                    >
+            <form id="service-inquiry" className="order-form" onSubmit={handleSubmit} noValidate>
+              <fieldset className="order-field">
+                <legend className="order-label">Choose a package</legend>
+                <div className="order-service-pills">
+                  {SERVICES.map(item => (
+                    <label key={item.id} className="order-pill">
+                      <input type="radio" name="package" value={item.id}
+                        checked={item.id === service.id} onChange={() => handleServiceChange(item.id)} />
                       <span>{item.name}</span>
                       <span className="tabular-nums">${item.startingPrice}</span>
-                    </button>
+                    </label>
                   ))}
                 </div>
-              </div>
+              </fieldset>
 
               <div className="order-field">
                 <span className="order-label">Optional add-ons</span>
-                <div className="order-addons">
-                  {service.addons.map((addon) => {
-                    const checked = selectedAddons.includes(addon.id);
-                    return (
-                      <button
-                        key={addon.id}
-                        type="button"
-                        role="checkbox"
-                        aria-checked={checked}
-                        className={`order-addon${checked ? " is-checked" : ""}`}
-                        onClick={() => toggleAddon(addon.id)}
-                      >
-                        <span className="order-check" aria-hidden="true">
-                          {checked && <Check size={13} strokeWidth={2.6} />}
-                        </span>
-                        <span className="order-addon-text">{addon.label}</span>
-                        <span className="order-addon-price tabular-nums">+${addon.price}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="order-estimate">
-                <div>
-                  <span className="order-est-label">Estimated starting total</span>
-                  <small>Typical delivery: {service.timeline}</small>
-                </div>
-                <strong className="tabular-nums">From ${estimatedTotal}</strong>
+                <AddonOptions service={service} selected={selectedAddons} onToggle={id => onToggle(serviceId, id)} />
               </div>
 
               <div className="order-grid">
@@ -620,7 +668,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
               </div>
 
               <label className="order-input-wrap">
-                <span>Preferred timeline or Telegram handle (optional)</span>
+                <span>Timeline or Telegram handle (optional)</span>
                 <input
                   type="text"
                   name="timeline"
@@ -636,7 +684,7 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                   ref={detailsInputRef}
                   name="details"
                   rows={4}
-                  placeholder={`Tell me about your ${(service?.name || "project").toLowerCase()} goals, features, or reference links...`}
+                  placeholder="What would you like to build? Include any features or examples you have in mind."
                   value={details}
                   aria-invalid={status === "empty" && !details.trim() ? "true" : undefined}
                   onChange={(e) => {
@@ -646,29 +694,29 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
                   required
                 />
               </label>
-
-              {status === "empty" && (
-                <p className="order-error" role="alert">
-                  Please fill in your name, email address, and project details before continuing.
-                </p>
-              )}
-              {status === "invalid_email" && (
-                <p className="order-error" role="alert">
-                  Please enter a valid email address.
-                </p>
-              )}
-
-              <div className="order-submit-row">
-                <button
-                  type="submit"
-                  className="svc-btn primary order-submit"
-                >
-                  <Send size={16} aria-hidden="true" /> Send order inquiry
-                </button>
-              </div>
             </form>
           )}
         </div>
+        {status !== "submitted" && (
+          <div className="order-footer">
+            {status === "empty" && (
+              <p className="order-error" role="alert">Enter your name, email, and project details.</p>
+            )}
+            {status === "invalid_email" && (
+              <p className="order-error" role="alert">Please enter a valid email address.</p>
+            )}
+            <div className="order-estimate">
+              <div>
+                <span className="order-est-label">Estimated total</span>
+                <strong className="tabular-nums" aria-live="polite">${estimatedTotal} USD</strong>
+                <small>Delivery in {service.timeline}</small>
+              </div>
+              <button type="submit" form="service-inquiry" className="svc-btn primary order-submit">
+                Send inquiry <Send size={16} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </dialog>
   );
@@ -676,37 +724,31 @@ function OrderModal({ initialServiceId, initialAddons = [], onClose }) {
 
 export default function ServicesStore() {
   const containerRef = useRef(null);
-  const motion = usePortfolioMotion(containerRef);
+  const { enabled: motionActive } = usePortfolioMotion(containerRef);
   const [activeOrder, setActiveOrder] = useState(null);
-  const [cardAddons, setCardAddons] = useState({});
+  const [selections, setSelections] = useState({});
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [emailCopyFailed, setEmailCopyFailed] = useState(false);
 
-  const motionActive = motion.enabled;
-
-  function toggleCardAddon(serviceId, addonId) {
+  function toggleAddon(serviceId, addonId) {
     playTickClick();
-    setCardAddons((prev) => {
-      const current = prev[serviceId] || [];
-      const next = current.includes(addonId)
-        ? current.filter((item) => item !== addonId)
-        : [...current, addonId];
-      return { ...prev, [serviceId]: next };
-    });
+    setSelections(prev => toggleOption(prev, serviceId, addonId));
   }
 
   function openOrder(id) {
     playPreviewSound();
-    setActiveOrder({ id, addons: cardAddons[id] || [] });
+    setActiveOrder(id);
   }
 
   async function handleCopyEmail() {
     playSoftClick();
     try {
       await navigator.clipboard.writeText(EMAIL);
+      setEmailCopyFailed(false);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
-      // Clipboard blocked
+      setEmailCopyFailed(true);
     }
   }
 
@@ -725,24 +767,23 @@ export default function ServicesStore() {
       <SiteMenu onBook={() => openOrder("website-ai")} />
 
       <main className="wrap svc-main">
-        {/* Asymmetric Two-Column Executive Hero */}
         <section className="svc-hero" aria-labelledby="services-heading">
           <div className="svc-hero-copy">
             <div className="svc-eyebrow">
               <span className="svc-live-dot" aria-hidden="true" />
-              <span>Accepting client projects · Phnom Penh &amp; Remote</span>
+              <span>Available for projects · Phnom Penh &amp; remote</span>
             </div>
 
             <ClaudeHeadingCombo
               as="h1"
               id="services-heading"
-              text="Engineering & AI Services."
+              text="Web & AI services."
               variant="builder"
               className="svc-hero-title"
               enabled={motionActive && !activeOrder}
             />
             <p className="svc-lead">
-              Production software engineered from scratch — standout personal portfolios and full-stack websites with 24/7 bilingual AI chatbots, delivered with 100% source ownership.
+              I build portfolios and business websites. My AI chatbots answer customer questions in Khmer and English.
             </p>
 
             <div className="svc-hero-actions">
@@ -751,208 +792,60 @@ export default function ServicesStore() {
                 className="svc-btn primary"
                 onClick={() => playSoftClick()}
               >
-                Explore packages <ArrowDown size={16} aria-hidden="true" />
+                View packages <ArrowDown size={16} aria-hidden="true" />
               </a>
               <button
                 type="button"
                 className="svc-btn secondary"
+                aria-haspopup="dialog"
                 onClick={() => openOrder("website-ai")}
               >
-                Request custom quote <ArrowUpRight size={15} aria-hidden="true" />
+                Get a quote <ArrowUpRight size={15} aria-hidden="true" />
               </button>
             </div>
           </div>
 
-          {/* Live 2D Clawd Studio Stage + Delivery Telemetry Card */}
-          <aside className="svc-spec-card glass-panel" aria-label="Studio workflow and delivery standards">
+          <aside className="svc-spec-card glass-panel" aria-label="Project terms">
             <ServicesStudioStage />
-            <div className="svc-spec-head">
-              <span>STUDIO STANDARDS</span>
-              <span className="svc-spec-status">OPEN · ACCEPTING ORDERS</span>
-            </div>
             <dl className="svc-spec-grid">
               {STUDIO_SPECS.map((spec) => (
                 <div key={spec.label} className="svc-spec-item">
                   <dt>{spec.label}</dt>
                   <dd className="tabular-nums">{spec.metric}</dd>
-                  <span>{spec.detail}</span>
                 </div>
               ))}
             </dl>
           </aside>
         </section>
 
-        {/* Product Catalog */}
         <section id="catalog" className="svc-catalog" aria-labelledby="catalog-heading">
-          <div className="svc-catalog-head">
-            <div>
-              <span className="svc-kicker">01 / PACKAGES</span>
-              <h2 id="catalog-heading">Available packages</h2>
-              <p>Select optional add-ons below to preview your live estimate, then send via Telegram, Email, or LinkedIn.</p>
-            </div>
+          <div className="svc-section-head">
+            <h2 id="catalog-heading">Service packages</h2>
+            <a className="svc-compare-link" href="#compare" onClick={() => playSoftClick()}>
+              <Columns2 size={16} aria-hidden="true" /> Compare<span> packages</span>
+            </a>
           </div>
-
-          {/* 2-Column Product Showcase Grid */}
           <div className="svc-grid">
-            {SERVICES.map((service) => {
-              const Icon = SERVICE_ICONS[service.icon] || Globe;
-              const picked = cardAddons[service.id] || [];
-              const extraCost = service.addons
-                .filter((addon) => picked.includes(addon.id))
-                .reduce((sum, addon) => sum + addon.price, 0);
-              const liveTotal = service.startingPrice + extraCost;
-
-              return (
-                <article
-                  key={service.id}
-                  className={`svc-card glass-panel${service.featured ? " is-featured" : ""}`}
-                >
-                  {/* Small animated 2D pixel Clawd perched cleanly on the card's top border bar */}
-                  <CardBarClawd
-                    variant={service.id === "building-portfolio" ? "portfolio" : "chatbot"}
-                  />
-
-                  <div className="svc-card-top">
-                    <div className="svc-card-icon" aria-hidden="true">
-                      <Icon size={19} strokeWidth={1.75} />
-                    </div>
-                    <div className="svc-card-meta">
-                      <span className="svc-card-kicker tabular-nums">
-                        {service.index} · {service.category}
-                      </span>
-                    </div>
-                    <span
-                      className={`svc-card-badge${service.featured ? " is-accent" : ""}`}
-                    >
-                      {service.badge}
-                    </span>
-                  </div>
-
-                  <div className="svc-card-head">
-                    <h3>{service.name}</h3>
-                    <p>{service.tagline}</p>
-                  </div>
-
-                  <div className="svc-price-row">
-                    <div className="svc-price">
-                      <span className="svc-price-prefix">
-                        {picked.length > 0 ? "Est." : "From"}
-                      </span>
-                      <strong className="tabular-nums">${liveTotal}</strong>
-                      <span className="svc-price-unit">USD</span>
-                      {picked.length > 0 && (
-                        <span className="svc-price-delta tabular-nums">
-                          +${extraCost} add-ons
-                        </span>
-                      )}
-                    </div>
-                    <span className="svc-timeline">
-                      <Clock3 size={13} aria-hidden="true" /> {service.timeline}
-                    </span>
-                  </div>
-
-                  <p className="svc-ideal">
-                    <strong>Best for:</strong> {service.idealFor}
-                  </p>
-
-                  <ul className="svc-deliverables" aria-label={`${service.name} deliverables`}>
-                    {service.deliverables.map((item) => (
-                      <li key={item}>
-                        <Check size={15} strokeWidth={2.2} aria-hidden="true" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Interactive On-Card Optional Add-Ons */}
-                  <div className="svc-card-addons">
-                    <span className="svc-addons-label">
-                      <SlidersHorizontal size={12} aria-hidden="true" />
-                      Optional add-ons (tap to include)
-                    </span>
-                    <div className="svc-addon-chips" role="group" aria-label={`${service.name} optional add-ons`}>
-                      {service.addons.map((addon) => {
-                        const active = picked.includes(addon.id);
-                        return (
-                          <button
-                            key={addon.id}
-                            type="button"
-                            className={`svc-addon-chip${active ? " is-selected" : ""}`}
-                            aria-pressed={active}
-                            onClick={() => toggleCardAddon(service.id, addon.id)}
-                          >
-                            <span className="svc-chip-icon" aria-hidden="true">
-                              {active ? <Check size={12} strokeWidth={2.6} /> : <Plus size={12} strokeWidth={2.2} />}
-                            </span>
-                            <span className="svc-chip-label">{addon.label}</span>
-                            <span className="svc-chip-price tabular-nums">+${addon.price}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="svc-card-foot-meta">
-                    <ul className="svc-stack" aria-label="Core stack">
-                      {service.stack.map((tech) => (
-                        <li key={tech}>{tech}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="svc-card-actions">
-                    <button
-                      type="button"
-                      className={`svc-btn ${service.featured ? "primary" : "ink"} svc-order-btn`}
-                      onClick={() => openOrder(service.id)}
-                    >
-                      {picked.length > 0
-                        ? `Configure & Order ($${liveTotal})`
-                        : "Configure & Order"}
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                    </button>
-                    {service.sampleProject &&
-                      (service.sampleProject.external ? (
-                        <a
-                          href={service.sampleProject.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="svc-sample-link"
-                          onClick={() => playSoftClick()}
-                        >
-                          {service.sampleProject.label}
-                          <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <Link
-                          href={service.sampleProject.href}
-                          className="svc-sample-link"
-                          onClick={() => playSoftClick()}
-                        >
-                          {service.sampleProject.label}
-                          <ArrowUpRight size={14} aria-hidden="true" />
-                        </Link>
-                      ))}
-                  </div>
-                </article>
-              );
-            })}
+            {SERVICES.map(service => (
+              <PackageCard key={service.id} service={service} picked={selections[service.id] || NO_ADDONS}
+                onToggle={addonId => toggleAddon(service.id, addonId)}
+                onOrder={() => openOrder(service.id)} />
+            ))}
           </div>
         </section>
 
-        {/* Side-by-Side Comparison Matrix */}
         <section id="compare" className="svc-section" aria-labelledby="compare-title">
           <div className="svc-section-head">
-            <span className="svc-kicker">02 / SPECIFICATION</span>
             <h2 id="compare-title">Compare packages</h2>
-            <p>Quick breakdown of scope, turnaround, and included engineering standards.</p>
+            <a className="svc-compare-link" href="#catalog" onClick={() => playSoftClick()}>
+              Back to packages <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
-
           <div className="svc-compare glass-panel">
-            <table>
+            <table aria-labelledby="compare-title">
               <thead>
                 <tr>
-                  <th scope="col">Capability</th>
+                  <th scope="col">Included</th>
                   {SERVICES.map((s) => (
                     <th key={s.id} scope="col">
                       <span>{s.name}</span>
@@ -985,13 +878,11 @@ export default function ServicesStore() {
         {/* Engineering Delivery Process */}
         <section id="process" className="svc-section" aria-labelledby="process-title">
           <div className="svc-section-head">
-            <span className="svc-kicker">03 / WORKFLOW</span>
             <h2 id="process-title">How we build together</h2>
-            <p>Clear milestones, live staging previews, and clean production handover.</p>
           </div>
           <ol className="svc-process">
             {PROCESS_STEPS.map((item) => (
-              <li key={item.step} className="svc-step glass-panel">
+              <li key={item.step} className="svc-step">
                 <span className="svc-step-num tabular-nums">{item.step}</span>
                 <h3>{item.title}</h3>
                 <p>{item.detail}</p>
@@ -1003,15 +894,13 @@ export default function ServicesStore() {
         {/* FAQ */}
         <section id="faq" className="svc-section" aria-labelledby="faq-title">
           <div className="svc-section-head">
-            <span className="svc-kicker">04 / FAQ</span>
             <h2 id="faq-title">Frequently asked questions</h2>
-            <p>Straight answers on pricing, source code ownership, and bilingual Khmer + English AI chatbots.</p>
           </div>
           <div className="svc-faqs">
             {SERVICE_FAQS.map((faq, idx) => (
               <details
                 key={faq.q}
-                className="svc-faq glass-panel"
+                className="svc-faq"
                 open={idx === 0}
               >
                 <summary
@@ -1033,24 +922,27 @@ export default function ServicesStore() {
         {/* Bottom CTA Banner */}
         <section className="svc-cta glass-panel" aria-labelledby="custom-cta-title">
           <div className="svc-cta-copy">
-            <h2 id="custom-cta-title">Need a custom scope or extra integrations?</h2>
+            <h2 id="custom-cta-title">Have a different project in mind?</h2>
             <p>
-              Combine a full-stack website, bilingual AI chatbot, Telegram automation, or KHQR payment verification into one clear delivery roadmap.
+              Tell me what you need, from Telegram automation to KHQR payment verification.
             </p>
+            {emailCopyFailed && <p role="status">Copy this address manually <strong>{EMAIL}</strong></p>}
           </div>
           <div className="svc-cta-actions">
             <button
               type="button"
               className="svc-btn primary"
+              aria-haspopup="dialog"
               onClick={() => openOrder("website-ai")}
             >
-              Request custom quote
+              Get a quote
               <ArrowUpRight size={16} aria-hidden="true" />
             </button>
             <button
               type="button"
               className="svc-btn secondary"
               onClick={handleCopyEmail}
+              aria-label={copiedEmail ? "Email copied" : "Copy " + EMAIL}
             >
               {copiedEmail ? (
                 <>
@@ -1090,8 +982,9 @@ export default function ServicesStore() {
 
       {activeOrder && (
         <OrderModal
-          initialServiceId={activeOrder.id}
-          initialAddons={activeOrder.addons}
+          initialServiceId={activeOrder}
+          selections={selections}
+          onToggle={toggleAddon}
           onClose={() => setActiveOrder(null)}
         />
       )}

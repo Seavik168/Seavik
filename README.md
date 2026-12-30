@@ -21,10 +21,17 @@ A fast, open-source **Software Engineer portfolio template** built with Next.js 
 - **Live GitHub Contributions Graph** — Server-side `/api/github-contributions` route supporting real-time GitHub GraphQL (`GITHUB_TOKEN`) with automatic public HTML & JSON fallbacks.
 - **Interactive Coding Workbench & Project Showcase** — Live tabbed code preview (`components/CodeWorkbench.jsx`), interactive project folders (`/`), and a dedicated **Products & AI Services** page (`/services`).
 - **Tactile Web Audio UI Sounds** — Crisp procedural clicks, toggles, signature audio, and mute control (`lib/sound.js`) with zero external audio files.
+- **Music deck** — Drag a 3D song card onto the scanner at `/music`, tap it, or use Enter or Space. The player loads audio on demand and draws a live spectrum during playback.
 - **Pure-Black Dark & Light Themes** — Instant theme toggle (`components/ThemeProvider.jsx`) with self-hosted variable `Inter`, `Plus Jakarta Sans`, and `JetBrains Mono` typography.
 - **Mobile & iPadOS Optimized** — Smooth responsive layouts, touch gestures, and WebKit-safe animations.
 
 ---
+
+## Customize the music deck
+
+Each entry in `data/music.js` defines a collector NFC song card (`title`, `artist`, accent `color`, Spotify `spotifyId`/`url`, high-res album `image`, and CORS-enabled `audioUrl`, or local files under `public/music/`). The six featured Spotify cards (*Blinding Lights*, *Die With A Smile*, *Birds of a Feather*, *Sunflower*, *Heat Waves*, and *Yellow*) play directly on the hardware deck with a live FFT spectrum visualizer and zero external embeds.
+
+Playback stops when you leave the deck. Visitors can also search songs (full-length audio tracks from Audius + instant audio previews, or Spotify catalog search when `SPOTIFY_CLIENT_ID` & `SPOTIFY_CLIENT_SECRET` are set), paste any Spotify track link to mint a card that plays audio directly on the hardware deck, or load a full audio file from their device. With the dev server running and Playwright available, run `npm run test:music:browser` to check scanning and playback.
 
 ## Use This Template
 
@@ -46,6 +53,13 @@ Create a `.env.local` file in the project root to connect your live GitHub contr
 GITHUB_USERNAME=your-github-username
 # Optional: GitHub personal access token (read:user) for instant GraphQL updates
 GITHUB_TOKEN=your-github-token
+
+# Optional: Spotify Web API credentials (https://developer.spotify.com/dashboard)
+# Enables live Spotify catalog search on /music (without these, song search
+# automatically returns playable audio tracks and pasted Spotify links work via oEmbed).
+SPOTIFY_CLIENT_ID=your-spotify-client-id
+SPOTIFY_CLIENT_SECRET=your-spotify-client-secret
+SPOTIFY_MARKET=KH
 ```
 
 > Without `GITHUB_TOKEN`, the portfolio automatically falls back to live public GitHub contributions.

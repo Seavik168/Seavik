@@ -5,17 +5,17 @@ import "../hero-mascot.css";
 import "../contact.css";
 import "../services.css";
 
+const description = "Compare Mao Seavik’s portfolio websites and business sites with Khmer and English AI chatbots. Choose add-ons and request a quote.";
+
 export const metadata = {
   title: "Services & Products",
-  description:
-    "Order custom Software Engineering & AI services: Building Portfolio and Build website + Chatbot AI by Mao Seavik.",
+  description,
   alternates: {
     canonical: "/services",
   },
   openGraph: {
     title: "Services & Products — Mao Seavik",
-    description:
-      "Order custom Software Engineering & AI services: Building Portfolio and Build website + Chatbot AI by Mao Seavik.",
+    description,
     url: "https://www.seavik.site/services",
   },
 };
