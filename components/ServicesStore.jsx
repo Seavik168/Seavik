@@ -9,6 +9,7 @@ import {
   Check,
   ChevronDown,
   Clock3,
+  Code2,
   Columns2,
   Copy,
   Globe,
@@ -18,6 +19,7 @@ import {
   Minus,
   MessagesSquare,
   Send,
+  ShieldCheck,
   SlidersHorizontal,
   X,
 } from "lucide-react";
@@ -27,10 +29,7 @@ import EngineeringBackdrop from "./EngineeringBackdrop";
 import ClaudeHeadingCombo from "./ClaudeHeadingCombo";
 import { Riverside } from "./ContactArt";
 import usePortfolioMotion from "./usePortfolioMotion";
-import {
-  CardBarClawd,
-  ServicesStudioStage,
-} from "./ServicesClawdArt";
+import { CardBarClawd } from "./ServicesClawdArt";
 import {
   PROCESS_STEPS,
   SERVICE_FAQS,
@@ -60,9 +59,24 @@ const SERVICE_ICONS = {
 };
 
 const STUDIO_SPECS = [
-  { metric: "24h", label: "Proposal time" },
-  { metric: "100%", label: "Code ownership" },
-  { metric: "50/50", label: "Payment split" },
+  {
+    icon: Clock3,
+    metric: "24h",
+    label: "Proposal time",
+    detail: "Fixed scope, timeline & milestones",
+  },
+  {
+    icon: Code2,
+    metric: "100%",
+    label: "Code ownership",
+    detail: "Private GitHub repository at handover",
+  },
+  {
+    icon: ShieldCheck,
+    metric: "50/50",
+    label: "Payment split",
+    detail: "KHQR or bank transfer on approval",
+  },
 ];
 
 const COMPARISON_ROWS = [
@@ -805,15 +819,23 @@ export default function ServicesStore() {
             </div>
           </div>
 
-          <aside className="svc-spec-card glass-panel" aria-label="Project terms">
-            <ServicesStudioStage />
-            <dl className="svc-spec-grid">
-              {STUDIO_SPECS.map((spec) => (
-                <div key={spec.label} className="svc-spec-item">
-                  <dt>{spec.label}</dt>
-                  <dd className="tabular-nums">{spec.metric}</dd>
-                </div>
-              ))}
+          <aside className="svc-guarantees" aria-label="Project terms">
+            <dl className="svc-spec-list">
+              {STUDIO_SPECS.map((spec) => {
+                const Icon = spec.icon;
+                return (
+                  <div key={spec.label} className="svc-spec-row">
+                    <span className="svc-spec-icon" aria-hidden="true">
+                      <Icon size={17} strokeWidth={1.85} />
+                    </span>
+                    <div className="svc-spec-copy">
+                      <dt>{spec.label}</dt>
+                      <span className="svc-spec-detail">{spec.detail}</span>
+                    </div>
+                    <dd className="tabular-nums">{spec.metric}</dd>
+                  </div>
+                );
+              })}
             </dl>
           </aside>
         </section>
