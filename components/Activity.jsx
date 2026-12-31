@@ -161,7 +161,7 @@ export default function Activity() {
           <span>GitHub activity</span>
           <span className="activity-handle">@Seavik168</span>
         </a>
-        <select aria-label="Contribution period" value={year} onChange={event => {
+        <select id="github-activity-period" name="period" aria-label="Contribution period" value={year} onChange={event => {
           playTickClick();
           setYear(event.target.value);
         }}>
@@ -203,9 +203,9 @@ export default function Activity() {
             Less {[0, 1, 2, 3, 4].map(level => <i key={level} data-level={level} />)} More
           </span>
         </div>
-      </> : <p role="status">{failed ?
+      </> : <div className="activity-foot"><p role="status">{failed ?
         <a className="inline-link" href="https://github.com/Seavik168">View contribution history on GitHub ↗</a> :
-        "Loading contributions…"}</p>}
+        "Loading contributions…"}</p></div>}
     </div>
   );
 }

@@ -2,15 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowDown, ArrowUp, ArrowUpRight, Check, ChevronDown, Clock3, Copy,
-  Download, Github, Linkedin, Mail, MapPin,
+  ArrowDown, ArrowUp, ArrowUpRight, Check, ChevronDown, Code2, Copy,
+  Github, Linkedin, Mail, Send, X,
 } from "lucide-react";
 import mark from "../lib/seavik-mark.json";
 import SiteMenu from "./SiteMenu";
 import {
   playCollapseSound,
   playExpandSound,
-  playHomeSound,
   playPreviewSound,
   playSoftClick,
   playTickClick,
@@ -21,12 +20,10 @@ import MusicDeck from "./MusicDeck";
 import SelectedProjects from "./SelectedProjects";
 import MediaModal from "./MediaModal";
 import About from "./About";
-import HeroPortrait from "./HeroPortrait";
-import HeroNameMascot from "./HeroNameMascot";
+import Cover from "./Cover";
 import usePortfolioMotion from "./usePortfolioMotion";
 import ContactForm from "./ContactForm";
-import { Riverside } from "./ContactArt";
-import EngineeringBackdrop from "./EngineeringBackdrop";
+import { ParticleText } from "./ParticleSurface";
 
 const resume = "/resume/Mao%20Seavik_Resume.pdf";
 const email = "MaoSeavik@gmail.com";
@@ -37,63 +34,24 @@ const huggingFace = "https://huggingface.co/Maoseavik";
 function Monogram() {
   return (
     <svg viewBox={mark.viewBox} fill="currentColor" aria-hidden="true">
-      <path d={mark.s} /><path d={mark.k} />
+      <path d={mark.s} /><path d={mark.k} fill="var(--accent)" />
     </svg>
   );
 }
 
-function LocalTime() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const formatter = new Intl.DateTimeFormat("en-US", {
-      timeZone: "Asia/Phnom_Penh", hour: "numeric", minute: "2-digit",
-    });
-    const update = () => setTime(formatter.format(new Date()));
-    update();
-    const timer = setInterval(update, 10000);
-    return () => clearInterval(timer);
-  }, []);
-  return <span className="local-time" title="Local time in Phnom Penh"><Clock3 size={16} /> {time}</span>;
-}
-
-const roles = ["Software Engineer", "Full-Stack Developer", "Applied AI Developer"];
-
-function Hero({ enabled, suspended, paused, onToggle }) {
+function SocialLinks() {
   return (
-    <section className="intro" id="hero" aria-labelledby="name">
-      <div className="intro-copy">
-        <div className="byline">
-          <a href="#contact" className="available" onClick={() => playTickClick()}>Available for work</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=Phnom+Penh,+Cambodia" onClick={() => playTickClick()}>
-            <MapPin size={15} /> Phnom Penh, Cambodia
-          </a>
-        </div>
-        <HeroNameMascot enabled={enabled} suspended={suspended} pausedByUser={paused} onToggle={onToggle} />
-        <p className="profession">
-          <span className="sr-only">{roles[0]}</span>
-          <span className="role-track" aria-hidden="true">
-            {[...roles, roles[0]].map((role, i) => <span key={i}>{role}</span>)}
-          </span>
-        </p>
-        <p className="summary">I build full-stack web apps, backend APIs, and AI tools that help farmers diagnose crop diseases and merchants manage payments.</p>
-        <div className="actions">
-          <a className="action primary" href="#work" onClick={() => playSoftClick()}>View projects <ArrowDown size={17} /></a>
-          <a className="action secondary" href={resume} download onClick={() => playSoftClick()}>Résumé <Download size={17} /></a>
-        </div>
-        <div className="socials">
-          <a href={github} aria-label="GitHub" title="GitHub" onClick={() => playTickClick()}><Github /></a>
-          <a href={linkedin} aria-label="LinkedIn" title="LinkedIn" onClick={() => playTickClick()}><Linkedin /></a>
-          <a href={"mailto:" + email} aria-label="Email Mao Seavik" title={email} onClick={() => playTickClick()}><Mail /></a>
-          <LocalTime />
-        </div>
-      </div>
-      <HeroPortrait paused={paused || suspended} />
-    </section>
+    <div className="socials">
+      <a href={github} aria-label="GitHub" title="GitHub" onClick={() => playTickClick()}><Github /></a>
+      <a href={linkedin} aria-label="LinkedIn" title="LinkedIn" onClick={() => playTickClick()}><Linkedin /></a>
+      <a href="https://t.me/Error404_ik" aria-label="Telegram" title="Telegram" onClick={() => playTickClick()}><Send /></a>
+      <a href={github + "/Seavik"} aria-label="Portfolio source code" title="Source code" onClick={() => playTickClick()}><Code2 /></a>
+    </div>
   );
 }
 
 function Title({ children, action }) {
-  return <div className="section-title"><h2>{children}</h2>{action}</div>;
+  return <div className="section-title"><h2>{children}<span aria-hidden="true">.</span></h2>{action}</div>;
 }
 
 function Tags({ items }) {
@@ -205,9 +163,20 @@ function Certificates({ preview }) {
   );
 }
 
-function Contact() {
+function Contact({ motionEnabled }) {
   const [copyStatus, setCopyStatus] = useState("");
   const timer = useRef(null);
+  const form = useRef(null);
+  const measure = useRef(null);
+
+  useEffect(() => {
+    const marker = measure.current;
+    const observer = new ResizeObserver(([entry]) => {
+      marker.textContent = Math.round(entry.contentRect.height);
+    });
+    observer.observe(marker.parentElement);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -224,51 +193,42 @@ function Contact() {
   }
 
   return (
-    <section id="contact" className="block-section contact" aria-labelledby="contact-title">
-      <div className="contact-intro">
-        <div className="contact-eyebrow">
-          <span className="contact-dot" aria-hidden="true" />
-          <span>Open to software engineering roles</span>
+    <footer id="contact" className="contact" aria-labelledby="contact-title">
+      <div className="wrap contact-body">
+        <p className="script-label">Contact</p>
+        <div className="contact-guides">
+          <span className="measure" ref={measure} aria-hidden="true" />
+          <h2 id="contact-title">
+            <ParticleText motionEnabled={motionEnabled}>Let’s talk</ParticleText><i aria-hidden="true" />
+          </h2>
         </div>
-        <h2 id="contact-title">Get in touch<span aria-hidden="true">.</span></h2>
-        <p>Available for full-stack development, backend APIs, and applied AI collaborations. Send a note or reach out directly.</p>
-        <div className="contact-address glass-panel">
-          <a href={"mailto:" + email} onClick={() => playTickClick()}><Mail size={19} /> {email}</a>
+        <div className="contact-address">
+          <a href={"mailto:" + email} onClick={() => playTickClick()}>
+            <ParticleText motionEnabled={motionEnabled}>{email}</ParticleText>
+          </a>
           <button aria-label="Copy email address" title="Copy email address" onClick={copyEmail}>
-            {copyStatus === "Copied" ? <Check size={16} /> : <Copy size={16} />}
+            {copyStatus === "Copied" ? <Check size={18} /> : <Copy size={18} />}
           </button>
           <small role="status">{copyStatus}</small>
         </div>
-        <div className="contact-profiles">
-          <a className="glass-panel" href={github} target="_blank" rel="noreferrer" onClick={() => playTickClick()}><Github size={16} /> GitHub</a>
-          <a className="glass-panel" href={linkedin} target="_blank" rel="noreferrer" onClick={() => playTickClick()}><Linkedin size={16} /> LinkedIn</a>
-          <a className="glass-panel" href={huggingFace} target="_blank" rel="noreferrer" onClick={() => playTickClick()}><img src="/images/logos/huggingface.svg" width="18" height="16" alt="" /> Hugging Face</a>
-        </div>
+        <button className="write-message" aria-haspopup="dialog" onClick={() => form.current.showModal()}>
+          <Mail size={16} /> Send a message
+        </button>
+        <dialog ref={form} className="contact-dialog" aria-label="Contact Mao Seavik"
+          onClick={event => { if (event.target === form.current) form.current.close(); }}>
+          <div>
+            <div className="form-heading">
+              <h3>Let’s talk<span>.</span></h3>
+              <button onClick={() => form.current.close()} aria-label="Close contact form"><X size={20} /></button>
+            </div>
+            <ContactForm />
+          </div>
+        </dialog>
       </div>
-      <ContactForm />
-    </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="portfolio-end">
-      <Riverside />
-      <div className="footer-shore">
-        <div className="wrap footer-inner">
-          <div className="footer-credit">
-            <a className="brand" href="#top" aria-label="Mao Seavik, home" onClick={() => playHomeSound()}><Monogram /></a>
-            <span>© {new Date().getFullYear()} Mao Seavik</span>
-            <span className="footer-meta" aria-hidden="true">·</span>
-            <span className="footer-meta">Phnom Penh, Cambodia</span>
-          </div>
-          <div className="footer-links">
-            <a className="footer-nav" href="#music" onClick={() => playSoftClick()}>Music</a>
-            <a className="footer-nav" href="/services" onClick={() => playSoftClick()}>Services</a>
-            <a className="footer-source" href={github + "/Seavik"} target="_blank" rel="noreferrer" onClick={() => playSoftClick()}>Source code <ArrowUpRight size={15} /></a>
-            <a href="#top" className="return-top" onClick={() => playSoftClick()}>Back to top <span><ArrowUp size={17} /></span></a>
-          </div>
-        </div>
+      <div className="wrap footer-inner">
+        <SocialLinks />
+        <span>© {new Date().getFullYear()} Mao Seavik</span>
+        <a href="#top" className="return-top" onClick={() => playSoftClick()}>Back to top <ArrowUp size={16} /></a>
       </div>
     </footer>
   );
@@ -276,26 +236,25 @@ function Footer() {
 
 export default function Portfolio() {
   const [media, setMedia] = useState(null);
-  const [paused, setPaused] = useState(false);
   const container = useRef(null);
   const motion = usePortfolioMotion(container);
   return (
     <div className="portfolio" id="top" ref={container} data-motion={motion.enabled ? "on" : "off"}>
-      <EngineeringBackdrop motionEnabled={motion.enabled} />
       <a href="#work" className="skip-link">Skip to projects</a>
       <SiteMenu />
-      <main className="wrap">
-        <Hero enabled={motion.enabled} suspended={!!media} paused={paused} onToggle={() => setPaused(value => !value)} />
-        <SelectedProjects preview={setMedia} motionEnabled={motion.enabled} />
-        <About resume={resume} huggingFace={huggingFace} motionEnabled={motion.enabled} />
-        <Timeline preview={setMedia} />
-        <Skills />
-        <Timeline education preview={setMedia} />
-        <Certificates preview={setMedia} />
-        <MusicDeck embedded />
-        <Contact />
+      <main>
+        <Cover resume={resume} motionEnabled={motion.enabled}><SocialLinks /></Cover>
+        <div className="wrap">
+          <SelectedProjects preview={setMedia} motionEnabled={motion.enabled} />
+          <About resume={resume} huggingFace={huggingFace} motionEnabled={motion.enabled} />
+          <Timeline preview={setMedia} />
+          <Skills />
+          <Timeline education preview={setMedia} />
+          <Certificates preview={setMedia} />
+          <MusicDeck embedded />
+        </div>
       </main>
-      <Footer />
+      <Contact motionEnabled={motion.enabled} />
       {media && <MediaModal isOpen media={media} onClose={() => setMedia(null)} />}
     </div>
   );

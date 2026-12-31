@@ -1,11 +1,8 @@
 import ServicesStore from "../../components/ServicesStore";
-import "../backdrop.css";
 import "../portfolio.css";
-import "../hero-mascot.css";
-import "../contact.css";
 import "../services.css";
 
-const description = "Compare Mao Seavik’s portfolio websites and business sites with Khmer and English AI chatbots. Choose add-ons and request a quote.";
+const description = "Explore Mao Seavik’s portfolio websites starting at $50 and custom full-stack web engineering for business sites, e-commerce, SaaS apps, and AI platforms.";
 
 export const metadata = {
   title: "Services & Products",

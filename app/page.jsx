@@ -1,13 +1,10 @@
 import Portfolio from "../components/Portfolio";
-import "./backdrop.css";
 import "./portfolio.css";
-import "./hero-mascot.css";
+import "./cover.css";
 import "./motion.css";
-import "./shoulder-hero.css";
 import "./about.css";
 import "./organizations.css";
 import "./selected-projects.css";
-import "./work-folders.css";
 import "./music/music.css";
 import "./contact.css";
 

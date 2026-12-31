@@ -2,303 +2,161 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Menu, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUpRight, Briefcase, Menu, X } from "lucide-react";
+import mark from "../lib/seavik-mark.json";
 import ThemeToggle from "./ThemeToggle";
-import { SERVICES } from "../data/services";
 import {
-  isSoundEnabled,
-  playCollapseSound,
-  playExpandSound,
-  playHomeSound,
-  playSoftClick,
-  setSoundEnabled,
+  isSoundEnabled, playCollapseSound, playExpandSound, playHomeSound,
+  playSoftClick, setSoundEnabled,
 } from "../lib/sound";
 
 const portfolioLinks = [
-  { id: "about", label: "About", href: "#about" },
-  { id: "work", label: "Projects", href: "#work" },
-  { id: "trainings", label: "Experience", href: "#trainings" },
-  { id: "what-i-can-do", label: "Skills", href: "#what-i-can-do" },
-  { id: "contact", label: "Contact", href: "#contact" },
+  ["#hero", "Home"], ["#work", "Projects"], ["#about", "About"],
+  ["#trainings", "Experience"], ["#what-i-can-do", "Skills"],
+  ["/services", "Services", "nav-extra"],
+  ["#education", "Education", "nav-extra"], ["#awards", "Certificates", "nav-extra"],
+  ["#music", "Music", "nav-extra"],
 ];
 
 const serviceLinks = [
-  { id: "home", label: "Portfolio", href: "/", route: true },
-  { id: "catalog", label: "Packages", href: "#catalog" },
-  { id: "compare", label: "Compare", href: "#compare" },
-  { id: "process", label: "Process", href: "#process" },
-  { id: "faq", label: "FAQ", href: "#faq" },
+  ["/", "Portfolio"], ["#catalog", "Packages"], ["#compare", "Compare"],
+  ["#process", "Process"], ["#faq", "FAQ"],
 ];
 
-const servicesSummary = SERVICES.map(
-  (s) => `${s.shortName || s.name} · From $${s.startingPrice}`
-).join(" · ");
+export function Preferences({ shortcut = true } = {}) {
+  const [soundOn, setSoundOn] = useState(false);
+  useEffect(() => setSoundOn(isSoundEnabled()), []);
+
+  function toggleSound() {
+    setSoundEnabled(!soundOn);
+    setSoundOn(!soundOn);
+    if (!soundOn) playSoftClick();
+  }
+
+  return (
+    <div className="preferences" role="group" aria-label="Preferences">
+      <ThemeToggle className="theme-control" shortcut={shortcut} />
+      <button type="button" className="sound-control" onClick={toggleSound}
+        aria-label="Interface sounds" aria-pressed={soundOn}>
+        <span className="sound-bars" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+        <span>Sound {soundOn ? "on" : "off"}</span>
+      </button>
+    </div>
+  );
+}
 
 export default function SiteMenu({ onBook }) {
-  const isServices = Boolean(onBook);
-  const links = isServices ? serviceLinks : portfolioLinks;
-  const headerRef = useRef(null);
+  const links = onBook ? serviceLinks : portfolioLinks;
+  const header = useRef(null);
+  const toggle = useRef(null);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [soundOn, setSoundOn] = useState(true);
+  const [active, setActive] = useState(onBook ? "" : "#hero");
 
   useEffect(() => {
-    setSoundOn(isSoundEnabled());
-  }, []);
+    const el = header.current;
+    const sections = links.filter(([href]) => href.startsWith("#")).map(([href]) => document.querySelector(href));
+    const contact = document.getElementById("contact");
+    let frame = 0;
 
-  // Exact rinlayheang.me scroll physics:
-  // - scrollY > 40: unified floating pill morphs & splits into 3 liquid-glass pills
-  // - scrollY > 120 & scrolling down: auto-hides smoothly; reveals on scroll up
-  useEffect(() => {
-    let prevY = window.scrollY;
-
-    function onScroll() {
-      const y = window.scrollY;
-      setScrolled(y > 40);
-
-      const delta = y - prevY;
-      if (Math.abs(delta) > 4) {
-        if (y > 120 && delta > 0) {
-          setHidden(true);
-          setMenuOpen(false);
-        } else {
-          setHidden(false);
-        }
-        prevY = y;
-      }
+    function update() {
+      frame = 0;
+      const y = Math.max(0, window.scrollY);
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      setScrolled(y > 30);
+      el.style.setProperty("--progress", Math.min(1, y / Math.max(1, range)));
+      const line = Math.max(100, window.innerHeight * .28);
+      const current = sections.findLast(section => section && section.getBoundingClientRect().top <= line);
+      const atContact = contact && contact.getBoundingClientRect().top <= line;
+      setActive(current && !atContact ? "#" + current.id : "");
     }
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
 
-  // Close mobile fullscreen drawer on Escape, desktop resize, or outside tap
+    const resize = new ResizeObserver(schedule);
+    resize.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    update();
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+    };
+  }, [links]);
+
   useEffect(() => {
     if (!menuOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    function onKeyDown(e) {
-      if (e.key === "Escape") {
+    const desktop = window.matchMedia("(min-width: 961px)");
+    function close() { setMenuOpen(false); }
+    function escape(event) {
+      if (event.key === "Escape") {
         playCollapseSound();
-        setMenuOpen(false);
+        close();
+        toggle.current.focus();
       }
     }
-    function onPointerDown(e) {
-      if (headerRef.current && !headerRef.current.contains(e.target)) {
-        setMenuOpen(false);
-      }
-    }
-    function onResize() {
-      if (window.innerWidth > 860) setMenuOpen(false);
-    }
-
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("resize", onResize);
+    header.current.querySelector("nav a")?.focus({ preventScroll: true });
+    document.addEventListener("keydown", escape);
+    desktop.addEventListener("change", close);
     return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("resize", onResize);
+      document.removeEventListener("keydown", escape);
+      desktop.removeEventListener("change", close);
     };
   }, [menuOpen]);
 
-  function toggleSound() {
-    const next = !soundOn;
-    setSoundEnabled(next);
-    setSoundOn(next);
-    if (next) playSoftClick();
-  }
-
-  function toggleMenu() {
-    setMenuOpen((open) => {
-      if (open) playCollapseSound();
-      else playExpandSound();
-      return !open;
-    });
-  }
-
-  function closeMenu() {
+  function navigate() {
+    playSoftClick();
     setMenuOpen(false);
   }
 
-  const navClasses = [
-    "site-nav",
-    scrolled ? "is-scrolled" : "",
-    hidden && !menuOpen ? "is-hidden" : "",
-    menuOpen ? "is-open" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
   return (
-    <header ref={headerRef} className={navClasses}>
-      {isServices ? (
-        <Link
-          href="/"
-          className="site-nav-brand"
-          onClick={() => {
-            playHomeSound();
-            closeMenu();
-          }}
-        >
-          Mao Seavik
+    <header ref={header} className={`site-nav${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
+      <div className="wrap nav-row">
+        <Link href={onBook ? "/" : "#top"} className="site-nav-brand" aria-label="Mao Seavik, home"
+          onClick={() => { playHomeSound(); setMenuOpen(false); }}>
+          <svg viewBox={mark.viewBox} fill="currentColor" aria-hidden="true">
+            <path d={mark.s} /><path d={mark.k} fill="var(--accent)" />
+          </svg>
         </Link>
-      ) : (
-        <a
-          href="#top"
-          className="site-nav-brand"
-          onClick={() => {
-            playHomeSound();
-            closeMenu();
-          }}
-        >
-          Mao Seavik
-        </a>
-      )}
-
-      <nav aria-label="Sections">
-        <ul className="site-nav-links">
-          {links.map((item) => (
-            <li key={item.id}>
-              {item.route ? (
-                <Link
-                  href={item.href}
-                  onClick={() => {
-                    playSoftClick();
-                    closeMenu();
-                  }}
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <a
-                  href={item.href}
-                  onClick={() => {
-                    playSoftClick();
-                    closeMenu();
-                  }}
-                >
-                  {item.label}
-                </a>
-              )}
-            </li>
-          ))}
-
-          {/* Mobile-only prominent golden CTA matching rinlayheang.me */}
-          <li className="site-nav-links-cta">
-            {isServices ? (
-              <button
-                type="button"
-                aria-haspopup="dialog"
-                onClick={() => {
-                  playSoftClick();
-                  closeMenu();
-                  onBook();
-                }}
-              >
-                <span>Book Project</span>
-                <ArrowUpRight size={20} strokeWidth={2.2} aria-hidden="true" />
-              </button>
-            ) : (
-              <Link
-                href="/services"
-                title={servicesSummary}
-                onClick={() => {
-                  playSoftClick();
-                  closeMenu();
-                }}
-              >
-                <span>Services</span>
-                <ArrowUpRight size={20} strokeWidth={2.2} aria-hidden="true" />
-              </Link>
-            )}
-          </li>
-        </ul>
-
-        {/* Mobile drawer utility controls (Sound + Theme) */}
-        <div className="site-nav-drawer-tools" role="group" aria-label="Preferences">
-          <button
-            type="button"
-            className="site-nav-drawer-tool"
-            onClick={toggleSound}
-            aria-pressed={soundOn}
-          >
-            {soundOn ? (
-              <Volume2 size={16} strokeWidth={1.9} aria-hidden="true" />
-            ) : (
-              <VolumeX size={16} strokeWidth={1.9} aria-hidden="true" />
-            )}
-            <span>{soundOn ? "Sound on" : "Sound muted"}</span>
-          </button>
-          <ThemeToggle
-            shortcut={false}
-            showLabel
-            className="site-nav-drawer-tool site-nav-drawer-theme"
-          />
-        </div>
-      </nav>
-
-      <div className="site-nav-end">
-        <div className="site-nav-tools" role="group" aria-label="Preferences">
-          <button
-            type="button"
-            className="site-nav-icon-btn"
-            onClick={toggleSound}
-            title={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-            aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-            aria-pressed={soundOn}
-          >
-            {soundOn ? (
-              <Volume2 size={15} strokeWidth={1.95} aria-hidden="true" />
-            ) : (
-              <VolumeX size={15} strokeWidth={1.95} aria-hidden="true" />
-            )}
-          </button>
-          <ThemeToggle className="site-nav-icon-btn site-nav-theme-btn" />
-        </div>
-
-        {isServices ? (
-          <button
-            type="button"
-            className="site-nav-cta"
-            aria-haspopup="dialog"
-            onClick={() => {
-              playSoftClick();
-              onBook();
-            }}
-          >
-            <span>Book</span>
-            <ArrowUpRight size={14} strokeWidth={2.1} aria-hidden="true" />
-          </button>
-        ) : (
-          <Link
-            href="/services"
-            className="site-nav-cta"
-            title={servicesSummary}
-            onClick={() => playSoftClick()}
-          >
-            <span>Services</span>
-            <ArrowUpRight size={14} strokeWidth={2.1} aria-hidden="true" />
-          </Link>
-        )}
-
-        <button
-          type="button"
-          className="site-nav-menu-btn"
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          onClick={toggleMenu}
-        >
-          {menuOpen ? (
-            <X size={20} strokeWidth={2.1} aria-hidden="true" />
+        <nav id="section-nav" aria-label="Sections">
+          {links.map(([href, label, className]) => href.startsWith("/") ? (
+            <Link key={href} className={className} href={href} onClick={navigate}>{label}</Link>
           ) : (
-            <Menu size={20} strokeWidth={2.1} aria-hidden="true" />
+            <a key={href} className={className} href={href} onClick={navigate}
+              aria-current={active === href ? "location" : undefined}>{label}</a>
+          ))}
+          {menuOpen && (
+            <div className="nav-mobile-prefs">
+              <Preferences shortcut={false} />
+            </div>
           )}
-        </button>
+        </nav>
+        <div className="site-nav-end">
+          {!onBook && (
+            <Link href="/services" className="site-nav-service" aria-label="Services" title="Services" onClick={navigate}>
+              <Briefcase size={15} strokeWidth={2.1} aria-hidden="true" />
+              <span>Services</span>
+            </Link>
+          )}
+          {onBook ? (
+            <button type="button" className="site-nav-cta" aria-haspopup="dialog" onClick={() => { navigate(); onBook(); }}>
+              Book <ArrowUpRight size={16} />
+            </button>
+          ) : (
+            <a href="#contact" className="site-nav-cta" onClick={navigate}>Let’s talk <ArrowUpRight size={16} /></a>
+          )}
+          <button type="button" className="site-nav-menu-btn" ref={toggle}
+            aria-expanded={menuOpen} aria-controls="section-nav" aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => {
+              if (menuOpen) playCollapseSound();
+              else playExpandSound();
+              setMenuOpen(!menuOpen);
+            }}>
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
     </header>
   );
