@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Github, Maximize2, Trophy, X } from "lucide-react";
+import { ArrowLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, Github, LayoutGrid, Maximize2, Trophy, X } from "lucide-react";
 import { PROJECTS } from "../lib/projects";
 import ProjectArt from "./ProjectArt";
-import CertificateGrid from "./CertificateGrid";
-import WorkFolders, { awards } from "./WorkFolders";
+import Image from "next/image";
+import { Contours } from "./Cover";
 import {
   playCollapseSound,
   playExpandSound,
@@ -19,6 +19,7 @@ const filters = {
   "AI & data": project => project.category.startsWith("AI"),
   "Web & backend": project => !project.category.startsWith("AI") && project.category !== "Digital",
   Digital: project => project.category === "Digital",
+  Awards: project => project.awards.length > 0,
 };
 
 const isProfile = project => new URL(project.link).pathname.split("/").length === 2;
@@ -98,7 +99,7 @@ function ProjectCard({ project, index, onOpen }) {
         <ProjectArt project={project} />
       </div>
       <div className="project-copy">
-        {project.awardTitle && <span className="award-label"><Trophy size={16} />{project.awardTitle}</span>}
+        {project.awards.length > 0 && <span className="award-label"><Trophy size={16} />{project.awards[0]}</span>}
         <h3>{title}</h3>
         <p>{project.summary || project.desc}</p>
         <ul className="tags" aria-label="Key technologies">
@@ -117,46 +118,128 @@ function ProjectCard({ project, index, onOpen }) {
   );
 }
 
+const count = PROJECTS.length;
+const twoDigits = number => String(number).padStart(2, "0");
+
+function Showcase({ open }) {
+  const [current, setCurrent] = useState(0);
+  const gesture = useRef(null);
+  const dragged = useRef(false);
+  const track = useRef(null);
+  const focusSlide = useRef(false);
+  const lastWheel = useRef(0);
+
+  useLayoutEffect(() => {
+    if (focusSlide.current) {
+      track.current.querySelector('[data-offset="0"] button').focus({ preventScroll: true });
+      focusSlide.current = false;
+    }
+  }, [current]);
+
+  function turn(amount) {
+    focusSlide.current = track.current.contains(document.activeElement);
+    playTickClick();
+    setCurrent(index => (index + amount + count) % count);
+  }
+
+  function handleWheel(event) {
+    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) || Math.abs(event.deltaX) < 24) return;
+    const now = performance.now();
+    if (now - lastWheel.current < 420) return;
+    lastWheel.current = now;
+    turn(event.deltaX > 0 ? 1 : -1);
+  }
+
+  function start(event) {
+    if (!event.isPrimary || event.button !== 0) return;
+    const target = event.target.closest("button") || event.currentTarget;
+    target.setPointerCapture(event.pointerId);
+    dragged.current = false;
+    const card = event.currentTarget.querySelector('[data-offset="0"]');
+    gesture.current = { x: event.clientX, step: card.offsetWidth * .92 };
+  }
+
+  function swipe(event) {
+    if (!gesture.current || !event.isPrimary) return;
+    const dx = event.clientX - gesture.current.x;
+    if (Math.abs(dx) > 8) dragged.current = true;
+    event.currentTarget.style.setProperty("--drag", Math.max(-1, Math.min(dx / gesture.current.step, 1)));
+  }
+
+  function finish(event) {
+    event.currentTarget.style.removeProperty("--drag");
+    if (!gesture.current || !event.isPrimary) return;
+    const dx = event.clientX - gesture.current.x;
+    if (Math.abs(dx) > 40 && event.type === "pointerup") turn(dx < 0 ? 1 : -1);
+    gesture.current = null;
+  }
+
+  return (
+    <div className="showcase" role="region" aria-roledescription="carousel" aria-label="Featured projects"
+      onKeyDown={event => {
+        if (event.key === "ArrowLeft") turn(-1);
+        if (event.key === "ArrowRight") turn(1);
+      }}>
+      <div className="showcase-track" ref={track} onPointerDown={start} onPointerMove={swipe}
+        onPointerUp={finish} onPointerCancel={finish} onWheel={handleWheel}>
+        {[-2, -1, 0, 1, 2].map(offset => {
+          const index = (current + offset + count) % count;
+          const project = PROJECTS[index];
+          const title = project.shortTitle || titleOf(project);
+          return (
+            <article key={project.num} className="showcase-card" data-offset={offset}
+              style={{ "--offset": offset }} aria-hidden={Math.abs(offset) > 1 || undefined}>
+              <div className="showcase-type">
+                {project.category}
+                <button type="button" aria-label={(offset ? "Show " : "Preview ") + title} aria-haspopup={offset ? undefined : "dialog"}
+                  tabIndex={offset === 0 ? 0 : -1}
+                  onClick={event => {
+                    if (event.detail && dragged.current) return;
+                    if (offset) turn(offset);
+                    else open(index);
+                  }}>
+                  <ArrowUpRight size={24} aria-hidden="true" />
+                </button>
+              </div>
+              <div className="showcase-shot">
+                <Image fill sizes="(max-width: 720px) 88vw, (max-width: 1100px) 54vw, 560px"
+                  src={project.image} alt="" draggable={false} />
+              </div>
+              <h3>{title}</h3>
+              <p>{project.summary}</p>
+            </article>
+          );
+        })}
+      </div>
+      <div className="showcase-controls">
+        <span><ArrowLeftRight size={17} /> Drag to explore</span>
+        <div>
+          <button onClick={() => turn(-1)} aria-label="Previous project"><ArrowLeft size={19} /></button>
+          <div className="showcase-meter" aria-hidden="true">
+            {PROJECTS.map((project, index) => <i key={project.num} data-active={index === current} />)}
+          </div>
+          <button onClick={() => turn(1)} aria-label="Next project"><ArrowRight size={19} /></button>
+        </div>
+        <div role="status">
+          <span className="sr-only">{titleOf(PROJECTS[current])} </span>
+          <strong>{twoDigits(current + 1)}</strong> / {twoDigits(count)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function SelectedProjects({ preview, motionEnabled }) {
-  const [folder, setFolder] = useState(null);
+  const [expanded, setExpanded] = useState(false);
   const [filter, setFilter] = useState("All");
   const [selected, setSelected] = useState(null);
   const grid = useRef(null);
-  const opener = useRef(null);
-  const scrollPending = useRef(false);
-  const contents = useRef(null);
-  const projects = folder === "Awards" ? awards : PROJECTS.filter(filters[filter]);
+  const projects = expanded ? PROJECTS.filter(filters[filter]) : PROJECTS;
 
-  function toggleFolder(name, button) {
-    scrollPending.current = true;
-    if (folder === name) {
-      playCollapseSound();
-      setFolder(null);
-    } else {
-      playExpandSound();
-      opener.current = button;
-      setFilter("All");
-      setFolder(name);
-    }
+  function open(index) {
+    playPreviewSound();
+    setSelected(index);
   }
-
-  useLayoutEffect(() => {
-    if (!scrollPending.current) return;
-    scrollPending.current = false;
-    const target = folder ? contents.current : opener.current;
-    target.focus({ preventScroll: true });
-    const scroll = () => target.scrollIntoView({
-      behavior: motionEnabled ? "smooth" : "instant",
-      block: folder ? "start" : "center",
-    });
-    // Touch has no hover preview. Let the pocket open before scrolling to its contents.
-    if (folder && motionEnabled && window.matchMedia("(hover: none)").matches) {
-      const timer = setTimeout(scroll, 220);
-      return () => clearTimeout(timer);
-    }
-    scroll();
-    if (!folder) opener.current = null;
-  }, [folder, motionEnabled]);
 
   useEffect(() => {
     if (!motionEnabled || !grid.current) return;
@@ -172,45 +255,44 @@ export default function SelectedProjects({ preview, motionEnabled }) {
       observer.disconnect();
       cards.forEach(card => card.classList.remove("in-view", "presented"));
     };
-  }, [motionEnabled, folder, filter]);
+  }, [motionEnabled, expanded, filter]);
 
   return (
     <section id="work" className="block-section projects" aria-labelledby="work-title">
+      <div className="project-field" aria-hidden="true"><Contours motionEnabled={motionEnabled} /></div>
       <div className="section-title">
-        <h2 id="work-title">Selected projects<span aria-hidden="true">.</span></h2>
-        <button className="inline-link work-toggle"
-          aria-label={folder === "Projects" ? "Close projects" : "View all projects"}
-          aria-expanded={folder === "Projects"} aria-controls="folder-contents"
-          onClick={event => toggleFolder("Projects", event.currentTarget)}>
-          {folder === "Projects"
-            ? <><span>Close<span className="work-label"> projects</span></span> <ArrowUp size={17} /></>
-            : <><span>View all<span className="work-label"> projects</span></span> <ArrowRight size={17} /></>}
+        <div>
+          <div className="script-label">Selected</div>
+          <h2 id="work-title">Projects<span aria-hidden="true">.</span></h2>
+        </div>
+        <button className="inline-link work-toggle" aria-expanded={expanded} aria-controls="projects-grid"
+          onClick={() => {
+            if (expanded) playCollapseSound();
+            else playExpandSound();
+            setExpanded(!expanded);
+          }}>
+          {expanded ? <><ArrowLeft size={16} /> Carousel</> : <><LayoutGrid size={16} /> View all<span className="work-label"> projects</span></>}
         </button>
       </div>
-      <WorkFolders active={folder} onSelect={toggleFolder} />
-      <div id="folder-contents" ref={contents} tabIndex={-1} role="region" aria-labelledby={folder ? "folder-title" : undefined} hidden={!folder}>
-        {folder && <div className="folder-heading">
-          <h3 id="folder-title">{folder === "Projects" ? "All projects" : folder}</h3>
-          <button className="inline-link" onClick={() => toggleFolder(folder)}>Back to folders <ArrowUp size={16} /></button>
-        </div>}
-        {folder === "Projects" && <div className="work-filters">
-          <div role="group" aria-label="Filter projects">
-            {Object.keys(filters).map(key => <button key={key} aria-pressed={filter === key}
-              onClick={() => {
-                playTickClick();
-                setFilter(key);
-              }}>{key}</button>)}
+      {!expanded && <Showcase open={open} />}
+      <div id="projects-grid" hidden={!expanded}>
+        {expanded && <>
+          <div className="work-filters">
+            <div role="group" aria-label="Filter projects">
+              {Object.keys(filters).map(key => <button key={key} aria-pressed={filter === key}
+                onClick={() => {
+                  playTickClick();
+                  setFilter(key);
+                }}>{key}</button>)}
+            </div>
+            <span className="sr-only" role="status">{projects.length} projects</span>
+            <a className="inline-link" href="#awards">Certificates <ArrowUpRight size={16} /></a>
           </div>
-          <span className="sr-only" role="status">{projects.length} projects</span>
-        </div>}
-        {folder === "Certificates" && <CertificateGrid preview={preview} />}
-        {(folder === "Projects" || folder === "Awards") && <div id="projects-grid" ref={grid} className="project-grid" data-previewing={selected !== null}>
-          {projects.map((project, index) => <ProjectCard key={project.awardTitle || project.num} project={project} index={index}
-            onOpen={() => {
-              playPreviewSound();
-              setSelected(index);
-            }} />)}
-        </div>}
+          <div ref={grid} className="project-grid" data-previewing={selected !== null}>
+            {projects.map((project, index) => <ProjectCard key={project.num} project={project} index={index}
+              onOpen={() => open(index)} />)}
+          </div>
+        </>}
       </div>
       {selected !== null && <ProjectDialog projects={projects} start={selected} preview={preview} onClose={() => setSelected(null)} />}
     </section>

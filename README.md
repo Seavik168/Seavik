@@ -6,7 +6,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/Seavik168/Seavik?style=flat-square&color=d4845a)](https://github.com/Seavik168/Seavik/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/Seavik168/Seavik?style=flat-square)](https://github.com/Seavik168/Seavik/network/members)
 
-A fast, open-source **Software Engineer portfolio template** built with Next.js 14 — featuring procedural zero-dependency Clawd SVG animations, a live real-time GitHub contributions calendar, an interactive coding workbench, tactile Web Audio UI sound effects, and a pure-black dark / crisp light theme.
+A fast, open-source **Software Engineer portfolio template** built with Next.js 14 — featuring a draggable cover, a project carousel, a live GitHub contributions calendar, an interactive coding workbench, and dark and light themes.
 
 > **Live site:** [https://www.seavik.site/](https://www.seavik.site/)
 >
@@ -16,13 +16,15 @@ A fast, open-source **Software Engineer portfolio template** built with Next.js 
 
 ## Features
 
-- **Bottom navigation** — Four primary actions stay visible alongside More, which opens additional links and sound and theme controls.
-- **Procedural Clawd SVG Animations** — A hero wordmark runner (`lib/clawdRunner.js`) and interactive 2D pixel engineering scenes with automatic `prefers-reduced-motion` and off-screen pausing.
+- **Section navigation** — A sticky header tracks the current section and reading progress. The contact panel offers email, one-click copy, and a message form.
+- **Interactive cover** — The handwritten signature settles into the title. Click the signature to replay it. Move over the wordmark to bend the letters, chrome ring and surrounding lines together. The ring uses WebGL 2 with a static image fallback.
+- **Resizable title** — Drag a handle to resize the title from 74% to 110%. Double-click the lower-right handle to reset it. Keyboard users can focus that handle, resize with the arrow keys and press Enter to reset.
+- **Interactive portrait and contact lettering** — Move across the dots to scatter them, or tap the portrait to see the original photograph. Enable Reduce Motion on your device for a still layout.
 - **Live GitHub Contributions Graph** — Server-side `/api/github-contributions` route supporting real-time GitHub GraphQL (`GITHUB_TOKEN`) with automatic public HTML & JSON fallbacks.
-- **Interactive Coding Workbench & Project Showcase** — Live tabbed code preview (`components/CodeWorkbench.jsx`), interactive project folders (`/`), and a dedicated **Products & AI Services** page (`/services`).
+- **Interactive Coding Workbench & Project Showcase** — Live tabbed code preview (`components/CodeWorkbench.jsx`), a swipeable carousel and filterable project grid (`/`), and a dedicated **Products & AI Services** page (`/services`).
 - **Tactile Web Audio UI Sounds** — Crisp procedural clicks, toggles, signature audio, and mute control (`lib/sound.js`) with zero external audio files.
 - **Music deck** — Drag a 3D song card onto the scanner at `/music`, tap it, or use Enter or Space. The player loads audio on demand and draws a live spectrum during playback.
-- **Pure-Black Dark & Light Themes** — Instant theme toggle (`components/ThemeProvider.jsx`) with self-hosted variable `Inter`, `Plus Jakarta Sans`, and `JetBrains Mono` typography.
+- **Charcoal & Light Themes** — Instant theme toggle (`components/ThemeProvider.jsx`) with `Manrope`, `Poppins`, `Mrs Saint Delafield`, and `JetBrains Mono` served by Next.js.
 - **Mobile & iPadOS Optimized** — Smooth responsive layouts, touch gestures, and WebKit-safe animations.
 
 ---
@@ -79,6 +81,8 @@ npm start
 
 ---
 
+Run `npm run test:portfolio:browser` with Playwright available and the local server running. The checks use `PORTFOLIO_URL` (default `http://127.0.0.1:3000`) and mock the clipboard and contact endpoint.
+
 ## Quick Customization Guide
 
 | What to customize | File(s) |
@@ -93,7 +97,8 @@ npm start
 | Contact form endpoint | `components/ContactForm.jsx` |
 | Résumé / CV PDF | `public/resume/Mao Seavik_Resume.pdf` |
 | Navigation links and controls | `components/SiteMenu.jsx`, `app/portfolio.css` |
-| Clawd SVG runner | `lib/clawdRunner.js`, `components/HeroNameMascot.jsx` |
+| Cover, signature and technology icons | `components/Cover.jsx`, `app/cover.css`, `lib/contourLens.js`, `lib/liquidRing.js` |
+| Particle effects | `components/ParticleSurface.jsx` |
 
 ---
 
@@ -114,5 +119,7 @@ npm start
 ---
 
 ## Attribution
+
+The cover, typography, project carousel, and contact layout take visual inspiration from [Adham Al-Rifaie’s portfolio](https://adham-al-rifaie-portfolio.vercel.app/).
 
 An earlier layout foundation adapted Antoine Wodniack’s [AW-2025-Portfolio](https://github.com/AntoineW/AW-2025-Portfolio/tree/c33251d9337d21a957955afdcc2c9dbb41c67aba) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

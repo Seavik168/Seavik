@@ -1,28 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  ArrowUpRight, BadgeCheck, CloudCog, CodeXml, FileText, MapPin, Server, Volume2,
+  ArrowUpRight, BadgeCheck, Clock3, CloudCog, CodeXml, FileText, Server, Volume2,
 } from "lucide-react";
-import { playNamePronunciation, playSignatureSound, playSoftClick } from "../lib/sound";
-import { useTheme } from "./ThemeProvider";
+import { playNamePronunciation, playSoftClick } from "../lib/sound";
 import Activity from "./Activity";
 import CodeWorkbench from "./CodeWorkbench";
 import Organizations from "./Organizations";
-import ClaudeHeadingCombo from "./ClaudeHeadingCombo";
-import profileMonoLightImg from "../public/images/about/profile-mono-light.jpg";
-import profileMonoDarkImg from "../public/images/about/profile-mono-dark.jpg";
-import profileLightImg from "../public/images/about/profile-light.jpg";
-import profileDarkImg from "../public/images/about/profile-dark.jpg";
-
-const SEAVIK_MONOGRAM_STROKE =
-  "M 35.8 22.8 C 27.8 15.8 29.8 8.8 37.2 10.2 C 48.4 12.2 55.8 44.5 57.2 78.8 C 57.8 47.0 65.2 12.5 78.5 6.2 C 91.2 4.0 92.8 53.5 95.5 74.5 C 97.2 80.2 100.8 79.2 104.5 65.5 C 109.2 49.0 109.2 33.8 94.2 30.8 C 69.0 27.6 36.8 41.2 22.2 60.5 C 16.8 67.5 22.0 72.2 38.5 67.4 C 74.5 57.5 125.5 43.2 149.2 45.2 C 147.0 45.5 141.0 46.8 134.5 48.2";
-
-const SEAVIK_UNDERLINE_STROKE =
-  "M 10.5 130.5 C 8.2 135.0 6.8 138.2 8.6 137.4 C 56.0 111.5 116.5 81.2 171.8 60.5 C 172.6 60.2 170.5 59.3 168.8 58.8";
-
-const SEAVIK_DOT_STROKE =
-  "M 158.8 57.6 C 160.0 57.9 161.2 57.9 162.4 57.6";
+import { ParticleCanvas } from "./ParticleSurface";
 
 const FOCUS_PILLARS = [
   { icon: Server, title: "Backend & APIs", detail: "FastAPI, Laravel & PostgreSQL" },
@@ -30,44 +16,43 @@ const FOCUS_PILLARS = [
   { icon: CloudCog, title: "Applied Cloud AI", detail: "PyTorch, LangChain & ZeroGPU" },
 ];
 
-function Signature({ enabled }) {
-  const [replay, setReplay] = useState(0);
+function LocalTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Phnom_Penh", hour: "numeric", minute: "2-digit",
+    });
+    const update = () => setTime(formatter.format(new Date()));
+    update();
+    const timer = setInterval(update, 10000);
+    return () => clearInterval(timer);
+  }, []);
+  return <span className="identity-zone" title="Local time in Phnom Penh"><Clock3 size={14} /> {time} UTC+7</span>;
+}
 
-  function handleReplay() {
-    playSignatureSound();
-    setReplay((n) => n + 1);
-  }
-
+function Terrain() {
   return (
-    <button
-      type="button"
-      className="autograph"
-      disabled={!enabled}
-      aria-label={enabled ? "Replay signature animation" : "Mao Seavik monogram"}
-      title={enabled ? "Replay signature" : undefined}
-      onClick={handleReplay}
-    >
-      <svg
-        key={replay}
-        data-replay={replay > 0}
-        viewBox="0 0 180 144"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        {[SEAVIK_MONOGRAM_STROKE, SEAVIK_UNDERLINE_STROKE, SEAVIK_DOT_STROKE].map((stroke) => (
-          <path key={stroke} pathLength="1" d={stroke} />
-        ))}
-      </svg>
-    </button>
+    <svg className="bio-terrain" viewBox="0 0 1440 250" preserveAspectRatio="none" aria-hidden="true" fill="none">
+      <g stroke="currentColor">
+        {Array.from({ length: 19 }, (_, i) => {
+          const y = 47 + i*i*.58;
+          const wave = `M-40 ${y}q130 ${-52+i*6} 290 12T540 ${y+20}T920 ${y-4}T1200 ${y-7}T1490 ${y+4}`;
+          return (
+            <g key={i}>
+              <path d={wave} strokeWidth=".5" opacity=".13" />
+              <path d={wave} strokeLinecap="round" strokeDasharray={".2 " + (10 + 2*i)}
+                strokeWidth={.8 + i*.05} opacity=".5" />
+            </g>
+          );
+        })}
+      </g>
+      <path className="bio-trail" pathLength="1" stroke="var(--accent)" strokeWidth="2.2"
+        d="M760 50C910 76 585 56 706 93S972 137 948 258" />
+    </svg>
   );
 }
 
 function Identity({ motionEnabled }) {
-  const { dark } = useTheme();
   const [speaking, setSpeaking] = useState(false);
   const [revealed, setRevealed] = useState(false);
 
@@ -76,46 +61,15 @@ function Identity({ motionEnabled }) {
     playNamePronunciation(() => setSpeaking(false));
   }
 
-  const monoSrc = dark ? profileMonoDarkImg.src : profileMonoLightImg.src;
-  const colorSrc = dark ? profileDarkImg.src : profileLightImg.src;
-
   return (
-    <aside className="identity-card glass-panel" aria-label="Mao Seavik profile card">
-      <div className="identity-meta">
-        <span className="identity-status">Available for work</span>
-        <span className="identity-zone">UTC+7</span>
-      </div>
-
-      <button
-        type="button"
-        className="portrait-frame"
-        data-revealed={revealed}
-        aria-label="Mao Seavik portrait — hover or tap to reveal full color"
-        onMouseLeave={() => setRevealed(false)}
-        onClick={() => {
-          playSoftClick();
-          setRevealed((v) => !v);
-        }}
-      >
-        <img
-          className="portrait-mono"
-          src={monoSrc}
-          alt="Mao Seavik"
-          width="480"
-          height="480"
-          loading="eager"
-        />
-        <img
-          className="portrait-color"
-          src={colorSrc}
-          alt=""
-          aria-hidden="true"
-          width="480"
-          height="480"
-          loading="eager"
-        />
+    <aside className="identity-card" aria-label="Mao Seavik profile">
+      <button type="button" className="portrait-frame" data-revealed={revealed}
+        aria-label={revealed ? "Show halftone portrait" : "Show portrait in color"} aria-pressed={revealed}
+        onClick={() => { playSoftClick(); setRevealed(!revealed); }}>
+        <ParticleCanvas motionEnabled={motionEnabled} portrait />
+        <img src="/images/about/seavik-portrait-datejust.webp"
+          alt="Mao Seavik" width="1254" height="1254" loading="lazy" />
       </button>
-
       <div className="identity-name">
         <h3>Mao Seavik</h3>
         <BadgeCheck className="identity-verified" size={18} aria-hidden="true" />
@@ -130,12 +84,10 @@ function Identity({ motionEnabled }) {
           <Volume2 size={14} aria-hidden="true" />
         </button>
       </div>
-      <Signature enabled={motionEnabled} />
-
-      <span className="identity-role">Software Engineer</span>
-      <span className="identity-location">
-        <MapPin size={14} aria-hidden="true" /> Phnom Penh, Cambodia
-      </span>
+      <div className="identity-meta">
+        <a className="identity-status" href="#contact">Available for work</a>
+        <LocalTime />
+      </div>
     </aside>
   );
 }
@@ -144,18 +96,19 @@ export default function About({ resume, huggingFace, motionEnabled }) {
   return (
     <section id="about" className="block-section" aria-labelledby="about-title">
       <div className="bio">
-        <Identity motionEnabled={motionEnabled} />
-
         <div className="bio-copy">
-          <ClaudeHeadingCombo
-            id="about-title"
-            text="About me."
-            variant="spark"
-            enabled={motionEnabled}
-          />
-
+          <div className="script-label">Hello!</div>
+          <h2 id="about-title">About me<span aria-hidden="true">.</span></h2>
+          <p className="bio-lead">
+            I’m Mao Seavik, a software engineer based in{" "}
+            <a href="https://www.google.com/maps/search/?api=1&query=Phnom+Penh,+Cambodia">Phnom Penh, Cambodia.</a>
+          </p>
+        </div>
+        <Identity motionEnabled={motionEnabled} />
+        <Terrain />
+        <div className="bio-copy">
           <p>
-            I’m a software engineer studying computer science at <strong>Norton University</strong>. I graduated from{" "}
+            I study computer science at <strong>Norton University</strong>. I graduated from{" "}
             <strong>SalaIT’s</strong> full-stack engineering program and led a team of four in Norton’s AI innovation competition.
           </p>
           <p>

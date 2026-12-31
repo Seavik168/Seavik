@@ -10,19 +10,13 @@ export default function usePortfolioMotion(container) {
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // While the hero waits for input on a software renderer, avoid running
-    // full-window canvas and SVG loops behind the static poster.
-    const hero = container.current?.querySelector(".silk-hero");
     function sync() {
-      setEnabled(!reduced.matches && hero?.dataset.state !== "STATIC");
+      setEnabled(!reduced.matches);
     }
-    const observer = hero && new MutationObserver(sync);
-    observer?.observe(hero, { attributes: true, attributeFilter: ["data-state"] });
     sync();
     if (reduced.addEventListener) reduced.addEventListener("change", sync);
     else reduced.addListener?.(sync);
     return () => {
-      observer?.disconnect();
       if (reduced.removeEventListener) reduced.removeEventListener("change", sync);
       else reduced.removeListener?.(sync);
     };
@@ -32,54 +26,80 @@ export default function usePortfolioMotion(container) {
     const root = container.current;
     if (!enabled || !root) return;
 
-    const loopSelector = ".hero-portrait, .bio, .riverside, .organizations, .work-folders";
-    const allSelector =
-      `${loopSelector}, .block-section .section-title, .code-workbench, .activity, .timeline-row, .stack > div, .certificate, .contact-intro, .message-form, .footer-inner`;
+    const loopSelector = ".cover, .bio, .organizations, .music-open-stage";
+    const revealSelector = [
+      ".block-section .section-title",
+      ".showcase",
+      ".bio",
+      ".code-workbench",
+      ".activity",
+      ".timeline-row",
+      ".stack > div",
+      ".skill",
+      ".certificate",
+      ".music-open-stage",
+      ".contact .script-label",
+      ".contact-guides",
+      ".contact-address",
+      ".write-message",
+      ".svc-hero",
+      ".svc-card",
+      ".svc-compare",
+      ".svc-step",
+      ".svc-faq",
+      ".svc-cta",
+    ].join(", ");
 
-    const elements = Array.from(root.querySelectorAll(allSelector));
+    const loopElements = Array.from(root.querySelectorAll(loopSelector));
+    const revealElements = Array.from(root.querySelectorAll(revealSelector));
 
-    // Synchronously activate any looping illustrations already within the viewport
+    // Synchronously activate looping illustrations already within the viewport
     // (fallback for iPadOS Safari IntersectionObserver timing quirks).
     const vh = window.innerHeight || 900;
-    for (const el of elements) {
-      if (el.matches(loopSelector)) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < vh + 120 && rect.bottom > -120) {
-          el.classList.add("in-view");
-        }
+    for (const el of loopElements) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh + 120 && rect.bottom > -120) {
+        el.classList.add("in-view");
       }
     }
 
     if (typeof IntersectionObserver === "undefined") {
-      elements.forEach((el) => {
-        if (el.matches(loopSelector)) el.classList.add("in-view");
-      });
+      loopElements.forEach((el) => el.classList.add("in-view"));
       return;
     }
 
-    // Play once on entry. Use positive rootMargin (px, not negative %) so iPadOS
-    // Safari fires reliably even near the bottom rubber-band scroll boundary.
-    const observer = new IntersectionObserver(
+    // Wake looping ambient illustrations slightly before entry and pause off-screen.
+    const loopObserver = new IntersectionObserver(
       (entries) => {
         for (const { target, isIntersecting } of entries) {
-          if (target.matches(loopSelector)) {
-            target.classList.toggle("in-view", isIntersecting);
-            if (isIntersecting) target.classList.add("arrive");
-            continue;
-          }
-          if (!isIntersecting) continue;
-          observer.unobserve(target);
-          if (target.getBoundingClientRect().top < 80) continue;
-          target.classList.add("arrive");
+          target.classList.toggle("in-view", isIntersecting);
         }
       },
       { rootMargin: "120px 0px 120px 0px", threshold: 0.01 }
     );
 
-    elements.forEach((el) => observer.observe(el));
+    // Play smooth entrance reveals once as elements actually enter the viewport,
+    // never off-screen 120px early and never flashing elements already scrolled past.
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          revealObserver.unobserve(target);
+          if (target.getBoundingClientRect().top < 40 && !target.matches(".svc-hero")) continue;
+          target.classList.add("arrive");
+        }
+      },
+      { rootMargin: "0px 0px -32px 0px", threshold: 0.03 }
+    );
+
+    loopElements.forEach((el) => loopObserver.observe(el));
+    revealElements.forEach((el) => revealObserver.observe(el));
+
     return () => {
-      observer.disconnect();
-      elements.forEach((el) => el.classList.remove("arrive", "in-view"));
+      loopObserver.disconnect();
+      revealObserver.disconnect();
+      loopElements.forEach((el) => el.classList.remove("in-view"));
+      revealElements.forEach((el) => el.classList.remove("arrive"));
     };
   }, [enabled, container]);
 

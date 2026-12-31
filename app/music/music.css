@@ -429,10 +429,10 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(8, 10, 16, .52) 0%,
-    rgba(8, 10, 16, .16) 28%,
-    rgba(8, 10, 16, .34) 68%,
-    rgba(8, 10, 16, .88) 100%
+    rgba(8, 10, 16, .56) 0%,
+    rgba(8, 10, 16, .2) 28%,
+    rgba(8, 10, 16, .42) 66%,
+    rgba(8, 10, 16, .92) 100%
   );
 }
 .key-cover {
@@ -736,11 +736,12 @@ body:has(.music-picker[open]) { overflow: hidden; }
 /* ============================================================================
    EMBEDDED MAIN PAGE MUSIC SECTION (under Certificates — borderless & scrolling)
    ============================================================================ */
-.music-section {
+.portfolio .music-section {
   --orange: #ff6431;
   --faint: var(--copy);
   --shade: #1a24382e;
   padding-block: clamp(42px, 4.6vw, 60px);
+  scroll-margin-top: calc(var(--header) + 18px);
 }
 .dark .music-section {
   --faint: #a1a1aa;
@@ -756,10 +757,14 @@ body:has(.music-picker[open]) { overflow: hidden; }
   font-weight: 560;
   border-radius: 999px;
   background: var(--glass-sheen), var(--card);
-  border: 1px solid var(--edge);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, var(--edge));
   color: var(--ink);
-  box-shadow: var(--glass-rim);
+  box-shadow: var(--glass-rim), 0 1px 3px rgba(15, 23, 42, 0.05);
   transition: color .18s ease, border-color .18s ease, background-color .18s ease, transform .15s ease;
+}
+.dark .music-section .find-song {
+  border-color: var(--edge);
+  box-shadow: var(--glass-rim);
 }
 .music-section .find-song .spotify-mark {
   width: 17px;
@@ -767,9 +772,9 @@ body:has(.music-picker[open]) { overflow: hidden; }
 }
 .portfolio .music-section .find-song:hover {
   color: var(--ink);
-  border-color: color-mix(in srgb, var(--signal, var(--blue)) 55%, var(--edge));
+  border-color: color-mix(in srgb, var(--signal, var(--accent)) 55%, var(--edge));
   background: var(--soft);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 /* Borderless open stage directly over the portfolio canvas */
@@ -994,17 +999,21 @@ body:has(.music-picker[open]) { overflow: hidden; }
   width: 36px;
   height: 36px;
   border-radius: 999px;
-  border: 1px solid var(--edge);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, var(--edge));
   background: var(--glass-sheen), var(--card);
   color: var(--copy);
-  box-shadow: var(--glass-rim);
+  box-shadow: var(--glass-rim), 0 1px 3px rgba(15, 23, 42, 0.05);
   transition: color .18s ease, border-color .18s ease, background-color .18s ease, transform .15s ease;
+}
+.dark .portfolio .music-section .rail-nav-btn {
+  border-color: var(--edge);
+  box-shadow: var(--glass-rim);
 }
 .portfolio .music-section .rail-nav-btn:hover {
   color: var(--ink);
-  border-color: color-mix(in srgb, var(--signal, var(--blue)) 55%, var(--edge));
+  border-color: color-mix(in srgb, var(--signal, var(--accent)) 55%, var(--edge));
   background: var(--soft);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 .portfolio .music-section .rail-nav-btn:active {
   transform: scale(.94);
@@ -1017,8 +1026,12 @@ body:has(.music-picker[open]) { overflow: hidden; }
   gap: 7px;
   padding: 0 13px;
   border-radius: 999px;
-  border: 1px solid var(--edge);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, var(--edge));
   background: var(--glass-sheen), var(--card);
+  box-shadow: var(--glass-rim), 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+.dark .rail-dots {
+  border-color: var(--edge);
   box-shadow: var(--glass-rim);
 }
 
